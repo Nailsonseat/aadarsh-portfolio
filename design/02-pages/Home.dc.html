@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#16161D}a:hover{color:#3D5AFE}
+.disp{font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:-0.035em}
+.mono{font-family:'DM Mono',monospace}
+.tag{display:inline-flex;align-items:center;gap:6px;width:max-content;height:32px;padding:0 14px;border-radius:999px;border:1.5px solid currentColor;background:#FFFFFF;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:14px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,5vw,64px);box-sizing:border-box}
+.nl{text-decoration:none;color:#16161D;font-size:16px;font-weight:500;padding:12px 2px;background:linear-gradient(#3D5AFE,#3D5AFE) left calc(100% - 8px)/0 2px no-repeat;transition:background-size 300ms cubic-bezier(.16,1,.3,1)}
+.nl:hover{background-size:100% 2px;color:#16161D}
+.btn{text-decoration:none;transition:transform 300ms cubic-bezier(.34,1.56,.64,1),background-color 300ms,color 300ms}
+.btn:hover{transform:translateY(-3px)}
+.btn-ink:hover{background:#3D5AFE;color:#FFFFFF}
+.btn-line:hover{background:#16161D;color:#FAF9F6}
+.arr{display:inline-block;transition:transform 300ms cubic-bezier(.34,1.56,.64,1)}
+.btn:hover .arr,.card:hover .arr,.row:hover .arr{transform:translateX(6px)}
+.card{text-decoration:none;color:#16161D;transition:transform 300ms cubic-bezier(.16,1,.3,1)}
+.card:hover{transform:translateY(-6px);color:#16161D}
+.card .shp{transition:transform 600ms cubic-bezier(.34,1.56,.64,1),border-radius 600ms cubic-bezier(.34,1.56,.64,1)}
+.card:hover .shp{transform:rotate(90deg) scale(1.12);border-radius:28px}
+.card .shot{transition:transform 600ms cubic-bezier(.16,1,.3,1)}
+.card:hover .shot{transform:translateY(-8px) rotate(-1.5deg)}
+.row{text-decoration:none;color:#16161D;transition:padding 300ms cubic-bezier(.16,1,.3,1),background-color 300ms}
+.row:hover{padding-left:16px;background:#FFFFFF;color:#16161D}
+.hl{display:block;transform:translateY(110%);animation:up 800ms cubic-bezier(.16,1,.3,1) forwards}
+@keyframes up{to{transform:translateY(0)}}
+.in{animation:rise 600ms cubic-bezier(.16,1,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.drop{animation:drop 900ms cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes drop{from{opacity:0;transform:translateY(-220px) rotate(-50deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+.pop{animation:pop 600ms cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.scrib{stroke-dasharray:200;stroke-dashoffset:200;animation:scrib 700ms cubic-bezier(.65,0,.35,1) forwards}
+@keyframes scrib{to{stroke-dashoffset:0}}
+.pulse{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,186,72,.5)}70%{box-shadow:0 0 0 8px rgba(0,186,72,0)}100%{box-shadow:0 0 0 0 rgba(0,186,72,0)}}
+.track{display:flex;width:max-content;animation:marq 45s linear infinite}
+.marq:hover .track,.marq.stopped .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.rv-wait{opacity:0;transform:translateY(20px)}
+.rv-in{animation:rise 600ms cubic-bezier(.16,1,.3,1) backwards}
+.rail{transform-origin:top}
+.rail.rv-wait{opacity:1;transform:scaleY(0)}
+.rail.rv-in{animation:rail 1400ms cubic-bezier(.65,0,.35,1) both}
+@keyframes rail{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.copied{animation:pop 400ms cubic-bezier(.34,1.56,.64,1)}
+.menu-btn{display:none}
+@media (max-width:760px){.navlinks{display:none !important}.menu-btn{display:inline-flex !important}.heroart{display:none !important}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms !important;animation-delay:0ms !important;animation-iteration-count:1 !important;transition-duration:1ms !important}.track{animation:none}}
+</style>
+</helmet>
+<div style="background:#FAF9F6;color:#16161D;font-family:'Instrument Sans',system-ui,sans-serif;overflow:hidden">
+
+  <nav class="wrap in" aria-label="Main" style="display:flex;align-items:center;justify-content:space-between;height:84px">
+    <a href="#top" aria-label="Aadarsh Verma, home" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#16161D">
+      <span aria-hidden="true" style="display:flex;gap:3px"><span style="width:14px;height:14px;border-radius:999px;background:#FF584F"></span><span style="width:14px;height:14px;border-radius:4px;background:#5C5FFA"></span><span style="width:14px;height:14px;background:#FFB800;clip-path:polygon(50% 0,100% 100%,0 100%)"></span></span>
+      <span class="disp" style="font-size:22px">aadarsh verma</span>
+    </a>
+    <div class="navlinks" style="display:flex;align-items:center;gap:30px">
+      <a class="nl" href="Projects.dc.html">Work</a>
+      <a class="nl" href="#journey">Journey</a>
+      <a class="nl" href="#about">About</a>
+      <a class="nl" href="#contact">Contact</a>
+      <a class="btn btn-line" href="#resume" style="display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;border:1.5px solid #16161D;color:#16161D;font-size:15px;font-weight:600">Resume</a>
+    </div>
+    <a class="menu-btn" href="Mobile.dc.html" aria-label="Open menu" style="width:46px;height:46px;align-items:center;justify-content:center;border-radius:999px;border:1.5px solid #16161D"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></a>
+  </nav>
+
+  <header id="top" class="wrap" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}" style="display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:48px;padding-bottom:96px">
+    <div style="flex:1 1 500px;min-width:0;display:flex;flex-direction:column;gap:28px">
+      <span class="in" style="animation-delay:100ms;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 14px;border-radius:999px;background:#E7F6EE;font-size:14px;font-weight:500"><span class="pulse" style="width:8px;height:8px;border-radius:999px;background:#00BA48"></span>Now building Edventures</span>
+      <h1 style="margin:0;display:flex;flex-direction:column;gap:20px">
+        <span class="disp" style="font-size:clamp(56px,8vw,112px);line-height:.95">
+          <span style="display:block;overflow:hidden;padding-bottom:6px"><span class="hl" style="animation-delay:160ms">Hi, I'm</span></span>
+          <span style="display:block;overflow:hidden;padding-bottom:6px"><span class="hl" style="animation-delay:240ms">Aadarsh.</span></span>
+        </span>
+        <span class="in" style="animation-delay:420ms;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:'Instrument Sans',sans-serif;font-size:clamp(24px,2.6vw,36px);font-weight:600;letter-spacing:-0.01em;line-height:1.2">I build
+          <span class="disp" style="display:inline-block;font-size:.92em;height:1.4em;overflow:hidden;border-radius:12px;vertical-align:middle;letter-spacing:-0.03em"><span style="display:flex;flex-direction:column;transform:{{rotY}};transition:{{rotT}}"><sc-for list="{{words}}" as="w" hint-placeholder-count="5"><span style="display:block;height:1.4em;line-height:1.4em;padding:0 14px;white-space:nowrap;background:{{w.bg}}">{{w.t}}</span></sc-for></span></span>
+          that ship.</span>
+      </h1>
+      <p class="in" style="animation-delay:520ms;margin:0;max-width:560px;font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:#4A4A55">Co-founder and lead engineer at Edventures, where I own the backend, databases and AI architecture. Before that: 21 projects, from a C++ hospital system to national hackathons.</p>
+      <div class="in" style="animation-delay:600ms;display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-ink" href="Projects.dc.html" style="display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;background:#16161D;color:#FAF9F6;font-weight:600;font-size:16px">See the work <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="#resume" style="display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;border:1.5px solid #16161D;color:#16161D;font-weight:600;font-size:16px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Resume</a>
+      </div>
+    </div>
+    <div class="heroart" style="flex:1 1 440px;max-width:500px;min-width:0;position:relative;height:580px">
+      <div style="position:absolute;left:70px;top:96px;width:330px;height:330px;transform:{{p0}};transition:transform 300ms cubic-bezier(.16,1,.3,1)"><div class="pop" style="animation-delay:300ms;width:100%;height:100%;border-radius:999px;background:#EBDDFF;display:flex;align-items:flex-end;justify-content:center;overflow:hidden"><div style="width:62%;height:84%;border-radius:999px 999px 0 0;background:#D9C6FA;display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:12px;color:#4A4A55">cut-out portrait</span></div></div></div>
+      <div style="position:absolute;left:4px;top:40px;transform:{{p1}};transition:transform 300ms cubic-bezier(.16,1,.3,1)"><div class="drop" style="animation-delay:380ms;width:130px;height:130px;border-radius:100% 0 0 0;background:#FF584F"></div></div>
+      <div style="position:absolute;right:16px;top:70px;transform:{{p2}};transition:transform 300ms cubic-bezier(.16,1,.3,1)"><div class="drop" style="animation-delay:460ms;width:96px;height:96px;border-radius:28px;background:#5C5FFA;rotate:12deg"></div></div>
+      <div style="position:absolute;right:0;top:270px;transform:{{p3}};transition:transform 300ms cubic-bezier(.16,1,.3,1)"><div class="drop" style="animation-delay:540ms;width:124px;height:54px;border-radius:999px;background:#00C781"></div></div>
+      <div style="position:absolute;left:150px;top:400px;transform:{{p3}};transition:transform 300ms cubic-bezier(.16,1,.3,1)"><div class="drop" style="animation-delay:620ms;width:180px;height:90px;border-radius:180px 180px 0 0;background:#FFB800"></div></div>
+      <div style="position:absolute;left:0;top:330px;transform:{{p1}};transition:transform 300ms cubic-bezier(.16,1,.3,1)"><div class="pop" style="animation-delay:900ms;width:112px;height:112px;border-radius:999px;background:#FFE98C;display:flex;flex-direction:column;align-items:center;justify-content:center;rotate:-8deg"><span class="disp" style="font-size:36px;line-height:1">21</span><span style="font-size:13px;font-weight:600">projects</span></div></div>
+      <a class="card pop" href="ProjectDetail.dc.html" style="animation-delay:1100ms;position:absolute;right:0;bottom:0;width:250px;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 10px;border-radius:20px;background:#FFFFFF;box-shadow:0 1px 0 #E4E2DC,0 0 0 1px #E4E2DC">
+        <span style="position:relative;width:56px;height:56px;flex-shrink:0;border-radius:14px;background:#F2E3DC;overflow:hidden"><span class="shp" style="position:absolute;right:-12px;top:-12px;width:36px;height:36px;border-radius:999px;background:#D14A3D"></span></span>
+        <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="mono" style="font-size:11px;color:#6B6B76">Latest</span><span class="disp" style="font-size:16px;line-height:1.15">Google Gen AI Exchange</span></span>
+        <span class="arr" aria-hidden="true" style="margin-left:auto;font-size:18px">→</span>
+      </a>
+      <span class="tag pop" style="animation-delay:1300ms;position:absolute;right:70px;top:0;color:#3D5AFE;rotate:3deg">That's me</span>
+      <svg style="position:absolute;right:170px;top:30px" width="70" height="64" viewBox="0 0 70 64" aria-hidden="true"><path class="scrib" style="animation-delay:1400ms" d="M62 4 C 54 30, 36 46, 12 54 M24 46 L11 55 L25 61" fill="none" stroke="#3D5AFE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </div>
+  </header>
+
+  <section class="wrap" aria-label="Numbers" style="padding-bottom:64px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+      <sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+        <div class="rv" style="position:relative;overflow:hidden;padding:26px;border-radius:24px;background:{{s.bg}};display:flex;flex-direction:column;gap:8px;animation-delay:{{s.delay}}">
+          <span aria-hidden="true" style="position:absolute;right:-18px;top:-18px;width:72px;height:72px;border-radius:{{s.radius}};background:{{s.fg}}"></span>
+          <span class="disp" style="font-size:60px;line-height:1">{{s.big}}</span>
+          <span style="font-size:15px;color:#4A4A55">{{s.label}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section aria-label="Tech I use" class="marq {{marqClass}}" style="padding:8px 0 96px">
+    <div style="overflow:hidden">
+      <div class="track">
+        <sc-for list="{{stack2}}" as="t" hint-placeholder-count="20"><span class="disp" style="display:inline-flex;align-items:center;gap:10px;margin-right:12px;height:56px;padding:0 22px;border-radius:999px;background:#FFFFFF;border:1px solid #E4E2DC;font-size:24px;font-weight:600;white-space:nowrap"><span style="width:12px;height:12px;border-radius:{{t.r}};background:{{t.c}}"></span>{{t.n}}</span></sc-for>
+      </div>
+    </div>
+    <div class="wrap" style="display:flex;justify-content:flex-end;margin-top:14px">
+      <button type="button" onClick="{{toggleMarq}}" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #D3D0C7;background:transparent;color:#4A4A55;font:500 14px 'Instrument Sans',sans-serif;cursor:pointer">
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="{{marqIcon}}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{marqLabel}}
+      </button>
+    </div>
+  </section>
+
+  <section id="work" class="wrap" style="padding-bottom:128px;display:flex;flex-direction:column;gap:36px">
+    <div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:12px"><span class="mono" style="font-size:14px;color:#6B6B76">01 | Selected work</span><h2 class="disp" style="margin:0;font-size:clamp(40px,5.4vw,76px);line-height:1">Things I've built</h2></div>
+      <a class="btn" href="Projects.dc.html" style="display:inline-flex;align-items:center;gap:8px;height:46px;font-weight:600;font-size:16px;text-decoration:underline;text-decoration-color:#3D5AFE;text-decoration-thickness:2px;text-underline-offset:6px">All 21 projects <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+
+    <a class="card rv" href="ProjectDetail.dc.html" style="display:flex;flex-wrap:wrap;border-radius:28px;overflow:hidden;background:#EBDDFF">
+      <div style="flex:1 1 560px;min-height:380px;position:relative;overflow:hidden">
+        <div class="shp" style="position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:999px;background:#B388FF"></div>
+        <div aria-hidden="true" style="position:absolute;left:40px;bottom:40px;width:90px;height:90px;border-radius:100% 0 0 0;background:#B388FF;opacity:.5"></div>
+        <div class="shot" style="position:absolute;left:12%;right:12%;top:56px;bottom:-24px;border-radius:18px;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:12px;color:#6B6B76">Acharya Setu | app screens</span></div>
+      </div>
+      <div style="flex:1 1 340px;padding:40px;display:flex;flex-direction:column;gap:16px;justify-content:space-between;background:#FFFFFF">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span class="mono" style="display:flex;align-items:center;gap:8px;font-size:13px;color:#4A4A55"><span style="width:10px;height:10px;border-radius:2px;background:#16161D"></span>Development | featured</span>
+          <h3 class="disp" style="margin:0;font-size:clamp(36px,3.6vw,52px);line-height:1">Acharya Setu</h3>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:#4A4A55">Only 19% of a teacher's time goes to teaching. This app takes the admin work off their plate.</p>
+          <span class="tag" style="color:#7B4FE0;rotate:-2deg">My most ambitious build</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <span class="mono" style="height:30px;padding:0 10px;border-radius:8px;background:#EFEDE7;font-size:12px;display:inline-flex;align-items:center">Flutter</span>
+          <span class="mono" style="height:30px;padding:0 10px;border-radius:8px;background:#EFEDE7;font-size:12px;display:inline-flex;align-items:center">Firebase</span>
+          <span class="mono" style="height:30px;padding:0 10px;border-radius:8px;background:#EFEDE7;font-size:12px;display:inline-flex;align-items:center">Firestore</span>
+          <span class="arr" aria-hidden="true" style="margin-left:auto;font-size:26px">→</span>
+        </div>
+      </div>
+    </a>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px">
+      <sc-for list="{{featured}}" as="p" hint-placeholder-count="3">
+        <a class="card rv" href="ProjectDetail.dc.html" style="display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:#FFFFFF;animation-delay:{{p.delay}}">
+          <div style="aspect-ratio:4/3;position:relative;overflow:hidden;background:{{p.soft}}">
+            <div class="shp" style="position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:999px;background:{{p.strong}}"></div>
+            <div class="shot" style="position:absolute;left:24px;right:24px;top:48px;bottom:-16px;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:11px;color:#6B6B76">{{p.title}} | banner</span></div>
+          </div>
+          <div style="padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1">
+            <span class="mono" style="display:flex;align-items:center;gap:8px;font-size:13px;color:#4A4A55"><span style="width:10px;height:10px;border-radius:{{p.glyphR}};background:#16161D;clip-path:{{p.glyphClip}}"></span>{{p.cat}}</span>
+            <h3 class="disp" style="margin:0;font-size:28px;line-height:1.1">{{p.title}}</h3>
+            <p style="margin:0;font-size:15px;line-height:1.6;color:#4A4A55;flex:1">{{p.blurb}}</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="mono" style="font-size:12px;color:#4A4A55">{{p.stack}}</span><span class="arr" aria-hidden="true" style="font-size:20px">→</span></div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="journey" style="background:#FFFFFF;padding:120px 0;border-radius:40px 40px 0 0">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px">
+      <div class="rv" style="flex:1 1 300px;display:flex;flex-direction:column;gap:14px">
+        <span class="mono" style="font-size:14px;color:#6B6B76">02 | Journey</span>
+        <h2 class="disp" style="margin:0;font-size:clamp(36px,4.4vw,60px);line-height:1.02">From one snake game to a startup</h2>
+        <span class="tag" style="color:#C8372A;rotate:-2deg;margin-top:6px">The line draws as you scroll</span>
+      </div>
+      <div style="flex:2 1 520px;min-width:0;position:relative;padding-left:44px">
+        <span class="rail rv" aria-hidden="true" style="position:absolute;left:13px;top:12px;bottom:12px;width:0;border-left:2.5px dashed #D3D0C7"></span>
+        <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:52px">
+          <sc-for list="{{journey}}" as="j" hint-placeholder-count="4">
+            <li class="rv" style="position:relative;display:flex;flex-direction:column;gap:8px;animation-delay:{{j.delay}}">
+              <span aria-hidden="true" style="position:absolute;left:-44px;top:0;width:28px;height:28px;border-radius:{{j.r}};background:{{j.c}};clip-path:{{j.clip}}"></span>
+              <span class="mono" style="font-size:13px;color:#6B6B76">{{j.when}}</span>
+              <h3 class="disp" style="margin:0;font-size:28px;line-height:1.15">{{j.title}}</h3>
+              <p style="margin:0;max-width:560px;font-size:17px;line-height:1.6;color:#4A4A55">{{j.text}}</p>
+            </li>
+          </sc-for>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="background:#FFFFFF;padding:24px 0 128px">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:64px;align-items:center">
+      <figure class="rv" style="margin:0;flex:1 1 280px;max-width:380px;position:relative;rotate:-3deg">
+        <span aria-hidden="true" style="position:absolute;left:38%;top:-14px;width:96px;height:28px;background:#FFE98C;opacity:.85;rotate:4deg;z-index:1"></span>
+        <div style="padding:14px 14px 0;background:#FFFFFF;border-radius:6px;box-shadow:0 2px 0 #E4E2DC,0 0 0 1px #E4E2DC">
+          <div style="aspect-ratio:1;border-radius:4px;background:#ECEFFE;display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:12px;color:#4A4A55">candid photo</span></div>
+          <figcaption class="mono" style="padding:12px 4px 16px;font-size:13px;text-align:center;color:#4A4A55">Lucknow | [year]</figcaption>
+        </div>
+      </figure>
+      <div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px">
+        <span class="rv mono" style="font-size:14px;color:#6B6B76">03 | About</span>
+        <h2 class="rv disp" style="margin:0;font-size:clamp(36px,4.4vw,60px);line-height:1.02">Namaste. I'm Aadarsh.</h2>
+        <p class="rv" style="margin:0;font-size:18px;line-height:1.65;color:#4A4A55">I wrote my first line of C++ in 10th grade and never really left the keyboard. Machine learning pulled me in next: I implemented the classic algorithms from scratch before I let myself touch a library.</p>
+        <p class="rv" style="margin:0;font-size:18px;line-height:1.65;color:#4A4A55">Hackathons taught me to ship under pressure. Edventures is where it comes together: I build the systems behind an AI coach for founders who have never had one.</p>
+        <dl class="rv" style="margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+          <div style="padding:16px;border-radius:16px;background:#FFDAD7"><dt class="mono" style="font-size:12px;color:#4A4A55">Based in</dt><dd style="margin:4px 0 0;font-size:16px;font-weight:600">Lucknow, India</dd></div>
+          <div style="padding:16px;border-radius:16px;background:#C3DBF7"><dt class="mono" style="font-size:12px;color:#4A4A55">Studying</dt><dd style="margin:4px 0 0;font-size:16px;font-weight:600">[Degree, institution]</dd></div>
+          <div style="padding:16px;border-radius:16px;background:#E9F6C7"><dt class="mono" style="font-size:12px;color:#4A4A55">Learning now</dt><dd style="margin:4px 0 0;font-size:16px;font-weight:600">[Topic]</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="position:relative;padding:128px 0 72px;overflow:hidden">
+    <div aria-hidden="true" class="rv" style="position:absolute;right:-160px;top:40px;width:520px;height:520px;border-radius:999px;background:#FFAD99"></div>
+    <div aria-hidden="true" class="rv" style="position:absolute;right:240px;top:380px;width:120px;height:120px;border-radius:30px;background:#5C5FFA;rotate:18deg;animation-delay:120ms"></div>
+    <div class="wrap" style="position:relative;display:flex;flex-direction:column;gap:36px">
+      <span class="rv mono" style="font-size:14px;color:#6B6B76">04 | Contact</span>
+      <h2 class="rv disp" style="margin:0;font-size:clamp(52px,9vw,136px);line-height:.92">Let's build<br>something <span style="background:#FFE98C;padding:0 .14em;border-radius:.14em">real.</span></h2>
+      <div class="rv" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+        <button type="button" onClick="{{copy}}" style="display:inline-flex;align-items:center;gap:14px;height:60px;padding:0 10px 0 26px;border-radius:999px;border:0;background:#16161D;color:#FAF9F6;font:500 17px 'DM Mono',monospace;cursor:pointer">
+          [email address]
+          <span class="{{copiedClass}}" style="display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:999px;background:{{copyBg}};color:#16161D;font:600 14px 'Instrument Sans',sans-serif">{{copyLabel}}</span>
+        </button>
+        <span class="tag" style="color:#4A4A55;rotate:-2deg">I reply within [N] days</span>
+      </div>
+      <ul style="list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border-top:1.5px solid #16161D;max-width:900px">
+        <sc-for list="{{socials}}" as="s" hint-placeholder-count="4">
+          <li style="border-bottom:1.5px solid #16161D"><a class="row" href="{{s.href}}" style="display:flex;justify-content:space-between;align-items:center;height:76px;padding-right:16px"><span class="disp" style="font-size:26px;font-weight:600">{{s.name}}</span><span class="arr" aria-hidden="true" style="font-size:22px">↗</span></a></li>
+        </sc-for>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:24px;padding-bottom:40px;font-size:14px;color:#4A4A55">
+    <span>© 2026 Aadarsh Verma | Built with Flutter</span>
+    <span style="display:flex;align-items:center;gap:10px"><span class="mono" style="font-size:13px">Visitor no.</span><span class="disp" style="display:flex;gap:3px;font-size:15px;color:#16161D"><span style="width:24px;height:32px;border-radius:8px;background:#C3DBF7;display:flex;align-items:center;justify-content:center">0</span><span style="width:24px;height:32px;border-radius:8px;background:#FFE98C;display:flex;align-items:center;justify-content:center">0</span><span style="width:24px;height:32px;border-radius:8px;background:#9EFFDD;display:flex;align-items:center;justify-content:center">0</span><span style="width:24px;height:32px;border-radius:8px;background:#FFDAD7;display:flex;align-items:center;justify-content:center">0</span><span style="width:24px;height:32px;border-radius:8px;background:#EBDDFF;display:flex;align-items:center;justify-content:center">0</span></span></span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { i: 0, anim: true, marqStopped: false, copied: false, mx: 0, my: 0 };
+    this.words = [
+      { t: 'backends', bg: '#C3DBF7' },
+      { t: 'AI systems', bg: '#FFE98C' },
+      { t: 'data pipelines', bg: '#9EFFDD' },
+      { t: 'Flutter apps', bg: '#FFDAD7' }
+    ];
+  }
+  componentDidMount() {
+    var self = this;
+    this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!this.reduce) {
+      this.rot = setInterval(function () {
+        var next = self.state.i + 1;
+        self.setState({ i: next, anim: true });
+        if (next === self.words.length) {
+          self.snap = setTimeout(function () { self.setState({ i: 0, anim: false }); }, 640);
+        }
+      }, 2400);
+    }
+    if (this.reduce || !('IntersectionObserver' in window)) return;
+    var vh = window.innerHeight;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.remove('rv-wait');
+          e.target.classList.add('rv-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.rv').forEach(function (el) {
+      if (el.getBoundingClientRect().top > vh) { el.classList.add('rv-wait'); io.observe(el); }
+    });
+    this.io = io;
+  }
+  componentWillUnmount() {
+    clearInterval(this.rot); clearTimeout(this.snap); clearTimeout(this.cp);
+    if (this.raf) cancelAnimationFrame(this.raf);
+    if (this.io) this.io.disconnect();
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var par = function (depth) { return 'translate(' + (-s.mx * depth).toFixed(1) + 'px,' + (-s.my * depth).toFixed(1) + 'px)'; };
+    var stack = [
+      ['Flutter', '#5C5FFA', '999px'], ['Dart', '#25BCB8', '3px'], ['Python', '#FFB800', '999px'], ['TensorFlow', '#FF584F', '3px'],
+      ['scikit-learn', '#00C781', '999px'], ['XGBoost', '#B388FF', '3px'], ['Pandas', '#05B2F4', '999px'], ['Flask', '#16161D', '3px'],
+      ['Node.js', '#A4DA0C', '999px'], ['Vue', '#00C781', '3px'], ['MongoDB', '#00BA48', '999px'], ['MySQL', '#4075E6', '3px'],
+      ['Redis', '#D14A3D', '999px'], ['Celery', '#82D0A7', '3px'], ['Firebase', '#FFB800', '999px'], ['Bloc', '#5F78EB', '3px'], ['C++', '#7677D2', '999px']
+    ].map(function (a) { return { n: a[0], c: a[1], r: a[2] }; });
+    var tri = 'polygon(50% 0,100% 100%,0 100%)';
+    return {
+      words: this.words.concat([this.words[0]]),
+      rotY: 'translateY(' + (-1.4 * s.i) + 'em)',
+      rotT: s.anim ? 'transform 520ms cubic-bezier(.16,1,.3,1)' : 'none',
+      p0: par(4), p1: par(14), p2: par(22), p3: par(10),
+      onMove: function (e) {
+        if (self.reduce) return;
+        var r = e.currentTarget.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width) * 2 - 1;
+        var y = ((e.clientY - r.top) / r.height) * 2 - 1;
+        if (self.raf) return;
+        self.raf = requestAnimationFrame(function () { self.raf = null; self.setState({ mx: x, my: y }); });
+      },
+      onLeave: function () { self.setState({ mx: 0, my: 0 }); },
+      stats: [
+        { big: '21', label: 'projects documented', bg: '#FFE98C', fg: '#FF584F', radius: '999px', delay: '0ms' },
+        { big: '[N]', label: 'hackathons and competitions', bg: '#C3DBF7', fg: '#4075E6', radius: '18px', delay: '60ms' },
+        { big: '[N]+', label: 'years writing code', bg: '#9EFFDD', fg: '#00C781', radius: '100% 0 0 0', delay: '120ms' },
+        { big: '1', label: 'startup co-founded', bg: '#FFDAD7', fg: '#FE7866', radius: '999px', delay: '180ms' }
+      ],
+      stack2: stack.concat(stack),
+      marqClass: s.marqStopped ? 'stopped' : '',
+      marqLabel: s.marqStopped ? 'Play strip' : 'Pause strip',
+      marqIcon: s.marqStopped ? 'M7 4l13 8-13 8z' : 'M8 5v14M16 5v14',
+      toggleMarq: function () { self.setState({ marqStopped: !self.state.marqStopped }); },
+      copy: function () {
+        self.setState({ copied: true });
+        clearTimeout(self.cp);
+        self.cp = setTimeout(function () { self.setState({ copied: false }); }, 1800);
+      },
+      copyLabel: s.copied ? 'Copied' : 'Copy',
+      copiedClass: s.copied ? 'copied' : '',
+      copyBg: s.copied ? '#9EFFDD' : '#FFE98C',
+      featured: [
+        { title: 'Gen AI Exchange', cat: 'Hackathon', glyphR: '0', glyphClip: tri, soft: '#F2E3DC', strong: '#D14A3D', blurb: 'Three months with Google, MeitY Startup Hub and Startup India, using AI on real business problems.', stack: '[Stack]', delay: '0ms' },
+        { title: 'Vaulto', cat: 'Development', glyphR: '2px', glyphClip: 'none', soft: '#E0E0E0', strong: '#212121', blurb: 'A vault for passwords, cards and notes. RSA wraps the keys, symmetric encryption guards the data.', stack: 'Flutter | Firebase | Bloc', delay: '60ms' },
+        { title: 'Shell AI Hackathon', cat: 'Machine learning | Hackathon', glyphR: '999px', glyphClip: 'none', soft: '#FFE98C', strong: '#FF584F', blurb: 'Digital and AI solutions for sustainable, affordable energy.', stack: 'scikit-learn | TensorFlow', delay: '120ms' }
+      ],
+      journey: [
+        { when: '[Year] - now', title: 'Co-founder and lead engineer, Edventures', text: 'I own the backend, databases and AI architecture behind an AI coach for first-time founders.', c: '#FF584F', r: '999px', clip: 'none', delay: '0ms' },
+        { when: '[Years]', title: 'National hackathons', text: 'Google Gen AI Exchange, ONDC Build for Bharat, Shell AI and Samsung Solve for Tomorrow.', c: '#5C5FFA', r: '8px', clip: 'none', delay: '60ms' },
+        { when: '2023', title: 'Smart India Hackathon', text: 'I presented for team 404 Founders. We topped the internal round with 78.33 points.', c: '#00BA48', r: '0', clip: tri, delay: '120ms' },
+        { when: '[Year]', title: 'First line of code', text: 'C++ in 10th grade. The first project was a snake game that only redraws what changed.', c: '#FFB800', r: '100% 0 0 0', clip: 'none', delay: '180ms' }
+      ],
+      socials: [
+        { name: 'GitHub', href: '#github' },
+        { name: 'LinkedIn', href: '#linkedin' },
+        { name: 'Kaggle', href: '#kaggle' },
+        { name: 'Resume (PDF)', href: '#resume' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

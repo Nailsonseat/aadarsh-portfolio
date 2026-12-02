@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile Project page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#16161D}a:hover{color:#3D5AFE}
+html{scroll-behavior:smooth}
+.disp{font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:-0.035em}
+.mono{font-family:'DM Mono',monospace}
+.hl{display:block;transform:translateY(110%);animation:up 800ms cubic-bezier(.16,1,.3,1) forwards}
+@keyframes up{to{transform:translateY(0)}}
+.in{animation:rise 600ms cubic-bezier(.16,1,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.flood{animation:flood 700ms cubic-bezier(.65,0,.35,1) backwards}
+@keyframes flood{from{clip-path:circle(0% at 30% 80%)}to{clip-path:circle(150% at 30% 80%)}}
+.drop{animation:drop 900ms cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes drop{from{opacity:0;transform:translateY(-160px) rotate(-40deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+.pillbtn{transition:transform 200ms cubic-bezier(.34,1.56,.64,1)}
+.pillbtn:active{transform:scale(.95)}
+.srow{transition:background-color 300ms}
+.srow:active{background:#F3F1EC}
+.blk{scroll-margin-top:24px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms !important;animation-delay:0ms !important;transition-duration:1ms !important}html{scroll-behavior:auto}}
+</style>
+</helmet>
+<div style="position:relative;width:390px;min-height:3100px;background:#FAF9F6;color:#16161D;font-family:'Instrument Sans',system-ui,sans-serif;overflow:hidden">
+
+  <div class="flood" style="position:relative;overflow:hidden;background:#80FFB1;border-radius:0 0 32px 32px">
+    <div aria-hidden="true">
+      <div class="drop" style="animation-delay:300ms;position:absolute;right:-60px;top:-40px;width:200px;height:200px;border-radius:999px;background:#00BA48"></div>
+      <div class="drop" style="animation-delay:400ms;position:absolute;right:40px;bottom:-30px;width:120px;height:60px;border-radius:120px 120px 0 0;background:#00BA48;opacity:.55"></div>
+    </div>
+    <div style="position:relative;height:68px;padding:0 16px;display:flex;align-items:center;justify-content:space-between">
+      <a href="MWork.dc.html" style="display:inline-flex;align-items:center;gap:6px;height:46px;font-size:15px;font-weight:600;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>All work</a>
+      <a href="#source" style="display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:999px;background:#16161D;color:#FAF9F6;font-size:14px;font-weight:600;text-decoration:none">Source ↗</a>
+    </div>
+    <header style="position:relative;padding:28px 16px 32px;display:flex;flex-direction:column;gap:16px">
+      <span class="mono in" style="animation-delay:500ms;display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:10px;height:9px;background:#16161D;clip-path:polygon(50% 0,100% 100%,0 100%)"></span>Hackathon | 2023 | 04 / 21</span>
+      <h1 class="disp" style="margin:0;font-size:50px;line-height:.95"><span style="display:block;overflow:hidden;padding-bottom:4px"><span class="hl" style="animation-delay:560ms">Smart India</span></span><span style="display:block;overflow:hidden;padding-bottom:4px"><span class="hl" style="animation-delay:640ms">Hackathon 2023</span></span></h1>
+      <p class="in" style="animation-delay:760ms;margin:0;font-size:16px;line-height:1.55">A nationwide hackathon run by the Ministry of Education's Innovation Cell and AICTE. Our team, 404 Founders, topped the internal round.</p>
+      <dl class="in" style="animation-delay:840ms;margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.72)"><dt class="mono" style="font-size:11px;color:#4A4A55">Role</dt><dd style="margin:3px 0 0;font-size:14px;font-weight:600">Presenter, [role]</dd></div>
+        <div style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.72)"><dt class="mono" style="font-size:11px;color:#4A4A55">Team</dt><dd style="margin:3px 0 0;font-size:14px;font-weight:600">404 Founders</dd></div>
+        <div style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.72)"><dt class="mono" style="font-size:11px;color:#4A4A55">Result</dt><dd style="margin:3px 0 0;font-size:14px;font-weight:600">1st, internal round</dd></div>
+        <div style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.72)"><dt class="mono" style="font-size:11px;color:#4A4A55">Stack</dt><dd style="margin:3px 0 0;font-size:14px;font-weight:600">[Stack]</dd></div>
+      </dl>
+    </header>
+  </div>
+
+  <main style="padding:36px 0 140px;display:flex;flex-direction:column;gap:20px">
+    <h2 id="m-sec-0" class="blk disp" style="margin:0 16px;font-size:34px;line-height:1">Description</h2>
+    <p style="margin:0 16px;font-size:16px;line-height:1.7;color:#4A4A55">The Smart India Hackathon is a nationwide initiative to solve real problems with technology, bringing students, academics, industry and government together.</p>
+    <p style="margin:0 16px;font-size:16px;line-height:1.7;color:#4A4A55">[Our problem statement and what we built.]</p>
+    <blockquote style="position:relative;overflow:hidden;margin:0 16px;padding:22px;border-radius:20px;background:#80FFB1;font-family:'Outfit',sans-serif;font-weight:500;font-size:21px;line-height:1.35;letter-spacing:-0.02em"><span aria-hidden="true" style="position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:999px;background:#00BA48"></span><span style="position:relative">[One line on the hardest problem we solved.]</span></blockquote>
+
+    <h2 id="m-sec-1" class="blk disp" style="margin:32px 16px 0;font-size:34px;line-height:1">Our presentation</h2>
+    <div style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;scrollbar-width:none">
+      <div class="mono" style="flex:0 0 86%;aspect-ratio:16/10;scroll-snap-align:center;border-radius:18px;background:#E9F4FF;display:flex;align-items:center;justify-content:center;font-size:12px">Slide 1</div>
+      <div class="mono" style="flex:0 0 86%;aspect-ratio:16/10;scroll-snap-align:center;border-radius:18px;background:#C3DBF7;display:flex;align-items:center;justify-content:center;font-size:12px">Slide 2</div>
+      <div class="mono" style="flex:0 0 86%;aspect-ratio:16/10;scroll-snap-align:center;border-radius:18px;background:#E5E9FF;display:flex;align-items:center;justify-content:center;font-size:12px">Slide 3</div>
+    </div>
+    <div style="margin:0 16px;display:flex;align-items:center;justify-content:space-between"><span class="mono" style="font-size:12px;color:#4A4A55">Swipe | 1 / [N]</span><a href="#full" style="display:inline-flex;align-items:center;height:44px;padding:0 14px;border-radius:999px;background:#F3F1EC;font-size:13px;font-weight:600;text-decoration:none">Full screen</a></div>
+
+    <h2 id="m-sec-2" class="blk disp" style="margin:32px 16px 0;font-size:34px;line-height:1">Our project report</h2>
+    <a href="#report" style="margin:0 16px;display:flex;align-items:center;gap:14px;padding:12px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC;text-decoration:none">
+      <span style="position:relative;width:52px;height:66px;flex-shrink:0;border-radius:9px;overflow:hidden;background:#80FFB1"><span style="position:absolute;right:-10px;top:-10px;width:28px;height:28px;border-radius:999px;background:#00BA48"></span><span class="mono" style="position:absolute;left:6px;bottom:6px;font-size:9px">PDF</span></span>
+      <span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:15px;font-weight:600">prospective.pdf</span><span class="mono" style="font-size:11px;color:#6B6B76">[N] pages | [size]</span></span>
+      <span aria-hidden="true" style="width:44px;height:44px;border-radius:999px;background:#16161D;color:#FAF9F6;display:flex;align-items:center;justify-content:center">↗</span>
+    </a>
+
+    <h2 id="m-sec-3" class="blk disp" style="margin:32px 16px 0;font-size:34px;line-height:1">Hackathon results</h2>
+    <p style="margin:0 16px;font-size:16px;line-height:1.7;color:#4A4A55">I gave the presentation, and 404 Founders came out on top.</p>
+    <div style="margin:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div style="grid-column:1 / -1;position:relative;overflow:hidden;padding:18px;border-radius:20px;background:#80FFB1"><span aria-hidden="true" style="position:absolute;right:-14px;top:-14px;width:52px;height:52px;border-radius:999px;background:#00BA48"></span><span class="disp" style="display:block;font-size:44px;line-height:1">1st</span><span style="font-size:13px;color:#4A4A55">internal round</span></div>
+      <div style="padding:16px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC"><span class="disp" style="display:block;font-size:34px;line-height:1">78.33</span><span style="font-size:13px;color:#4A4A55">points</span></div>
+      <div style="padding:16px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC"><span class="disp" style="display:block;font-size:34px;line-height:1">404</span><span style="font-size:13px;color:#4A4A55">Founders</span></div>
+    </div>
+    <div class="mono" style="aspect-ratio:4/3;background:#FFFFFF;border-top:1px solid #E4E2DC;border-bottom:1px solid #E4E2DC;display:flex;align-items:center;justify-content:center;font-size:12px;color:#6B6B76">internal_results.jpeg | full bleed, pinch to zoom</div>
+
+    <a href="MProject.dc.html" style="position:relative;overflow:hidden;margin:32px 16px 0;display:flex;flex-direction:column;gap:8px;padding:26px 22px;border-radius:26px;background:#FFAD99;text-decoration:none"><span aria-hidden="true" style="position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:999px;background:#F55138"></span><span class="mono" style="position:relative;font-size:12px">Next project | 05 / 21</span><span class="disp" style="position:relative;font-size:30px;line-height:1">Samsung Solve for Tomorrow →</span></a>
+  </main>
+
+  <div aria-hidden="{{sheetHidden}}" onClick="{{close}}" style="position:fixed;inset:0;background:rgba(22,22,29,.4);opacity:{{scrimO}};pointer-events:{{scrimPE}};transition:opacity 350ms;z-index:5"></div>
+  <div role="dialog" aria-label="On this page" aria-hidden="{{sheetHidden}}" style="position:fixed;left:8px;right:8px;bottom:8px;z-index:6;border-radius:28px;background:#FFFFFF;padding:10px 12px 14px;transform:{{sheetT}};transition:transform 520ms cubic-bezier(.34,1.3,.64,1);visibility:{{sheetVis}}">
+    <div aria-hidden="true" style="width:40px;height:5px;border-radius:999px;background:#E4E2DC;margin:2px auto 12px"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:0 8px 8px"><span class="disp" style="font-size:22px">On this page</span><button type="button" onClick="{{close}}" aria-label="Close" style="width:44px;height:44px;border:0;border-radius:999px;background:#F3F1EC;cursor:pointer;font-size:18px">×</button></div>
+    <sc-for list="{{toc}}" as="t" hint-placeholder-count="4">
+      <a class="srow" href="{{t.href}}" onClick="{{t.pick}}" style="display:flex;align-items:center;gap:14px;height:56px;padding:0 10px;border-radius:16px;text-decoration:none;background:{{t.bg}}"><span aria-hidden="true" style="width:14px;height:14px;border-radius:999px;background:{{t.dot}}"></span><span style="flex:1;font-size:16px;font-weight:{{t.w}}">{{t.title}}</span><span class="mono" style="font-size:11px;color:#6B6B76">{{t.type}}</span></a>
+    </sc-for>
+  </div>
+
+  <button type="button" class="pillbtn" onClick="{{open}}" aria-expanded="{{expanded}}" aria-label="On this page: {{activeTitle}}. Open contents" style="position:fixed;left:50%;bottom:20px;z-index:4;margin-left:-150px;width:300px;height:56px;display:flex;align-items:center;gap:12px;padding:0 8px 0 10px;border:0;border-radius:999px;background:#16161D;color:#FAF9F6;cursor:pointer;opacity:{{pillO}};transition:opacity 250ms">
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true" style="flex-shrink:0;transform:rotate(-90deg)"><circle cx="19" cy="19" r="15" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"></circle><circle cx="19" cy="19" r="15" fill="none" stroke="#80FFB1" stroke-width="4" stroke-linecap="round" stroke-dasharray="{{ring}}"></circle></svg>
+    <span style="flex:1;display:flex;flex-direction:column;align-items:flex-start;min-width:0"><span class="mono" style="font-size:11px;opacity:.7">{{activeNum}} of 4</span><span style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{activeTitle}}</span></span>
+    <span aria-hidden="true" style="width:40px;height:40px;border-radius:999px;background:#80FFB1;color:#16161D;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: false, active: 0, progress: 0.08 };
+  }
+  componentDidMount() {
+    var self = this;
+    this.onScroll = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max <= 0) return;
+      var active = 0;
+      for (var i = 0; i < 4; i++) { var el = document.getElementById('m-sec-' + i); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) active = i; }
+      self.setState({ progress: Math.min(1, window.scrollY / max), active: active });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+  }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var secs = [['Description', 'text'], ['Our presentation', 'slides'], ['Our project report', 'document'], ['Hackathon results', 'text']];
+    var c = 2 * Math.PI * 15;
+    return {
+      expanded: s.open ? 'true' : 'false',
+      sheetHidden: s.open ? 'false' : 'true',
+      sheetT: s.open ? 'translateY(0)' : 'translateY(110%)',
+      sheetVis: s.open ? 'visible' : 'hidden',
+      scrimO: s.open ? '1' : '0',
+      scrimPE: s.open ? 'auto' : 'none',
+      pillO: s.open ? '0' : '1',
+      ring: (c * s.progress).toFixed(1) + ' ' + c.toFixed(1),
+      activeNum: s.active + 1,
+      activeTitle: secs[s.active][0],
+      open: function () { self.setState({ open: true }); },
+      close: function () { self.setState({ open: false }); },
+      toc: secs.map(function (t, i) {
+        var on = s.active === i;
+        return { title: t[0], type: t[1], href: '#m-sec-' + i, bg: on ? '#E7F6EE' : 'transparent', dot: on ? '#00BA48' : '#E4E2DC', w: on ? '600' : '500', pick: function () { self.setState({ active: i, open: false }); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

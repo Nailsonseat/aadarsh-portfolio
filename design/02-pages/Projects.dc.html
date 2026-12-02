@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Work</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#16161D}a:hover{color:#3D5AFE}
+.disp{font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:-0.035em}
+.mono{font-family:'DM Mono',monospace}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,5vw,64px);box-sizing:border-box}
+.nl{text-decoration:none;color:#16161D;font-size:16px;font-weight:500;padding:12px 2px;background:linear-gradient(#3D5AFE,#3D5AFE) left calc(100% - 8px)/0 2px no-repeat;transition:background-size 300ms cubic-bezier(.16,1,.3,1)}
+.nl:hover,.nl.on{background-size:100% 2px;color:#16161D}
+.chip{transition:background-color 300ms,color 300ms,transform 300ms cubic-bezier(.34,1.56,.64,1)}
+.chip:hover{transform:translateY(-2px)}
+.chip:active{transform:scale(.95)}
+.card{text-decoration:none;color:#16161D;transition:transform 300ms cubic-bezier(.16,1,.3,1)}
+.card:hover{transform:translateY(-6px);color:#16161D}
+.card .shp{transition:transform 600ms cubic-bezier(.34,1.56,.64,1),border-radius 600ms cubic-bezier(.34,1.56,.64,1)}
+.card:hover .shp{transform:rotate(90deg) scale(1.12);border-radius:24px}
+.card .shot{transition:transform 600ms cubic-bezier(.16,1,.3,1)}
+.card:hover .shot{transform:translateY(-8px) rotate(-1.5deg)}
+.arr{display:inline-block;transition:transform 300ms cubic-bezier(.34,1.56,.64,1)}
+.card:hover .arr,.lrow:hover .arr{transform:translateX(6px)}
+.lrow{text-decoration:none;color:#16161D;transition:background-color 300ms,padding 300ms cubic-bezier(.16,1,.3,1)}
+.lrow:hover{background:#FFFFFF;padding-left:18px;color:#16161D}
+.lrow .sw{transition:transform 600ms cubic-bezier(.34,1.56,.64,1)}
+.lrow:hover .sw{transform:rotate(90deg) scale(1.15)}
+.enter{animation:pop 600ms cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hl{display:block;transform:translateY(110%);animation:up 800ms cubic-bezier(.16,1,.3,1) forwards}
+@keyframes up{to{transform:translateY(0)}}
+.drop{animation:drop 900ms cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes drop{from{opacity:0;transform:translateY(-160px) rotate(-40deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+.leaving{opacity:0;transform:scale(.985);transition:opacity 150ms ease-in,transform 150ms ease-in}
+input::placeholder{color:#6B6B76}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid #3D5AFE;outline-offset:3px}
+@media (max-width:760px){.navlinks{display:none !important}.hshapes{display:none !important}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms !important;animation-delay:0ms !important;transition-duration:1ms !important}}
+</style>
+</helmet>
+<div style="background:#FAF9F6;color:#16161D;font-family:'Instrument Sans',system-ui,sans-serif;min-height:1200px;overflow:hidden">
+
+  <nav class="wrap" aria-label="Main" style="display:flex;align-items:center;justify-content:space-between;height:84px">
+    <a href="Home.dc.html" aria-label="Aadarsh Verma, home" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#16161D">
+      <span aria-hidden="true" style="display:flex;gap:3px"><span style="width:14px;height:14px;border-radius:999px;background:#FF584F"></span><span style="width:14px;height:14px;border-radius:4px;background:#5C5FFA"></span><span style="width:14px;height:14px;background:#FFB800;clip-path:polygon(50% 0,100% 100%,0 100%)"></span></span>
+      <span class="disp" style="font-size:22px">aadarsh verma</span>
+    </a>
+    <div class="navlinks" style="display:flex;align-items:center;gap:30px">
+      <a class="nl on" href="Projects.dc.html" aria-current="page">Work</a>
+      <a class="nl" href="Home.dc.html">Journey</a>
+      <a class="nl" href="Home.dc.html">About</a>
+      <a class="nl" href="Home.dc.html">Contact</a>
+      <a href="#resume" style="display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;border:1.5px solid #16161D;color:#16161D;font-size:15px;font-weight:600;text-decoration:none">Resume</a>
+    </div>
+  </nav>
+
+  <header class="wrap" style="position:relative;padding-top:56px;padding-bottom:44px;display:flex;flex-direction:column;gap:18px">
+    <div class="hshapes" aria-hidden="true" style="position:absolute;right:64px;top:24px;width:300px;height:220px">
+      <div class="drop" style="position:absolute;right:0;top:0;width:150px;height:150px;border-radius:999px;background:#FFE98C;animation-delay:200ms"></div>
+      <div class="drop" style="position:absolute;right:120px;top:90px;width:96px;height:96px;border-radius:100% 0 0 0;background:#5C5FFA;animation-delay:280ms"></div>
+      <div class="drop" style="position:absolute;right:20px;top:150px;width:110px;height:48px;border-radius:999px;background:#00C781;animation-delay:360ms"></div>
+    </div>
+    <span class="mono" style="font-size:14px;color:#6B6B76">Work | 21 projects</span>
+    <h1 class="disp" style="margin:0;font-size:clamp(48px,7.4vw,108px);line-height:.95;position:relative">
+      <span style="display:block;overflow:hidden;padding-bottom:6px"><span class="hl" style="animation-delay:80ms">Everything</span></span>
+      <span style="display:block;overflow:hidden;padding-bottom:6px"><span class="hl" style="animation-delay:160ms">I've built.</span></span>
+    </h1>
+    <p style="margin:0;max-width:520px;font-size:18px;line-height:1.6;color:#4A4A55">Each project keeps its own colours. Filter by what kind of work it was, or search a technology.</p>
+  </header>
+
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-bottom:28px">
+    <div role="group" aria-label="Filter by category" style="display:flex;flex-wrap:wrap;gap:8px">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+        <button type="button" class="chip" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:999px;border:1px solid {{c.border}};background:{{c.bg}};color:{{c.fg}};font:500 15px 'Instrument Sans',sans-serif;cursor:pointer">
+          <span style="width:10px;height:10px;background:currentColor;border-radius:{{c.r}};clip-path:{{c.clip}}"></span>{{c.label}}<span class="mono" style="font-size:12px;opacity:.7">{{c.count}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <label style="position:relative;display:flex;align-items:center">
+        <span style="position:absolute;left:16px;display:flex;color:#6B6B76"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
+        <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search projects</span>
+        <input type="search" placeholder="Search projects or stack" onChange="{{onSearch}}" style="height:46px;width:250px;box-sizing:border-box;padding:0 16px 0 40px;border-radius:999px;border:1px solid #E4E2DC;background:#FFFFFF;color:#16161D;font:400 15px 'Instrument Sans',sans-serif">
+      </label>
+      <div role="group" aria-label="View" style="display:flex;padding:4px;border-radius:999px;background:#FFFFFF;border:1px solid #E4E2DC">
+        <button type="button" onClick="{{setGrid}}" aria-label="Grid view" aria-pressed="{{isGrid}}" style="width:44px;height:38px;border:0;border-radius:999px;background:{{gridBg}};color:{{gridFg}};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color 300ms"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect><rect x="13" y="4" width="7" height="7" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"></rect><rect x="4" y="13" width="7" height="7" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"></rect><rect x="13" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect></svg></button>
+        <button type="button" onClick="{{setList}}" aria-label="List view" aria-pressed="{{isList}}" style="width:44px;height:38px;border:0;border-radius:999px;background:{{listBg}};color:{{listFg}};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color 300ms"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap" style="padding-top:12px;padding-bottom:120px">
+    <div class="{{leaveClass}}">
+      <sc-if value="{{show}}" hint-placeholder-val="{{true}}">
+        <sc-if value="{{isGrid}}" hint-placeholder-val="{{true}}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px">
+            <sc-for list="{{items}}" as="p" hint-placeholder-count="9">
+              <a class="card enter" href="ProjectDetail.dc.html" style="display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:#FFFFFF;animation-delay:{{p.delay}}">
+                <div style="aspect-ratio:16/11;position:relative;overflow:hidden;background:{{p.soft}}">
+                  <div class="shp" style="position:absolute;right:-36px;top:-36px;width:150px;height:150px;border-radius:{{p.shape}};background:{{p.strong}}"></div>
+                  <span class="mono" style="position:absolute;left:16px;top:14px;font-size:12px;color:#16161D">{{p.num}}</span>
+                  <div class="shot" style="position:absolute;left:22px;right:22px;top:44px;bottom:-14px;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:11px;color:#6B6B76">banner</span></div>
+                </div>
+                <div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1">
+                  <span class="mono" style="display:flex;align-items:center;gap:8px;font-size:13px;color:#4A4A55"><span style="width:10px;height:10px;background:#16161D;border-radius:{{p.gr}};clip-path:{{p.gclip}}"></span>{{p.catLabel}}</span>
+                  <h2 class="disp" style="margin:0;font-size:27px;line-height:1.08">{{p.title}}</h2>
+                  <p style="margin:0;font-size:15px;line-height:1.6;color:#4A4A55;flex:1">{{p.blurb}}</p>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:12px"><span class="mono" style="font-size:12px;color:#4A4A55">{{p.stack}}</span><span class="arr" aria-hidden="true" style="font-size:20px">→</span></div>
+                </div>
+              </a>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{isList}}" hint-placeholder-val="{{false}}">
+          <div style="display:flex;flex-direction:column;border-top:1.5px solid #16161D">
+            <sc-for list="{{items}}" as="p" hint-placeholder-count="9">
+              <a class="lrow enter" href="ProjectDetail.dc.html" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;min-height:84px;padding:14px 8px;border-bottom:1px solid #E4E2DC;animation-delay:{{p.delay}}">
+                <span class="sw" aria-hidden="true" style="width:40px;height:40px;flex-shrink:0;border-radius:{{p.shape}};background:{{p.strong}};box-shadow:inset 0 0 0 8px {{p.soft}}"></span>
+                <span class="mono" style="width:28px;font-size:12px;color:#6B6B76">{{p.num}}</span>
+                <span class="disp" style="flex:1 1 280px;font-size:28px">{{p.title}}</span>
+                <span class="mono" style="flex:0 0 200px;display:flex;align-items:center;gap:8px;font-size:13px;color:#4A4A55"><span style="width:10px;height:10px;background:#16161D;border-radius:{{p.gr}};clip-path:{{p.gclip}}"></span>{{p.catLabel}}</span>
+                <span class="mono" style="flex:0 1 220px;font-size:12px;color:#4A4A55">{{p.stack}}</span>
+                <span class="arr" aria-hidden="true" style="font-size:20px">→</span>
+              </a>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+          <div style="padding:80px 0;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+            <span aria-hidden="true" style="display:flex;gap:6px"><span style="width:28px;height:28px;border-radius:999px;background:#FFE98C"></span><span style="width:28px;height:28px;border-radius:8px;background:#C3DBF7"></span><span style="width:28px;height:28px;background:#FFAD99;clip-path:polygon(50% 0,100% 100%,0 100%)"></span></span>
+            <span class="disp" style="font-size:32px">Nothing matches that yet</span>
+            <span style="color:#4A4A55;font-size:16px">Try a technology like Flutter, or another category.</span>
+          </div>
+        </sc-if>
+      </sc-if>
+    </div>
+  </main>
+
+  <footer class="wrap" style="padding-bottom:64px">
+    <a class="card" href="Home.dc.html" style="position:relative;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:44px;border-radius:28px;background:#FFE98C">
+      <span class="shp" aria-hidden="true" style="position:absolute;right:-40px;bottom:-60px;width:200px;height:200px;border-radius:999px;background:#FF584F"></span>
+      <span style="position:relative;display:flex;flex-direction:column;gap:8px"><span class="mono" style="font-size:13px;color:#4A4A55">Next</span><span class="disp" style="font-size:clamp(30px,4vw,52px);line-height:1">See how it all started</span></span>
+      <span class="arr" aria-hidden="true" style="position:relative;font-size:32px">→</span>
+    </a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'all', view: 'grid', q: '', show: true, leaving: false };
+    var D = 'dev', M = 'ml', H = 'hack';
+    var P = function (title, cats, soft, strong, blurb, stack) { return { title: title, cats: cats, soft: soft, strong: strong, blurb: blurb, stack: stack }; };
+    this.all = [
+      P('Google Gen AI Exchange', [H], '#F2E3DC', '#D14A3D', 'A 3-month Google hackathon with MeitY Startup Hub and Startup India: AI for real business problems.', '[Stack]'),
+      P('Google ONDC Build for Bharat', [H], '#E9F4FF', '#8F9FEF', 'Digitising product catalogues so small sellers can list on ONDC with less effort.', '[Stack]'),
+      P('Samsung Solve for Tomorrow', [H], '#FFAD99', '#F55138', 'A national STEM competition for solving real problems in your own community.', '[Stack]'),
+      P('Smart India Hackathon 2023', [H], '#80FFB1', '#00BA48', 'Team 404 Founders topped the internal round with 78.33 points. I gave the pitch.', '[Stack]'),
+      P('FOSS Overflow', [D], '#C3DBF7', '#4075E6', 'One app for the day-to-day needs of students and faculty at IIT Bhilai.', 'Flutter | Node.js | MongoDB'),
+      P('Shell AI Hackathon', [M, H], '#FFE98C', '#FF584F', 'Digital and AI solutions for sustainable, affordable energy.', 'scikit-learn | TensorFlow'),
+      P('Vaulto', [D], '#E0E0E0', '#212121', 'Passwords, cards and notes behind RSA-wrapped keys and symmetric encryption.', 'Flutter | Firebase | Bloc'),
+      P('Grocery Mandi', [D], '#9EFFDD', '#00C781', 'A grocery marketplace with admin, seller and buyer roles.', 'Flask | Jinja | MySQL'),
+      P('Trance', [D], '#BDBEFF', '#5C5FFA', 'Music streaming with admin, creator and listener roles.', 'Vue | Redis | Celery'),
+      P('Business Data Management', [M], '#90C0F0', '#012E46', 'Capstone: primary data from a real business, analysed into recommendations.', '[Stack]'),
+      P('Acharya Setu', [D], '#EBDDFF', '#B388FF', 'Takes admin work off teachers, who spend only 19% of their time teaching.', 'Flutter | Firebase'),
+      P('Portfolio Website', [D], '#FFDAD7', '#FE7866', 'This site. Every project, explained in a way that is easy to digest.', 'Flutter | Bloc'),
+      P('Hospital Management Utility', [D], '#D8EFFF', '#05B2F4', 'Patient records and 30-minute appointments that never overlap, in pure C++.', 'C++'),
+      P("E-commerce Shopper's Behaviour", [M], '#D7EFF1', '#25BCB8', 'My first Kaggle competition: predicting purchases from browsing behaviour.', 'scikit-learn | XGBoost'),
+      P('Data Into IPL', [M], '#E9F6C7', '#A4DA0C', 'Predicts powerplay runs from every IPL season of player and match data.', '[Stack]'),
+      P('Kastor', [D], '#F2E3DC', '#C17851', 'Trivago for games: scrapes prices across stores to find the best deal.', '[Stack]'),
+      P('Classic Snake, focused FPS', [D], '#E7F6EE', '#82D0A7', 'My first project. A snake game that only redraws the cells that changed.', 'C++'),
+      P('Machine Learning', [M], '#E9F4FF', '#8F9FEF', 'Classic algorithms implemented from scratch, no ML libraries allowed.', 'Python | NumPy'),
+      P('LetsTalkk', [D], '#ECEFFE', '#5F78EB', 'Discord features with the easy navigation of a WhatsApp-style chat.', '[Stack]'),
+      P('Yoshop Web Scraper', [D], '#E2F8FD', '#7677D2', 'Counts products per category with Beautiful Soup and Selenium.', 'Python | Selenium'),
+      P('Holomorphic Bot', [D], '#F7E1D7', '#F29C73', 'A three-wheeled holonomic bot that moves its limbs in any direction.', '[Stack]')
+    ];
+  }
+  componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); }
+  swap(patch) {
+    var self = this;
+    clearTimeout(this.t1); clearTimeout(this.t2);
+    this.setState({ leaving: true });
+    this.t1 = setTimeout(function () {
+      self.setState(Object.assign({ leaving: false, show: false }, patch));
+      self.t2 = setTimeout(function () { self.setState({ show: true }); }, 16);
+    }, 150);
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var tri = 'polygon(50% 0,100% 100%,0 100%)';
+    var glyph = { dev: { r: '2px', clip: 'none' }, ml: { r: '999px', clip: 'none' }, hack: { r: '0', clip: tri } };
+    var names = { dev: 'Development', ml: 'Machine learning', hack: 'Hackathon' };
+    var shapes = ['999px', '100% 0 0 0', '28px', '999px 999px 0 0'];
+    var count = function (c) { return self.all.filter(function (p) { return c === 'all' || p.cats.indexOf(c) > -1; }).length; };
+    var q = s.q.trim().toLowerCase();
+    var items = this.all.map(function (p, i) { return Object.assign({ idx: i }, p); }).filter(function (p) {
+      var inCat = s.filter === 'all' || p.cats.indexOf(s.filter) > -1;
+      var inQ = !q || (p.title + ' ' + p.stack + ' ' + p.blurb).toLowerCase().indexOf(q) > -1;
+      return inCat && inQ;
+    }).map(function (p, i) {
+      var g = glyph[p.cats[0]];
+      return {
+        title: p.title, blurb: p.blurb, stack: p.stack, soft: p.soft, strong: p.strong,
+        num: String(p.idx + 1).padStart(2, '0'),
+        shape: shapes[p.idx % shapes.length],
+        gr: g.r, gclip: g.clip,
+        catLabel: p.cats.map(function (c) { return names[c]; }).join(' | '),
+        delay: (Math.min(i, 8) * 50) + 'ms'
+      };
+    });
+    var chipDefs = [
+      { id: 'all', label: 'All', r: '3px', clip: 'polygon(0 0,40% 0,40% 40%,60% 40%,60% 0,100% 0,100% 100%,60% 100%,60% 60%,40% 60%,40% 100%,0 100%)' },
+      { id: 'dev', label: 'Development', r: glyph.dev.r, clip: glyph.dev.clip },
+      { id: 'ml', label: 'Machine learning', r: glyph.ml.r, clip: glyph.ml.clip },
+      { id: 'hack', label: 'Hackathons', r: glyph.hack.r, clip: glyph.hack.clip }
+    ];
+    var isGrid = s.view === 'grid';
+    return {
+      chips: chipDefs.map(function (c) {
+        var on = s.filter === c.id;
+        return {
+          label: c.label, r: c.r, clip: c.clip, count: count(c.id), pressed: on ? 'true' : 'false',
+          bg: on ? '#16161D' : '#FFFFFF', fg: on ? '#FAF9F6' : '#16161D', border: on ? '#16161D' : '#E4E2DC',
+          pick: function () { if (self.state.filter !== c.id) self.swap({ filter: c.id }); }
+        };
+      }),
+      items: items,
+      empty: items.length === 0,
+      show: s.show,
+      leaveClass: s.leaving ? 'leaving' : '',
+      isGrid: isGrid,
+      isList: !isGrid,
+      gridBg: isGrid ? '#16161D' : 'transparent', gridFg: isGrid ? '#FAF9F6' : '#4A4A55',
+      listBg: !isGrid ? '#16161D' : 'transparent', listFg: !isGrid ? '#FAF9F6' : '#4A4A55',
+      setGrid: function () { if (self.state.view !== 'grid') self.swap({ view: 'grid' }); },
+      setList: function () { if (self.state.view !== 'list') self.swap({ view: 'list' }); },
+      onSearch: function (e) { self.setState({ q: e.target.value }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

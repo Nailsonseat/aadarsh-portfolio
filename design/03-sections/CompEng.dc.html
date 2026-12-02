@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sections: Engineering</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#16161D}a:hover{color:#3D5AFE}
+.disp{font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:-0.035em}
+.mono{font-family:'DM Mono',monospace}
+.cc{background:#FFFFFF;border:1px solid #E4E2DC;border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.ch{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.num{font-family:'DM Mono',monospace;font-size:13px;color:#C8372A}
+.ch h2{margin:0;font-family:'Outfit',sans-serif;font-weight:600;font-size:26px;letter-spacing:-0.03em}
+.k{font-family:'DM Mono',monospace;font-size:12px;color:#6B6B76;margin-left:auto}
+.use{margin:0;font-size:14px;line-height:1.5;color:#4A4A55}
+.mo{margin:0;font-family:'DM Mono',monospace;font-size:12px;line-height:1.5;color:#4A4A55;background:#F3F1EC;border-radius:10px;padding:8px 12px}
+.stage{border-radius:20px;background:#FAF9F6;padding:22px;flex:1;position:relative}
+.rise{animation:rise 600ms cubic-bezier(.16,1,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.pop{animation:pop 500ms cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.growx{transform-origin:left;animation:growx 500ms cubic-bezier(.65,0,.35,1) backwards}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.packet{animation:packet 1.6s cubic-bezier(.65,0,.35,1) 3 backwards}
+@keyframes packet{from{left:0}to{left:calc(100% - 10px)}}
+.type{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:0;animation:typew 900ms steps(24) forwards}
+@keyframes typew{to{width:24ch}}
+.caret{display:inline-block;width:8px;height:15px;background:#9EFFDD;vertical-align:-2px;animation:blink 1s steps(1) 6}
+@keyframes blink{50%{opacity:0}}
+.tabbtn{transition:background-color 300ms,color 300ms}
+.fcard{transition:transform 300ms cubic-bezier(.16,1,.3,1)}
+.fcard:hover{transform:translateY(-5px)}
+.fcard .ic{transition:transform 600ms cubic-bezier(.34,1.56,.64,1),border-radius 600ms cubic-bezier(.34,1.56,.64,1)}
+.fcard:hover .ic{transform:rotate(90deg);border-radius:10px}
+.lk{transition:transform 300ms cubic-bezier(.34,1.56,.64,1);text-decoration:none;color:#16161D}
+.lk:hover{transform:translateY(-3px);color:#16161D}
+.copied{animation:pop 400ms cubic-bezier(.34,1.56,.64,1)}
+.ep{transition:background-color 300ms}
+.ep:hover{background:#F3F1EC}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms !important;animation-delay:0ms !important;animation-iteration-count:1 !important;transition-duration:1ms !important}}
+</style>
+</helmet>
+<div style="width:1440px;min-height:3700px;box-sizing:border-box;padding:64px 80px;background:#FAF9F6;color:#16161D;font-family:'Instrument Sans',system-ui,sans-serif;display:flex;flex-direction:column;gap:36px">
+  <header style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px">
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:900px">
+      <span class="mono" style="font-size:13px;color:#6B6B76">Project page sections | 4 of 4</span>
+      <h1 class="disp" style="margin:0;font-size:72px;line-height:1">Engineering</h1>
+      <p style="margin:0;font-size:18px;line-height:1.55;color:#4A4A55">How it's built. This is what separates an engineer's portfolio from a gallery, so each one is designed to be read in seconds: code, architecture, data model, APIs and roles.</p>
+    </div>
+    <span aria-hidden="true" style="display:flex;align-items:center;gap:6px"><span style="width:40px;height:40px;border-radius:10px;background:#C3DBF7"></span><span style="width:24px;height:3px;background:#16161D"></span><span style="width:40px;height:40px;border-radius:999px;background:#9EFFDD"></span><span style="width:24px;height:3px;background:#16161D"></span><span style="width:40px;height:40px;border-radius:10px;background:#FFE98C"></span></span>
+  </header>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+
+    <article class="cc">
+      <div class="ch"><span class="num">33</span><h2>Code</h2><span class="k">CodeSection</span></div>
+      <p class="use">A short, meaningful snippet. Tabs when the same idea exists in several files or languages. Try the tabs and copy.</p>
+      <div class="stage" style="padding:0;overflow:hidden;background:#16161D;color:#E8EAED">
+        <div style="display:flex;align-items:center;gap:4px;padding:8px 8px 0 8px;background:#202028">
+          <sc-for list="{{codeTabs}}" as="t" hint-placeholder-count="2"><button type="button" class="tabbtn mono" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height:40px;padding:0 14px;border:0;border-radius:10px 10px 0 0;background:{{t.bg}};color:{{t.fg}};font-size:12px;cursor:pointer">{{t.name}}</button></sc-for>
+          <button type="button" onClick="{{copy}}" class="mono {{copiedClass}}" style="margin-left:auto;height:34px;padding:0 12px;border:0;border-radius:999px;background:{{copyBg}};color:#16161D;font-size:12px;cursor:pointer;margin-bottom:6px">{{copyLabel}}</button>
+        </div>
+        <pre class="mono" style="margin:0;padding:18px 20px;font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre"><code>{{code}}</code></pre>
+      </div>
+      <p class="mo">Motion: tab change crossfades 150ms; copy button pops to "Copied" | Flutter: flutter_highlight in a dark card</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">34</span><h2>Architecture</h2><span class="k">DiagramSection</span></div>
+      <p class="use">The system in one picture: boxes for services, lines for how data moves. Shown for FOSS Overflow.</p>
+      <div class="stage" style="display:flex;flex-direction:column;justify-content:center;gap:12px">
+        <div style="display:flex;align-items:center">
+          <div class="pop" style="flex:0 0 120px;padding:14px;border-radius:18px;background:#C3DBF7;display:flex;flex-direction:column;gap:4px"><span class="mono" style="font-size:11px">client</span><span class="disp" style="font-size:17px">Flutter app</span><span class="mono" style="font-size:11px;color:#4A4A55">Riverpod</span></div>
+          <div style="position:relative;flex:1;height:2px;background:#16161D;margin:0 6px" class="growx"><span class="packet" style="position:absolute;top:-4px;width:10px;height:10px;border-radius:999px;background:#4075E6;animation-delay:900ms"></span><span class="mono" style="position:absolute;left:50%;top:-22px;transform:translateX(-50%);font-size:11px;white-space:nowrap">REST</span></div>
+          <div class="pop" style="animation-delay:150ms;flex:0 0 120px;padding:14px;border-radius:18px;background:#9EFFDD;display:flex;flex-direction:column;gap:4px"><span class="mono" style="font-size:11px">api</span><span class="disp" style="font-size:17px">Node.js</span><span class="mono" style="font-size:11px;color:#4A4A55">Express</span></div>
+          <div style="position:relative;flex:1;height:2px;background:#16161D;margin:0 6px;animation-delay:200ms" class="growx"><span class="packet" style="position:absolute;top:-4px;width:10px;height:10px;border-radius:999px;background:#00C781;animation-delay:1300ms"></span><span class="mono" style="position:absolute;left:50%;top:-22px;transform:translateX(-50%);font-size:11px">query</span></div>
+          <div class="pop" style="animation-delay:300ms;flex:0 0 120px;padding:14px;border-radius:999px 999px 18px 18px;background:#FFE98C;display:flex;flex-direction:column;gap:4px;text-align:center"><span class="mono" style="font-size:11px">data</span><span class="disp" style="font-size:17px">MongoDB</span><span class="mono" style="font-size:11px;color:#4A4A55">[cluster]</span></div>
+        </div>
+        <div style="display:flex;justify-content:center"><div class="pop" style="animation-delay:450ms;padding:10px 16px;border-radius:999px;border:1.5px dashed #16161D;font-size:13px;font-weight:600">Auth: [provider] | sits beside the API</div></div>
+      </div>
+      <p class="mo">Motion: boxes pop left to right, lines draw, a dot travels each line 3 times then stops | Flutter: CustomPainter or a static SVG</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">35</span><h2>Tech stack</h2><span class="k">StackSection</span></div>
+      <p class="use">Every tool with the job it did. Better than a row of logos. Shown for Acharya Setu.</p>
+      <div class="stage" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:center">
+        <sc-for list="{{stack}}" as="t" hint-placeholder-count="4">
+          <div class="rise" style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC;animation-delay:{{t.d}}"><span aria-hidden="true" style="width:40px;height:40px;flex-shrink:0;border-radius:{{t.r}};background:{{t.c}}"></span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">{{t.name}}</span><span style="font-size:13px;color:#4A4A55">{{t.job}}</span></span></div>
+        </sc-for>
+      </div>
+      <p class="mo">Motion: tiles rise 60ms apart; logo slot replaces the shape in the build | Flutter: StackSection(items: name, role, svg)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">36</span><h2>API endpoints</h2><span class="k">EndpointsSection</span></div>
+      <p class="use">The routes that matter, with method and one line each. Shown for Grocery Mandi.</p>
+      <div class="stage" style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{eps}}" as="e" hint-placeholder-count="5">
+          <div class="ep rise" style="display:flex;align-items:center;gap:12px;min-height:50px;padding:0 12px;border-radius:14px;background:#FFFFFF;border:1px solid #E4E2DC;animation-delay:{{e.d}}"><span class="mono" style="width:56px;text-align:center;font-size:11px;font-weight:500;padding:4px 0;border-radius:8px;background:{{e.c}}">{{e.m}}</span><span class="mono" style="font-size:13px;flex:0 0 190px">{{e.path}}</span><span style="font-size:13px;color:#4A4A55">{{e.what}}</span></div>
+        </sc-for>
+      </div>
+      <p class="mo">Motion: rows rise 50ms apart; method chip colours: read, create, change, delete | Flutter: EndpointsSection(routes)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">37</span><h2>Data model</h2><span class="k">SchemaSection</span></div>
+      <p class="use">Main tables or collections and how they link. Three or four, not the whole database.</p>
+      <div class="stage" style="display:flex;align-items:center;gap:0">
+        <div class="pop" style="flex:1;border-radius:18px;overflow:hidden;background:#FFFFFF;border:1px solid #E4E2DC"><div class="disp" style="padding:10px 14px;background:#9EFFDD;font-size:16px">users</div><div class="mono" style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;font-size:12px"><span><b>id</b> uuid</span><span>name text</span><span>role enum</span></div></div>
+        <div style="flex:0 0 40px;height:2px;background:#16161D;position:relative" class="growx"><span class="mono" style="position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-size:11px">1:n</span></div>
+        <div class="pop" style="animation-delay:150ms;flex:1;border-radius:18px;overflow:hidden;background:#FFFFFF;border:1px solid #E4E2DC"><div class="disp" style="padding:10px 14px;background:#FFE98C;font-size:16px">orders</div><div class="mono" style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;font-size:12px"><span><b>id</b> uuid</span><span>user_id fk</span><span>total int</span></div></div>
+        <div style="flex:0 0 40px;height:2px;background:#16161D;position:relative;animation-delay:200ms" class="growx"><span class="mono" style="position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-size:11px">n:m</span></div>
+        <div class="pop" style="animation-delay:300ms;flex:1;border-radius:18px;overflow:hidden;background:#FFFFFF;border:1px solid #E4E2DC"><div class="disp" style="padding:10px 14px;background:#FFDAD7;font-size:16px">products</div><div class="mono" style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;font-size:12px"><span><b>id</b> uuid</span><span>seller_id fk</span><span>price int</span></div></div>
+      </div>
+      <p class="mo">Motion: tables pop in, relation lines draw between them | Flutter: SchemaSection(tables, links)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">38</span><h2>Terminal</h2><span class="k">TerminalSection</span></div>
+      <p class="use">A command and its real output: a training run, a benchmark, a deploy.</p>
+      <div class="stage" style="background:#16161D;color:#E8EAED">
+        <div style="display:flex;gap:6px;margin-bottom:12px"><span style="width:10px;height:10px;border-radius:999px;background:#FF584F"></span><span style="width:10px;height:10px;border-radius:999px;background:#FFB800"></span><span style="width:10px;height:10px;border-radius:999px;background:#00C781"></span></div>
+        <div class="mono" style="font-size:13px;line-height:1.8">
+          <div><span style="color:#9EFFDD">$</span> <span class="type" style="animation-delay:300ms">python train.py --epochs 10</span><span class="caret"></span></div>
+          <div class="rise" style="animation-delay:1300ms;color:#C9CED4">epoch 10/10 | loss [x] | val_acc [x]</div>
+          <div class="rise" style="animation-delay:1500ms;color:#C9CED4">saved model to ./model.pkl</div>
+          <div class="rise" style="animation-delay:1700ms;color:#9EFFDD">done in [time]</div>
+        </div>
+      </div>
+      <p class="mo">Motion: command types itself once, output lines appear 200ms apart | Flutter: TerminalSection(command, lines)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">39</span><h2>Features</h2><span class="k">FeaturesSection</span></div>
+      <p class="use">What the product does, as cards. Shown for Vaulto. Hover one.</p>
+      <div class="stage" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:center">
+        <div class="fcard rise" style="padding:16px;border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:8px"><span class="ic" aria-hidden="true" style="width:36px;height:36px;border-radius:999px;background:#212121"></span><span style="font-size:15px;font-weight:600">RSA-wrapped keys</span><span style="font-size:13px;color:#4A4A55">[One line]</span></div>
+        <div class="fcard rise" style="animation-delay:60ms;padding:16px;border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:8px"><span class="ic" aria-hidden="true" style="width:36px;height:36px;border-radius:999px;background:#9E9E9E"></span><span style="font-size:15px;font-weight:600">Symmetric data encryption</span><span style="font-size:13px;color:#4A4A55">[One line]</span></div>
+        <div class="fcard rise" style="animation-delay:120ms;padding:16px;border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:8px"><span class="ic" aria-hidden="true" style="width:36px;height:36px;border-radius:999px;background:#E0E0E0"></span><span style="font-size:15px;font-weight:600">Cards and notes</span><span style="font-size:13px;color:#4A4A55">[One line]</span></div>
+        <div class="fcard rise" style="animation-delay:180ms;padding:16px;border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:8px"><span class="ic" aria-hidden="true" style="width:36px;height:36px;border-radius:999px;background:#212121"></span><span style="font-size:15px;font-weight:600">[Feature]</span><span style="font-size:13px;color:#4A4A55">[One line]</span></div>
+      </div>
+      <p class="mo">Motion: cards rise 60ms apart; on hover the icon shape turns and squares off | Flutter: FeaturesSection(items)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">40</span><h2>Roles and permissions</h2><span class="k">RolesSection</span></div>
+      <p class="use">Who can do what, for multi-role apps like Grocery Mandi and Trance.</p>
+      <div class="stage" style="overflow-x:auto">
+        <table style="width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px">
+          <thead><tr><th scope="col" style="text-align:left;font-weight:500"></th><th scope="col" style="padding:6px"><span class="disp" style="display:inline-block;padding:6px 12px;border-radius:999px;background:#9EFFDD;font-size:14px">Admin</span></th><th scope="col" style="padding:6px"><span class="disp" style="display:inline-block;padding:6px 12px;border-radius:999px;background:#FFE98C;font-size:14px">Seller</span></th><th scope="col" style="padding:6px"><span class="disp" style="display:inline-block;padding:6px 12px;border-radius:999px;background:#C3DBF7;font-size:14px">Buyer</span></th></tr></thead>
+          <tbody>
+            <sc-for list="{{perms}}" as="p" hint-placeholder-count="4">
+              <tr><th scope="row" style="text-align:left;font-weight:500;padding:10px 12px;background:#FFFFFF;border-radius:12px 0 0 12px">{{p.name}}</th><td style="text-align:center;background:#FFFFFF"><span class="pop" aria-label="{{p.aL}}" style="display:inline-block;width:20px;height:20px;border-radius:999px;background:{{p.a}};animation-delay:{{p.d}}"></span></td><td style="text-align:center;background:#FFFFFF"><span class="pop" aria-label="{{p.sL}}" style="display:inline-block;width:20px;height:20px;border-radius:999px;background:{{p.s}};animation-delay:{{p.d}}"></span></td><td style="text-align:center;background:#FFFFFF;border-radius:0 12px 12px 0"><span class="pop" aria-label="{{p.bL}}" style="display:inline-block;width:20px;height:20px;border-radius:999px;background:{{p.b}};animation-delay:{{p.d}}"></span></td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+        <span class="mono" style="display:flex;gap:14px;margin-top:6px;font-size:11px;color:#4A4A55"><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:999px;background:#16161D"></span>can</span><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:999px;background:#E4E2DC"></span>can't</span></span>
+      </div>
+      <p class="mo">Motion: dots pop row by row | Flutter: RolesSection(roles, actions, matrix)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">41</span><h2>Links and repo</h2><span class="k">LinksSection</span></div>
+      <p class="use">Where to see it for real. Closes the page, just above the next project.</p>
+      <div class="stage" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:center">
+        <a class="lk rise" href="#repo" style="padding:16px;border-radius:18px;background:#16161D;color:#FAF9F6;display:flex;flex-direction:column;gap:10px"><span class="mono" style="font-size:11px;color:#C9CED4">GitHub</span><span class="disp" style="font-size:17px;color:#FAF9F6">[repo-name]</span><span class="mono" style="font-size:11px;color:#C9CED4">[lang] | [stars]</span></a>
+        <a class="lk rise" href="#live" style="animation-delay:80ms;padding:16px;border-radius:18px;background:#9EFFDD;display:flex;flex-direction:column;gap:10px"><span class="mono" style="font-size:11px">Live demo</span><span class="disp" style="font-size:17px">Try it ↗</span><span class="mono" style="font-size:11px">[url]</span></a>
+        <a class="lk rise" href="#store" style="animation-delay:160ms;padding:16px;border-radius:18px;background:#FFE98C;display:flex;flex-direction:column;gap:10px"><span class="mono" style="font-size:11px">Play Store</span><span class="disp" style="font-size:17px">Get the app ↗</span><span class="mono" style="font-size:11px">[installs]</span></a>
+      </div>
+      <p class="mo">Motion: cards rise 80ms apart, lift on hover | Flutter: LinksSection(repo, demo, store)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">42</span><h2>Version changes</h2><span class="k">ChangelogSection</span></div>
+      <p class="use">How the project grew: v1 to v2, or hackathon build to final. Added, changed, removed.</p>
+      <div class="stage" style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px"><span class="disp" style="padding:6px 12px;border-radius:999px;background:#E4E2DC;font-size:14px">v1</span><span class="growx" style="flex:1;height:2px;background:#16161D"></span><span class="disp pop" style="animation-delay:400ms;padding:6px 12px;border-radius:999px;background:#16161D;color:#FAF9F6;font-size:14px">v2</span></div>
+        <div class="rise" style="animation-delay:500ms;display:flex;gap:10px;align-items:baseline;padding:12px 14px;border-radius:14px;background:#D9F5EB"><span class="mono" style="font-size:11px;width:64px">added</span><span style="font-size:14px">[What's new]</span></div>
+        <div class="rise" style="animation-delay:560ms;display:flex;gap:10px;align-items:baseline;padding:12px 14px;border-radius:14px;background:#FFF2CC"><span class="mono" style="font-size:11px;width:64px">changed</span><span style="font-size:14px">[What changed and why]</span></div>
+        <div class="rise" style="animation-delay:620ms;display:flex;gap:10px;align-items:baseline;padding:12px 14px;border-radius:14px;background:#FDE5DF"><span class="mono" style="font-size:11px;width:64px">removed</span><span style="font-size:14px">[What you cut]</span></div>
+      </div>
+      <p class="mo">Motion: version line draws, v2 pops, change rows follow | Flutter: ChangelogSection(from, to, entries)</p>
+    </article>
+
+    <article class="cc" style="grid-column:1 / -1">
+      <div class="ch"><span class="num">43</span><h2>Tabs</h2><span class="k">TabsSection(children)</span></div>
+      <p class="use">A container that holds other sections and switches between them, e.g. one tab per role or per platform. Keeps long pages short. Try it.</p>
+      <div class="stage" style="display:flex;flex-direction:column;gap:14px">
+        <div role="tablist" aria-label="App views" style="position:relative;display:inline-flex;align-self:flex-start;padding:5px;border-radius:999px;background:#FFFFFF;border:1px solid #E4E2DC">
+          <span aria-hidden="true" style="position:absolute;top:5px;left:5px;height:42px;width:120px;border-radius:999px;background:#16161D;transform:{{pillX}};transition:transform 450ms cubic-bezier(.34,1.56,.64,1)"></span>
+          <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="position:relative;width:120px;height:42px;border:0;background:transparent;color:{{t.fg}};font:600 14px 'Instrument Sans',sans-serif;cursor:pointer;transition:color 300ms">{{t.name}}</button></sc-for>
+        </div>
+        <div role="tabpanel" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+          <sc-if value="{{show}}" hint-placeholder-val="{{true}}">
+            <div class="rise" style="grid-column:1 / 3;aspect-ratio:16/7;border-radius:18px;background:{{tabSoft}};display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:12px;color:#4A4A55">{{tabName}} dashboard | any section can sit here</span></div>
+            <div class="rise" style="animation-delay:80ms;border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC;padding:18px;display:flex;flex-direction:column;gap:8px"><span class="disp" style="font-size:20px">{{tabName}} can</span><span style="font-size:14px;color:#4A4A55;line-height:1.5">{{tabText}}</span></div>
+          </sc-if>
+        </div>
+      </div>
+      <p class="mo">Motion: the black pill slides to the tab with a spring; the new panel rises in | Flutter: TabsSection holding a list of sections</p>
+    </article>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { codeTab: 0, copied: false, tab: 0, show: true };
+  }
+  componentWillUnmount() { clearTimeout(this.cp); clearTimeout(this.tt); }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var snippets = [
+      ['vault.dart', 'final key = await rsa.decrypt(wrappedKey);\nfinal aes = AesGcm.with256bits();\nfinal secret = await aes.decrypt(\n  box, secretKey: SecretKey(key),\n);'],
+      ['encrypt.dart', 'final box = await aes.encrypt(\n  utf8.encode(password),\n  secretKey: SecretKey(key),\n);\nawait store.put(id, box);']
+    ];
+    var yes = '#16161D', no = '#E4E2DC';
+    var tabs = [
+      ['Admin', '#9EFFDD', 'See every order and sales statistic, and approve new sellers.'],
+      ['Seller', '#FFE98C', 'List products, set prices and stock, and track their own orders.'],
+      ['Buyer', '#C3DBF7', 'Browse, fill a cart, pay and follow delivery.']
+    ];
+    return {
+      codeTabs: snippets.map(function (t, i) { var on = s.codeTab === i; return { name: t[0], on: on ? 'true' : 'false', bg: on ? '#16161D' : 'transparent', fg: on ? '#E8EAED' : '#9AA3AE', pick: function () { self.setState({ codeTab: i }); } }; }),
+      code: snippets[s.codeTab][1],
+      copy: function () { self.setState({ copied: true }); clearTimeout(self.cp); self.cp = setTimeout(function () { self.setState({ copied: false }); }, 1600); },
+      copyLabel: s.copied ? 'Copied' : 'Copy',
+      copyBg: s.copied ? '#9EFFDD' : '#FFE98C',
+      copiedClass: s.copied ? 'copied' : '',
+      stack: [
+        { name: 'Flutter', job: 'Cross-platform app UI', c: '#B388FF', r: '999px', d: '0ms' },
+        { name: 'Dart', job: 'App logic', c: '#EBDDFF', r: '10px', d: '60ms' },
+        { name: 'Firestore', job: 'Real-time data', c: '#FFB800', r: '100% 0 0 0', d: '120ms' },
+        { name: 'Firebase Hosting', job: 'Web build', c: '#FFE98C', r: '999px 999px 0 0', d: '180ms' }
+      ],
+      eps: [
+        { m: 'GET', c: '#C3DBF7', path: '/products', what: 'List products by category', d: '0ms' },
+        { m: 'POST', c: '#9EFFDD', path: '/cart/items', what: 'Add an item to the cart', d: '50ms' },
+        { m: 'POST', c: '#9EFFDD', path: '/orders', what: 'Place an order', d: '100ms' },
+        { m: 'PATCH', c: '#FFE98C', path: '/products/:id', what: 'Seller updates stock', d: '150ms' },
+        { m: 'DELETE', c: '#FFAD99', path: '/products/:id', what: 'Admin removes a listing', d: '200ms' }
+      ],
+      perms: [
+        ['Browse products', 1, 1, 1], ['List products', 0, 1, 0], ['Place orders', 0, 0, 1], ['See all statistics', 1, 0, 0]
+      ].map(function (p, i) { return { name: p[0], a: p[1] ? yes : no, s: p[2] ? yes : no, b: p[3] ? yes : no, aL: p[1] ? 'Admin can' : 'Admin cannot', sL: p[2] ? 'Seller can' : 'Seller cannot', bL: p[3] ? 'Buyer can' : 'Buyer cannot', d: (200 + i * 100) + 'ms' }; }),
+      tabs: tabs.map(function (t, i) { var on = s.tab === i; return { name: t[0], on: on ? 'true' : 'false', fg: on ? '#FAF9F6' : '#16161D', pick: function () { if (self.state.tab === i) return; self.setState({ tab: i, show: false }); clearTimeout(self.tt); self.tt = setTimeout(function () { self.setState({ show: true }); }, 16); } }; }),
+      pillX: 'translateX(' + (s.tab * 120) + 'px)',
+      show: s.show,
+      tabName: tabs[s.tab][0],
+      tabSoft: tabs[s.tab][1],
+      tabText: tabs[s.tab][2]
+    };
+  }
+}
+</script>
+</body>
+</html>

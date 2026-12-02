@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sections: Data and charts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#16161D}a:hover{color:#3D5AFE}
+.disp{font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:-0.035em}
+.mono{font-family:'DM Mono',monospace}
+.cc{background:#FFFFFF;border:1px solid #E4E2DC;border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.ch{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.num{font-family:'DM Mono',monospace;font-size:13px;color:#C8372A}
+.ch h2{margin:0;font-family:'Outfit',sans-serif;font-weight:600;font-size:26px;letter-spacing:-0.03em}
+.k{font-family:'DM Mono',monospace;font-size:12px;color:#6B6B76;margin-left:auto}
+.use{margin:0;font-size:14px;line-height:1.5;color:#4A4A55}
+.mo{margin:0;font-family:'DM Mono',monospace;font-size:12px;line-height:1.5;color:#4A4A55;background:#F3F1EC;border-radius:10px;padding:8px 12px}
+.stage{border-radius:20px;background:#FAF9F6;padding:22px;flex:1;position:relative}
+.sample{position:absolute;right:14px;top:12px;font-family:'DM Mono',monospace;font-size:11px;color:#6B6B76;background:#FFFFFF;border:1px solid #E4E2DC;border-radius:999px;padding:3px 9px}
+.rise{animation:rise 600ms cubic-bezier(.16,1,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.pop{animation:pop 500ms cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.bar{transform-origin:bottom;animation:bar 900ms cubic-bezier(.34,1.56,.64,1) backwards;transition:filter 200ms}
+@keyframes bar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.bcol{position:relative}
+.bcol .tip{opacity:0;transform:translateY(6px);transition:opacity 200ms,transform 300ms cubic-bezier(.34,1.56,.64,1)}
+.bcol:hover .tip{opacity:1;transform:translateY(0)}
+.bcol:hover .bar{filter:brightness(.92)}
+.draw{animation:draw 1600ms cubic-bezier(.65,0,.35,1) backwards}
+@keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.seg1{animation:seg1 900ms cubic-bezier(.65,0,.35,1) 100ms backwards}
+@keyframes seg1{from{stroke-dasharray:0 377}}
+.seg2{animation:seg2 700ms cubic-bezier(.65,0,.35,1) 700ms backwards}
+@keyframes seg2{from{stroke-dasharray:0 377}}
+.seg3{animation:seg3 700ms cubic-bezier(.65,0,.35,1) 1100ms backwards}
+@keyframes seg3{from{stroke-dasharray:0 377}}
+.gauge{animation:gauge 1400ms cubic-bezier(.16,1,.3,1) 200ms backwards}
+@keyframes gauge{from{stroke-dasharray:0 283}}
+@property --n{syntax:'<integer>';initial-value:0;inherits:false}
+.count{counter-reset:n var(--n)}
+.count::after{content:counter(n)}
+.c21{animation:c21 1400ms cubic-bezier(.16,1,.3,1) 200ms forwards}@keyframes c21{to{--n:21}}
+.c78{animation:c78 1400ms cubic-bezier(.16,1,.3,1) 200ms forwards}@keyframes c78{to{--n:78}}
+.c404{animation:c404 1400ms cubic-bezier(.16,1,.3,1) 200ms forwards}@keyframes c404{to{--n:404}}
+.lrow{transition:background-color 300ms}
+.lrow:hover{background:#F3F1EC}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms !important;animation-delay:0ms !important;transition-duration:1ms !important}}
+</style>
+</helmet>
+<div style="width:1440px;min-height:3100px;box-sizing:border-box;padding:64px 80px;background:#FAF9F6;color:#16161D;font-family:'Instrument Sans',system-ui,sans-serif;display:flex;flex-direction:column;gap:36px">
+  <header style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px">
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:900px">
+      <span class="mono" style="font-size:13px;color:#6B6B76">Project page sections | 3 of 4</span>
+      <h1 class="disp" style="margin:0;font-size:72px;line-height:1">Data and charts</h1>
+      <p style="margin:0;font-size:18px;line-height:1.55;color:#4A4A55">For the ML projects and hackathon results. Charts are flat, use the project's own colours and animate once when they scroll into view. Numbers marked "sample data" are placeholders for the shape only; real values come from each project.</p>
+    </div>
+    <span aria-hidden="true" style="display:flex;align-items:flex-end;gap:6px;height:56px"><span style="width:18px;height:24px;border-radius:6px;background:#A4DA0C"></span><span style="width:18px;height:40px;border-radius:6px;background:#25BCB8"></span><span style="width:18px;height:56px;border-radius:6px;background:#FF584F"></span><span style="width:18px;height:32px;border-radius:6px;background:#8F9FEF"></span></span>
+  </header>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+
+    <article class="cc">
+      <div class="ch"><span class="num">24</span><h2>Stat tiles</h2><span class="k">StatsSection</span></div>
+      <p class="use">Two to four headline numbers. Real values only.</p>
+      <div class="stage" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:center">
+        <div class="rise" style="position:relative;overflow:hidden;padding:20px;border-radius:20px;background:#80FFB1"><span aria-hidden="true" style="position:absolute;right:-14px;top:-14px;width:50px;height:50px;border-radius:999px;background:#00BA48"></span><span class="disp count c78" style="display:block;font-size:48px;line-height:1"></span><span style="font-size:14px;color:#4A4A55">points (78.33)</span></div>
+        <div class="rise" style="animation-delay:80ms;position:relative;overflow:hidden;padding:20px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC"><span aria-hidden="true" style="position:absolute;right:-12px;top:-12px;width:44px;height:44px;border-radius:12px;background:#00BA48;opacity:.6"></span><span class="disp" style="display:block;font-size:48px;line-height:1">1st</span><span style="font-size:14px;color:#4A4A55">internal round</span></div>
+        <div class="rise" style="animation-delay:160ms;position:relative;overflow:hidden;padding:20px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC"><span aria-hidden="true" style="position:absolute;right:-8px;top:-4px;width:44px;height:40px;background:#00BA48;opacity:.6;clip-path:polygon(50% 0,100% 100%,0 100%)"></span><span class="disp count c404" style="display:block;font-size:48px;line-height:1"></span><span style="font-size:14px;color:#4A4A55">Founders</span></div>
+      </div>
+      <p class="mo">Motion: tiles rise 80ms apart, numbers count up with ease-out | Flutter: StatsSection + TweenAnimationBuilder</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">25</span><h2>Bar chart</h2><span class="k">BarChartSection</span></div>
+      <p class="use">Comparing a few values, e.g. accuracy of each model tried. Hover a bar.</p>
+      <div class="stage" role="img" aria-label="Bar chart, sample data: accuracy of five models">
+        <span class="sample">sample data</span>
+        <div style="position:relative;height:220px;margin-top:22px;display:flex;align-items:flex-end;gap:14px;padding:0 4px;border-bottom:1.5px solid #16161D;background:repeating-linear-gradient(to top,transparent 0 54px,#E4E2DC 54px 55px)">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="5">
+            <div class="bcol" style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center">
+              <span class="tip mono" style="font-size:12px;background:#16161D;color:#FAF9F6;padding:3px 8px;border-radius:8px;margin-bottom:6px">{{b.v}}%</span>
+              <div class="bar" style="width:100%;height:{{b.h}};border-radius:12px 12px 4px 4px;background:{{b.c}};animation-delay:{{b.d}}"></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:14px;padding:8px 4px 0"><sc-for list="{{bars}}" as="b" hint-placeholder-count="5"><span class="mono" style="flex:1;text-align:center;font-size:11px;color:#4A4A55">{{b.name}}</span></sc-for></div>
+      </div>
+      <p class="mo">Motion: bars grow from the axis with a small bounce, 80ms apart; value tag pops on hover | Flutter: fl_chart BarChart</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">26</span><h2>Line chart</h2><span class="k">LineChartSection</span></div>
+      <p class="use">Change over time: training and validation loss, runs per over, users per week. Toggle series.</p>
+      <div class="stage">
+        <span class="sample">sample data</span>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <button type="button" onClick="{{toggleTrain}}" aria-pressed="{{trainOn}}" style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #E4E2DC;background:#FFFFFF;font:500 13px 'Instrument Sans',sans-serif;cursor:pointer;opacity:{{trainO}}"><span style="width:14px;height:4px;border-radius:2px;background:#5F78EB"></span>Training</button>
+          <button type="button" onClick="{{toggleVal}}" aria-pressed="{{valOn}}" style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #E4E2DC;background:#FFFFFF;font:500 13px 'Instrument Sans',sans-serif;cursor:pointer;opacity:{{valO}}"><span style="width:14px;height:4px;border-radius:2px;background:#FF584F"></span>Validation</button>
+        </div>
+        <svg viewBox="0 0 520 200" role="img" aria-label="Line chart, sample data: loss falling over 10 epochs" style="width:100%;height:auto;display:block">
+          <g stroke="#E4E2DC" stroke-width="1"><line x1="0" y1="40" x2="520" y2="40"></line><line x1="0" y1="90" x2="520" y2="90"></line><line x1="0" y1="140" x2="520" y2="140"></line></g>
+          <line x1="0" y1="190" x2="520" y2="190" stroke="#16161D" stroke-width="1.5"></line>
+          <path class="draw" d="M0 20 C 60 70, 110 110, 170 128 S 300 160, 360 166 S 470 172, 520 174" fill="none" stroke="#5F78EB" stroke-width="4" stroke-linecap="round" stroke-dasharray="600" style="opacity:{{trainO}};transition:opacity 300ms"></path>
+          <path class="draw" style="animation-delay:300ms;opacity:{{valO}};transition:opacity 300ms" d="M0 30 C 60 76, 110 112, 170 132 S 300 148, 360 146 S 470 140, 520 136" fill="none" stroke="#FF584F" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8"></path>
+          <circle class="pop" style="animation-delay:1600ms" cx="360" cy="146" r="7" fill="#FFFFFF" stroke="#FF584F" stroke-width="3"></circle>
+        </svg>
+        <span class="mono" style="font-size:11px;color:#4A4A55">Epoch | the ring marks where validation stops improving</span>
+      </div>
+      <p class="mo">Motion: lines draw left to right over 1.6s, then the key point pops | Flutter: fl_chart LineChart</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">27</span><h2>Donut</h2><span class="k">DonutSection</span></div>
+      <p class="use">Parts of a whole: train/test split, class balance, time spent. Three to five slices.</p>
+      <div class="stage" style="display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+        <span class="sample">sample data</span>
+        <svg width="180" height="180" viewBox="0 0 160 160" role="img" aria-label="Donut chart, sample data: 70% train, 15% validation, 15% test" style="transform:rotate(-90deg)">
+          <circle cx="80" cy="80" r="60" fill="none" stroke="#EFEDE7" stroke-width="26"></circle>
+          <circle class="seg1" cx="80" cy="80" r="60" fill="none" stroke="#A4DA0C" stroke-width="26" stroke-dasharray="262 377"></circle>
+          <circle class="seg2" cx="80" cy="80" r="60" fill="none" stroke="#25BCB8" stroke-width="26" stroke-dasharray="55 377" stroke-dashoffset="-264"></circle>
+          <circle class="seg3" cx="80" cy="80" r="60" fill="none" stroke="#5F78EB" stroke-width="26" stroke-dasharray="55 377" stroke-dashoffset="-321"></circle>
+        </svg>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+          <li class="rise" style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:14px;border-radius:4px;background:#A4DA0C"></span><span class="disp" style="font-size:22px;width:56px">70%</span><span style="font-size:14px;color:#4A4A55">Training</span></li>
+          <li class="rise" style="animation-delay:600ms;display:flex;align-items:center;gap:10px"><span style="width:14px;height:14px;border-radius:999px;background:#25BCB8"></span><span class="disp" style="font-size:22px;width:56px">15%</span><span style="font-size:14px;color:#4A4A55">Validation</span></li>
+          <li class="rise" style="animation-delay:1000ms;display:flex;align-items:center;gap:10px"><span style="width:14px;height:13px;background:#5F78EB;clip-path:polygon(50% 0,100% 100%,0 100%)"></span><span class="disp" style="font-size:22px;width:56px">15%</span><span style="font-size:14px;color:#4A4A55">Test</span></li>
+        </ul>
+      </div>
+      <p class="mo">Motion: slices sweep in one after another, legend rows follow each slice | Flutter: fl_chart PieChart (centerSpaceRadius)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">28</span><h2>Confusion matrix</h2><span class="k">MatrixSection</span></div>
+      <p class="use">How a classifier gets things right and wrong, e.g. the shopper purchase model.</p>
+      <div class="stage" style="display:flex;justify-content:center;align-items:center">
+        <span class="sample">sample data</span>
+        <div style="display:grid;grid-template-columns:90px 130px 130px;grid-template-rows:auto 110px 110px;gap:8px;align-items:center">
+          <span></span><span class="mono" style="font-size:12px;text-align:center">Predicted: no</span><span class="mono" style="font-size:12px;text-align:center">Predicted: yes</span>
+          <span class="mono" style="font-size:12px;text-align:right">Actual: no</span>
+          <div class="pop" style="height:100%;border-radius:18px;background:#25BCB8;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#FFFFFF"><span class="disp" style="font-size:30px">[n]</span><span class="mono" style="font-size:11px">true negative</span></div>
+          <div class="pop" style="animation-delay:100ms;height:100%;border-radius:18px;background:#D7EFF1;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="disp" style="font-size:30px">[n]</span><span class="mono" style="font-size:11px">false positive</span></div>
+          <span class="mono" style="font-size:12px;text-align:right">Actual: yes</span>
+          <div class="pop" style="animation-delay:200ms;height:100%;border-radius:18px;background:#A6E1DF;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="disp" style="font-size:30px">[n]</span><span class="mono" style="font-size:11px">false negative</span></div>
+          <div class="pop" style="animation-delay:300ms;height:100%;border-radius:18px;background:#1A8F8C;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#FFFFFF"><span class="disp" style="font-size:30px">[n]</span><span class="mono" style="font-size:11px">true positive</span></div>
+        </div>
+      </div>
+      <p class="mo">Motion: cells pop in reading order; colour depth = count | Flutter: GridView of cells, colour lerped by value</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">29</span><h2>Leaderboard</h2><span class="k">LeaderboardSection</span></div>
+      <p class="use">Where you placed against others: Kaggle, Shell AI, hackathon rounds. Your row stands out.</p>
+      <div class="stage" style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{board}}" as="r" hint-placeholder-count="5">
+          <div class="lrow rise" style="display:flex;align-items:center;gap:14px;height:52px;padding:0 16px;border-radius:16px;background:{{r.bg}};border:{{r.border}};animation-delay:{{r.d}}">
+            <span class="disp" style="width:32px;font-size:20px">{{r.rank}}</span>
+            <span style="flex:1;font-size:15px;font-weight:{{r.w}}">{{r.team}}</span>
+            <span class="mono" style="font-size:14px">{{r.score}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p class="mo">Motion: rows rise top to bottom; your row slides in last from the side and settles in place | Flutter: LeaderboardSection(rows, highlight)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">30</span><h2>Metrics table</h2><span class="k">TableSection</span></div>
+      <p class="use">Several models or versions across several metrics. The best value in each column is marked.</p>
+      <div class="stage" style="overflow-x:auto">
+        <span class="sample">sample data</span>
+        <table style="width:100%;border-collapse:separate;border-spacing:0;font-size:14px;margin-top:20px">
+          <thead><tr><th scope="col" class="mono" style="text-align:left;font-weight:500;font-size:12px;padding:10px 12px;border-bottom:1.5px solid #16161D">Model</th><th scope="col" class="mono" style="text-align:right;font-weight:500;font-size:12px;padding:10px 12px;border-bottom:1.5px solid #16161D">Accuracy</th><th scope="col" class="mono" style="text-align:right;font-weight:500;font-size:12px;padding:10px 12px;border-bottom:1.5px solid #16161D">F1</th><th scope="col" class="mono" style="text-align:right;font-weight:500;font-size:12px;padding:10px 12px;border-bottom:1.5px solid #16161D">Train time</th></tr></thead>
+          <tbody>
+            <tr class="lrow"><th scope="row" style="text-align:left;font-weight:500;padding:12px;border-bottom:1px solid #E4E2DC">Logistic regression</th><td class="mono" style="text-align:right;padding:12px;border-bottom:1px solid #E4E2DC">0.81</td><td class="mono" style="text-align:right;padding:12px;border-bottom:1px solid #E4E2DC">0.62</td><td class="mono" style="text-align:right;padding:12px;border-bottom:1px solid #E4E2DC"><span style="background:#E9F6C7;padding:3px 8px;border-radius:8px">4s</span></td></tr>
+            <tr class="lrow"><th scope="row" style="text-align:left;font-weight:500;padding:12px;border-bottom:1px solid #E4E2DC">Random forest</th><td class="mono" style="text-align:right;padding:12px;border-bottom:1px solid #E4E2DC">0.86</td><td class="mono" style="text-align:right;padding:12px;border-bottom:1px solid #E4E2DC">0.68</td><td class="mono" style="text-align:right;padding:12px;border-bottom:1px solid #E4E2DC">41s</td></tr>
+            <tr class="lrow"><th scope="row" style="text-align:left;font-weight:600;padding:12px;border-bottom:1px solid #E4E2DC">XGBoost</th><td class="mono" style="text-align:right;padding:12px;border-bottom:1px solid #E4E2DC"><span style="background:#E9F6C7;padding:3px 8px;border-radius:8px">0.89</span></td><td class="mono" style="text-align:right;padding:12px;border-bottom:1px solid #E4E2DC"><span style="background:#E9F6C7;padding:3px 8px;border-radius:8px">0.71</span></td><td class="mono" style="text-align:right;padding:12px;border-bottom:1px solid #E4E2DC">28s</td></tr>
+          </tbody>
+        </table>
+        <span class="mono" style="display:block;margin-top:10px;font-size:11px;color:#4A4A55">Highlight = best in column</span>
+      </div>
+      <p class="mo">Motion: rows fade in; best-value highlights pop last | Flutter: DataTable restyled, scrolls sideways on phones</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">31</span><h2>Score gauge</h2><span class="k">GaugeSection</span></div>
+      <p class="use">One score out of a maximum: judges' points, accuracy, a Lighthouse score.</p>
+      <div class="stage" style="display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap">
+        <div style="position:relative;width:240px;height:140px">
+          <svg width="240" height="140" viewBox="0 0 220 125" role="img" aria-label="Gauge: 78.33 out of 100 points">
+            <path d="M20 115 A 90 90 0 0 1 200 115" fill="none" stroke="#EFEDE7" stroke-width="22" stroke-linecap="round"></path>
+            <path class="gauge" d="M20 115 A 90 90 0 0 1 200 115" fill="none" stroke="#00BA48" stroke-width="22" stroke-linecap="round" stroke-dasharray="221 283"></path>
+          </svg>
+          <div style="position:absolute;left:0;right:0;bottom:4px;display:flex;flex-direction:column;align-items:center"><span class="disp" style="font-size:40px;line-height:1">78.33</span><span class="mono" style="font-size:12px;color:#4A4A55">of 100 points</span></div>
+        </div>
+        <div class="rise" style="animation-delay:900ms;display:flex;flex-direction:column;gap:6px;max-width:200px"><span class="disp" style="font-size:20px">Highest in the internal round</span><span style="font-size:14px;color:#4A4A55">Smart India Hackathon 2023</span></div>
+      </div>
+      <p class="mo">Motion: arc fills with a long ease-out, caption rises when it lands | Flutter: CustomPainter arc + TweenAnimationBuilder</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">32</span><h2>Dataset card</h2><span class="k">DatasetSection</span></div>
+      <p class="use">What the model learned from: source, size, features and target. Sits before the results.</p>
+      <div class="stage">
+        <div class="rise" style="position:relative;overflow:hidden;border-radius:20px;background:#E9F6C7;padding:22px;display:flex;flex-direction:column;gap:14px">
+          <span aria-hidden="true" style="position:absolute;right:-26px;top:-26px;width:100px;height:100px;border-radius:24px;background:#A4DA0C;rotate:14deg"></span>
+          <div style="position:relative;display:flex;flex-direction:column;gap:4px"><span class="mono" style="font-size:12px">Dataset | Data Into IPL</span><span class="disp" style="font-size:24px">Every IPL season, ball by ball</span></div>
+          <dl style="position:relative;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+            <div style="padding:12px;border-radius:14px;background:#FFFFFF"><dt class="mono" style="font-size:11px;color:#4A4A55">Rows</dt><dd class="disp" style="margin:2px 0 0;font-size:22px">[n]</dd></div>
+            <div style="padding:12px;border-radius:14px;background:#FFFFFF"><dt class="mono" style="font-size:11px;color:#4A4A55">Columns</dt><dd class="disp" style="margin:2px 0 0;font-size:22px">[n]</dd></div>
+            <div style="padding:12px;border-radius:14px;background:#FFFFFF"><dt class="mono" style="font-size:11px;color:#4A4A55">Source</dt><dd style="margin:4px 0 0;font-size:14px;font-weight:600">[Kaggle / own]</dd></div>
+          </dl>
+          <div style="position:relative;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="mono" style="font-size:12px;margin-right:4px">Features</span><span class="mono pop" style="animation-delay:300ms;height:28px;padding:0 10px;border-radius:999px;background:#FFFFFF;font-size:12px;display:inline-flex;align-items:center">batting team</span><span class="mono pop" style="animation-delay:360ms;height:28px;padding:0 10px;border-radius:999px;background:#FFFFFF;font-size:12px;display:inline-flex;align-items:center">venue</span><span class="mono pop" style="animation-delay:420ms;height:28px;padding:0 10px;border-radius:999px;background:#FFFFFF;font-size:12px;display:inline-flex;align-items:center">players</span><span class="mono pop" style="animation-delay:480ms;height:28px;padding:0 10px;border-radius:999px;background:#16161D;color:#FAF9F6;font-size:12px;display:inline-flex;align-items:center">target: powerplay runs</span></div>
+        </div>
+      </div>
+      <p class="mo">Motion: card rises, feature chips pop in; the target chip comes last | Flutter: DatasetSection(source, rows, cols, features, target)</p>
+    </article>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { train: true, val: true };
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var data = [['LogReg', 81, '#D7EFF1'], ['KNN', 78, '#D7EFF1'], ['SVM', 84, '#A6E1DF'], ['Forest', 86, '#A6E1DF'], ['XGBoost', 89, '#25BCB8']];
+    return {
+      bars: data.map(function (d, i) { return { name: d[0], v: d[1], h: ((d[1] - 60) / 40 * 100) + '%', c: d[2], d: (i * 80) + 'ms' }; }),
+      trainOn: s.train ? 'true' : 'false', valOn: s.val ? 'true' : 'false',
+      trainO: s.train ? '1' : '.25', valO: s.val ? '1' : '.25',
+      toggleTrain: function () { self.setState({ train: !self.state.train }); },
+      toggleVal: function () { self.setState({ val: !self.state.val }); },
+      board: [
+        { rank: '1', team: '404 Founders (us)', score: '78.33', bg: '#80FFB1', border: '1.5px solid #16161D', w: '700', d: '400ms' },
+        { rank: '2', team: '[Team]', score: '[score]', bg: '#FFFFFF', border: '1px solid #E4E2DC', w: '500', d: '0ms' },
+        { rank: '3', team: '[Team]', score: '[score]', bg: '#FFFFFF', border: '1px solid #E4E2DC', w: '500', d: '80ms' },
+        { rank: '4', team: '[Team]', score: '[score]', bg: '#FFFFFF', border: '1px solid #E4E2DC', w: '500', d: '160ms' },
+        { rank: '5', team: '[Team]', score: '[score]', bg: '#FFFFFF', border: '1px solid #E4E2DC', w: '500', d: '240ms' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

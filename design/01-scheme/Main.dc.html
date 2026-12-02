@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scheme: Paint Chips</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#3D5AFE}a:hover{color:#16161D}
+.disp{font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:-0.035em}
+.mono{font-family:'DM Mono',monospace}
+.tag{display:inline-flex;align-items:center;gap:6px;width:max-content;height:32px;padding:0 14px;border-radius:999px;border:1.5px solid currentColor;background:#FFFFFF;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:14px}
+.btn{transition:transform 300ms cubic-bezier(.34,1.56,.64,1),background-color 300ms,color 300ms}
+.btn:hover{transform:translateY(-3px)}
+.btn-ink:hover{background:#3D5AFE;color:#FFFFFF}
+.btn-line:hover{background:#16161D;color:#FAF9F6}
+.btn-link .arr{display:inline-block;transition:transform 300ms cubic-bezier(.34,1.56,.64,1)}
+.btn-link:hover .arr{transform:translateX(6px)}
+.mini{transition:transform 300ms cubic-bezier(.16,1,.3,1)}
+.mini:hover{transform:translateY(-6px)}
+.mini .shp{transition:transform 600ms cubic-bezier(.34,1.56,.64,1),border-radius 600ms cubic-bezier(.34,1.56,.64,1)}
+.mini:hover .shp{transform:rotate(90deg) scale(1.1);border-radius:24px}
+.chip{transition:transform 300ms cubic-bezier(.34,1.56,.64,1)}
+.chip:hover{transform:translateY(-6px) rotate(-2deg)}
+@media (prefers-reduced-motion:reduce){.btn,.mini,.mini .shp,.chip,.btn-link .arr{transition:none}}
+</style>
+</helmet>
+<div style="width:1440px;height:1640px;box-sizing:border-box;padding:64px 80px;background:#FAF9F6;color:#16161D;font-family:'Instrument Sans',system-ui,sans-serif;display:flex;flex-direction:column;gap:48px;overflow:hidden;position:relative">
+
+  <div aria-hidden="true" style="position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:999px;background:#FFE98C"></div>
+  <div aria-hidden="true" style="position:absolute;right:150px;top:70px;width:110px;height:110px;border-radius:100% 0 0 0;background:#FF584F"></div>
+  <div aria-hidden="true" style="position:absolute;right:60px;top:200px;width:76px;height:76px;border-radius:18px;background:#5C5FFA;transform:rotate(14deg)"></div>
+
+  <header style="display:flex;flex-direction:column;gap:14px;max-width:860px;position:relative">
+    <span class="mono" style="font-size:13px;color:#6B6B76">Design scheme | v2 | light, built from your project colours</span>
+    <h1 class="disp" style="margin:0;font-size:120px;line-height:.95">Paint chips</h1>
+    <p style="margin:0;font-size:19px;line-height:1.55;color:#4A4A55;max-width:760px">The site itself stays paper and ink, and every project brings its own colour pair from <span class="mono" style="font-size:16px;color:#16161D">all_projects.dart</span>. Geometric shapes carry over from today's background shapes, and Outfit, a round geometric display face, carries the same geometry into the type. It is the grown-up relative of the Comfortaa you use today.</p>
+  </header>
+
+  <section style="display:flex;flex-direction:column;gap:18px">
+    <div style="display:flex;align-items:baseline;gap:14px"><span class="mono" style="font-size:15px;color:#C8372A">01</span><h2 class="disp" style="margin:0;font-size:32px">Colour</h2><span style="font-size:15px;color:#6B6B76">Chrome is neutral so the projects can be loud. Ink fills the buttons; cobalt is for links and focus only.</span></div>
+    <div style="display:flex;gap:12px">
+      <sc-for list="{{chrome}}" as="s" hint-placeholder-count="7">
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+          <div style="height:72px;border-radius:14px;border:1px solid #E4E2DC;background:{{s.hex}}"></div>
+          <span style="font-size:14px;font-weight:600">{{s.name}}</span>
+          <span class="mono" style="font-size:12px;color:#6B6B76">{{s.hex}} | {{s.role}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:6px"><span class="mono" style="font-size:12px;color:#6B6B76">Project chips, straight from your template data (soft = page wash, strong = shapes)</span><span class="tag" style="color:#3D5AFE;rotate:-2deg">Hover one</span></div>
+    <div style="display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:10px">
+      <sc-for list="{{projects}}" as="p" hint-placeholder-count="21">
+        <div class="chip" style="display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#FFFFFF;border:1px solid #E4E2DC">
+          <div style="height:44px;background:{{p.soft}}"></div>
+          <div style="height:30px;background:{{p.strong}}"></div>
+          <span style="padding:6px 8px 8px;font-size:11px;line-height:1.25;font-weight:500;min-height:28px">{{p.name}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px">
+    <section style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:baseline;gap:14px"><span class="mono" style="font-size:15px;color:#C8372A">02</span><h2 class="disp" style="margin:0;font-size:32px">Type</h2><span style="font-size:15px;color:#6B6B76">Outfit | Instrument Sans | DM Mono</span></div>
+      <div style="display:flex;flex-direction:column;border-top:1px solid #E4E2DC">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #E4E2DC"><span class="disp" style="font-size:84px;line-height:.98">Display</span><span class="mono" style="font-size:12px;color:#6B6B76;text-align:right">112 / 0.98 | 600 | -3.5%<br>phone 52</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #E4E2DC"><span class="disp" style="font-size:52px;line-height:1">Heading 1</span><span class="mono" style="font-size:12px;color:#6B6B76;text-align:right">72 / 1.0 | 600<br>phone 40</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #E4E2DC"><span class="disp" style="font-size:22px">Heading 2, card titles</span><span class="mono" style="font-size:12px;color:#6B6B76">24 to 32 | 600</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #E4E2DC"><span style="font-size:28px;font-weight:600;letter-spacing:-0.01em">Sub-headline in Instrument Sans</span><span class="mono" style="font-size:12px;color:#6B6B76">36 | 600</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #E4E2DC"><span style="font-size:17px;line-height:1.6;color:#4A4A55">Body copy is Instrument Sans: warm, readable, not Inter.</span><span class="mono" style="font-size:12px;color:#6B6B76">17 / 1.6 | 400</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #E4E2DC"><span class="mono" style="font-size:13px;color:#4A4A55">2023 | Flutter | 404 Founders</span><span class="mono" style="font-size:12px;color:#6B6B76">13 | meta, sentence case</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0;border-bottom:1px solid #E4E2DC"><span class="tag" style="color:#C8372A;rotate:-2deg">My first ever project</span><span class="mono" style="font-size:12px;color:#6B6B76">Tag note | max one per section</span></div>
+      </div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:baseline;gap:14px"><span class="mono" style="font-size:15px;color:#C8372A">03</span><h2 class="disp" style="margin:0;font-size:32px">Components</h2><span style="font-size:15px;color:#6B6B76">Hover them</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <a href="#" class="btn btn-ink" style="display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:999px;background:#16161D;color:#FAF9F6;font-weight:600;font-size:16px;text-decoration:none">See the work</a>
+        <a href="#" class="btn btn-line" style="display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:999px;border:1.5px solid #16161D;color:#16161D;font-weight:600;font-size:16px;text-decoration:none">Resume</a>
+        <a href="#" class="btn btn-link" style="display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 4px;color:#16161D;font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:#3D5AFE">All 21 projects <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <span style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;border:1px solid #E4E2DC;font-size:14px"><span style="width:10px;height:10px;border-radius:2px;background:#16161D"></span>Development</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;border:1px solid #E4E2DC;font-size:14px"><span style="width:10px;height:10px;border-radius:999px;background:#16161D"></span>Machine learning</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;border:1px solid #E4E2DC;font-size:14px"><span style="width:11px;height:10px;background:#16161D;clip-path:polygon(50% 0,100% 100%,0 100%)"></span>Hackathon</span>
+        <span style="display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;background:#16161D;color:#FAF9F6;font-size:14px;font-weight:500">Selected</span>
+        <span class="mono" style="display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:8px;background:#EFEDE7;font-size:12px">Flutter</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+        <a href="#" class="mini" style="display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#EBDDFF;text-decoration:none;color:#16161D">
+          <div style="height:130px;position:relative;overflow:hidden"><div class="shp" style="position:absolute;right:-20px;top:-20px;width:120px;height:120px;border-radius:999px;background:#B388FF"></div><div style="position:absolute;left:16px;bottom:-14px;width:62%;height:96px;border-radius:12px;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:11px;color:#6B6B76">screens</span></div></div>
+          <div style="padding:22px 18px 16px;background:#FFFFFF;display:flex;flex-direction:column;gap:4px"><span class="mono" style="font-size:12px;color:#6B6B76">Development</span><span class="disp" style="font-size:19px">Acharya Setu</span></div>
+        </a>
+        <div style="position:relative;border-radius:20px;border:1.5px dashed #D3D0C7;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:6px">
+          <span class="tag" style="color:#3D5AFE;rotate:-3deg">We won the internal round</span>
+          <svg width="90" height="40" viewBox="0 0 90 40" aria-hidden="true"><path d="M4 6 C 30 36, 60 36, 82 14 M70 12 L83 13 L80 26" fill="none" stroke="#3D5AFE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span class="mono" style="font-size:12px;color:#6B6B76">Tag note + drawn arrow</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:baseline;gap:14px"><span class="mono" style="font-size:15px;color:#C8372A">04</span><h2 class="disp" style="margin:0;font-size:32px">Shape kit and layout</h2><span style="font-size:15px;color:#6B6B76">Six shapes, always in a project's strong colour. 12 columns | 1200 max | 24 gutter | radius 12 / 20 / pill</span></div>
+    <div style="display:flex;align-items:flex-end;gap:36px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:96px;height:96px;border-radius:999px;background:#FF584F"></div><span class="mono" style="font-size:12px;color:#6B6B76">circle</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:96px;height:48px;border-radius:96px 96px 0 0;background:#FFB800"></div><span class="mono" style="font-size:12px;color:#6B6B76">half</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:96px;height:96px;border-radius:100% 0 0 0;background:#5C5FFA"></div><span class="mono" style="font-size:12px;color:#6B6B76">quarter</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:120px;height:52px;border-radius:999px;background:#00C781"></div><span class="mono" style="font-size:12px;color:#6B6B76">pill</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:88px;height:88px;border-radius:24px;background:#25BCB8;transform:rotate(12deg)"></div><span class="mono" style="font-size:12px;color:#6B6B76">tile</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:100px;height:88px;background:#F29C73;clip-path:polygon(50% 0,100% 100%,0 100%)"></div><span class="mono" style="font-size:12px;color:#6B6B76">triangle</span></div>
+      <div style="flex:1"></div>
+      <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;width:520px;height:96px">
+        <sc-for list="{{cols}}" as="c" hint-placeholder-count="12"><div style="background:rgba(61,90,254,.07);border:1px dashed rgba(61,90,254,.35);border-radius:4px"></div></sc-for>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var P = function (name, soft, strong) { return { name: name, soft: soft, strong: strong }; };
+    return {
+      chrome: [
+        { name: 'Paper', hex: '#FAF9F6', role: 'page' },
+        { name: 'White', hex: '#FFFFFF', role: 'cards' },
+        { name: 'Ink', hex: '#16161D', role: 'text, buttons' },
+        { name: 'Ink 2', hex: '#4A4A55', role: 'body' },
+        { name: 'Muted', hex: '#6B6B76', role: 'meta (5:1)' },
+        { name: 'Line', hex: '#E4E2DC', role: 'hairlines' },
+        { name: 'Cobalt', hex: '#3D5AFE', role: 'links, focus' }
+      ],
+      projects: [
+        P('Gen AI Exchange', '#F2E3DC', '#D14A3D'), P('ONDC', '#E9F4FF', '#8F9FEF'), P('Samsung SFT', '#FFAD99', '#F55138'),
+        P('SIH 2023', '#80FFB1', '#00BA48'), P('FOSS Overflow', '#C3DBF7', '#4075E6'), P('Shell AI', '#FFE98C', '#FF584F'),
+        P('Vaulto', '#E0E0E0', '#212121'), P('Grocery Mandi', '#9EFFDD', '#00C781'), P('Trance', '#BDBEFF', '#5C5FFA'),
+        P('BDM', '#90C0F0', '#012E46'), P('Acharya Setu', '#EBDDFF', '#B388FF'), P('Portfolio', '#FFDAD7', '#FE7866'),
+        P('Hospital Mgmt', '#D8EFFF', '#05B2F4'), P('E-commerce', '#D7EFF1', '#25BCB8'), P('Data Into IPL', '#E9F6C7', '#A4DA0C'),
+        P('Kastor', '#F2E3DC', '#C17851'), P('Classic Snake', '#E7F6EE', '#82D0A7'), P('Machine Learning', '#E9F4FF', '#8F9FEF'),
+        P('LetsTalkk', '#ECEFFE', '#5F78EB'), P('Yoshop', '#E2F8FD', '#7677D2'), P('Holomorphic Bot', '#F7E1D7', '#F29C73')
+      ],
+      cols: [1,2,3,4,5,6,7,8,9,10,11,12]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile: how sections adapt</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#16161D}
+.disp{font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:-0.035em}
+.mono{font-family:'DM Mono',monospace}
+.phone{width:390px;height:1640px;border-radius:44px;background:#FAF9F6;box-shadow:0 0 0 10px #16161D;overflow:hidden;display:flex;flex-direction:column;gap:22px;padding:28px 16px;box-sizing:border-box}
+.lbl{font-family:'DM Mono',monospace;font-size:11px;color:#C8372A}
+.hs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.hbar{transform-origin:left;animation:hb 900ms cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes hb{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms !important;animation-delay:0ms !important;transition-duration:1ms !important}}
+</style>
+</helmet>
+<div style="width:1440px;height:2100px;box-sizing:border-box;padding:56px 80px;background:#FAF9F6;color:#16161D;font-family:'Instrument Sans',system-ui,sans-serif;display:flex;flex-direction:column;gap:40px;overflow:hidden">
+  <header style="display:flex;gap:48px;align-items:flex-start">
+    <div style="flex:0 0 420px;display:flex;flex-direction:column;gap:10px">
+      <span class="mono" style="font-size:13px;color:#6B6B76">Mobile | 43 sections, one set of rules</span>
+      <h1 class="disp" style="margin:0;font-size:60px;line-height:1">How sections adapt to a phone</h1>
+    </div>
+    <ol style="flex:1;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;font-size:15px;line-height:1.45;color:#4A4A55">
+      <li><strong style="color:#16161D">1. One column.</strong> Everything stacks with 16px side gutters.</li>
+      <li><strong style="color:#16161D">2. Media goes full bleed.</strong> Images, slides and video run edge to edge.</li>
+      <li><strong style="color:#16161D">3. Wide things scroll in their own box.</strong> Tables, code and filmstrips; the page never scrolls sideways.</li>
+      <li><strong style="color:#16161D">4. Charts turn sideways.</strong> Vertical bars become horizontal so labels fit.</li>
+      <li><strong style="color:#16161D">5. Side by side becomes top to bottom.</strong> Arrows rotate to point down.</li>
+      <li><strong style="color:#16161D">6. Hover becomes press.</strong> Cards squeeze to 97% on tap; tooltips open on tap.</li>
+      <li><strong style="color:#16161D">7. Grids collapse to lists.</strong> Matrices become one card per row or role.</li>
+      <li><strong style="color:#16161D">8. TOC is a pill at the bottom.</strong> Tapping it opens a sheet. No fold line on phones.</li>
+    </ol>
+  </header>
+
+  <div style="display:flex;gap:44px;justify-content:center">
+
+    <div class="phone">
+      <span class="disp" style="font-size:24px">Story and media</span>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">05 Problem and solution | stacks, arrow points down</span>
+        <div style="padding:16px;border-radius:18px;background:#FDE5DF"><span class="mono" style="font-size:11px">Problem</span><div class="disp" style="font-size:18px;margin-top:4px">Teachers spend only 19% of their time teaching</div></div>
+        <span aria-hidden="true" style="align-self:center;width:40px;height:40px;border-radius:999px;background:#16161D;color:#FAF9F6;display:flex;align-items:center;justify-content:center">↓</span>
+        <div style="padding:16px;border-radius:18px;background:#D9F5EB"><span class="mono" style="font-size:11px">Solution</span><div class="disp" style="font-size:18px;margin-top:4px">One app that takes the admin work off them</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">08 Process steps | horizontal row becomes a vertical list</span>
+        <div style="display:flex;flex-direction:column;gap:10px;position:relative;padding-left:4px">
+          <div style="display:flex;gap:12px;align-items:center"><span class="disp" style="width:40px;height:40px;border-radius:999px;background:#FFE98C;display:flex;align-items:center;justify-content:center">1</span><span style="font-size:15px;font-weight:600">Research</span></div>
+          <div style="display:flex;gap:12px;align-items:center"><span class="disp" style="width:40px;height:40px;border-radius:12px;background:#C3DBF7;display:flex;align-items:center;justify-content:center">2</span><span style="font-size:15px;font-weight:600">Prototype</span></div>
+          <div style="display:flex;gap:12px;align-items:center"><span class="disp" style="width:40px;height:40px;border-radius:100% 0 0 0;background:#FFDAD7;display:flex;align-items:center;justify-content:center">3</span><span style="font-size:15px;font-weight:600">Test</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">10 Team | swipeable row</span>
+        <div class="hs"><div style="flex:0 0 110px;padding:12px;border-radius:18px;background:#FFFFFF;border:2px solid #16161D;text-align:center"><span style="display:block;width:44px;height:44px;margin:0 auto 6px;border-radius:999px;background:#FFB800"></span><span style="font-size:13px;font-weight:600">Aadarsh</span></div><div style="flex:0 0 110px;padding:12px;border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC;text-align:center"><span style="display:block;width:44px;height:44px;margin:0 auto 6px;border-radius:12px;background:#C3DBF7"></span><span style="font-size:13px;font-weight:600">[Name]</span></div><div style="flex:0 0 110px;padding:12px;border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC;text-align:center"><span style="display:block;width:44px;height:44px;margin:0 auto 6px;border-radius:999px;background:#9EFFDD"></span><span style="font-size:13px;font-weight:600">[Name]</span></div><div style="flex:0 0 110px;padding:12px;border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC;text-align:center"><span style="display:block;width:44px;height:44px;margin:0 auto 6px;border-radius:999px;background:#FFDAD7"></span><span style="font-size:13px;font-weight:600">[Name]</span></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">15 Gallery | full bleed, next image peeks</span>
+        <div class="hs" style="padding:0"><div class="mono" style="flex:0 0 330px;height:220px;border-radius:0 18px 18px 0;background:#F2E3DC;display:flex;align-items:center;justify-content:center;font-size:11px">Screen 1</div><div class="mono" style="flex:0 0 330px;height:220px;border-radius:18px;background:#FFDAD7;display:flex;align-items:center;justify-content:center;font-size:11px">Screen 2</div></div>
+        <div style="display:flex;gap:6px;justify-content:center"><span style="width:24px;height:8px;border-radius:999px;background:#16161D"></span><span style="width:8px;height:8px;border-radius:999px;background:#D3D0C7"></span><span style="width:8px;height:8px;border-radius:999px;background:#D3D0C7"></span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">17 Video | full bleed, chapters scroll sideways</span>
+        <div style="margin:0 -16px;height:216px;background:#16161D;display:flex;align-items:center;justify-content:center"><span style="width:64px;height:64px;border-radius:999px;background:#FFE98C;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#16161D"></path></svg></span></div>
+        <div class="hs"><span style="flex:0 0 auto;height:40px;padding:0 14px;border-radius:999px;background:#16161D;color:#FAF9F6;font-size:13px;display:flex;align-items:center">0:00 Intro</span><span style="flex:0 0 auto;height:40px;padding:0 14px;border-radius:999px;background:#FFFFFF;border:1px solid #E4E2DC;font-size:13px;display:flex;align-items:center">0:42 Sign up</span><span style="flex:0 0 auto;height:40px;padding:0 14px;border-radius:999px;background:#FFFFFF;border:1px solid #E4E2DC;font-size:13px;display:flex;align-items:center">1:30 Main flow</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">18 Phone screens | one phone at a time, swipe</span>
+        <div style="display:flex;justify-content:center;padding:18px 0 0;border-radius:20px;background:#EBDDFF;overflow:hidden"><div style="width:150px;height:230px;border-radius:28px 28px 0 0;background:#16161D;padding:6px 6px 0;box-sizing:border-box"><div class="mono" style="height:100%;border-radius:22px 22px 0 0;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px">Home</div></div></div>
+      </div>
+    </div>
+
+    <div class="phone">
+      <span class="disp" style="font-size:24px">Data and charts</span>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">24 Stat tiles | 2 columns, the lead stat spans both</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div style="grid-column:1 / -1;padding:16px;border-radius:18px;background:#80FFB1"><span class="disp" style="font-size:40px;display:block;line-height:1">78.33</span><span style="font-size:13px">points</span></div><div style="padding:14px;border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC"><span class="disp" style="font-size:30px;display:block;line-height:1">1st</span><span style="font-size:12px">round</span></div><div style="padding:14px;border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC"><span class="disp" style="font-size:30px;display:block;line-height:1">404</span><span style="font-size:12px">team</span></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">25 Bar chart | bars turn horizontal, value at the end (sample data)</span>
+        <div style="display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:70px 1fr 36px;gap:8px;align-items:center"><span class="mono" style="font-size:11px">{{b.n}}</span><span class="hbar" style="height:18px;border-radius:4px 10px 10px 4px;background:{{b.c}};width:{{b.w}};animation-delay:{{b.d}}"></span><span class="mono" style="font-size:12px;text-align:right">{{b.v}}</span></div></sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">26 Line chart | full width, legend becomes chips above</span>
+        <div style="padding:14px;border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC"><div style="display:flex;gap:6px;margin-bottom:8px"><span style="height:32px;padding:0 10px;border-radius:999px;border:1px solid #E4E2DC;font-size:12px;display:flex;align-items:center;gap:6px"><span style="width:12px;height:3px;background:#5F78EB"></span>Train</span><span style="height:32px;padding:0 10px;border-radius:999px;border:1px solid #E4E2DC;font-size:12px;display:flex;align-items:center;gap:6px"><span style="width:12px;height:3px;background:#FF584F"></span>Val</span></div><svg viewBox="0 0 330 120" style="width:100%;display:block" aria-hidden="true"><path d="M0 12 C 40 50, 80 74, 120 82 S 220 100, 330 106" fill="none" stroke="#5F78EB" stroke-width="3.5" stroke-linecap="round"></path><path d="M0 20 C 40 54, 80 76, 120 86 S 220 92, 330 86" fill="none" stroke="#FF584F" stroke-width="3.5" stroke-dasharray="7 7" stroke-linecap="round"></path></svg></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">29 Leaderboard | compact rows, your row pinned on top if off-screen</span>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:14px;background:#80FFB1;border:1.5px solid #16161D"><span class="disp" style="width:20px">1</span><span style="flex:1;font-size:14px;font-weight:700">404 Founders (us)</span><span class="mono" style="font-size:13px">78.33</span></div><div style="display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:14px;background:#FFFFFF;border:1px solid #E4E2DC"><span class="disp" style="width:20px">2</span><span style="flex:1;font-size:14px">[Team]</span><span class="mono" style="font-size:13px">[score]</span></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">30 Metrics table | scrolls sideways, first column stays put</span>
+        <div style="position:relative;border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC;overflow:hidden">
+          <div style="display:flex;font-size:13px">
+            <div style="flex:0 0 120px;border-right:1px solid #E4E2DC;background:#FFFFFF"><div class="mono" style="padding:10px;font-size:11px;border-bottom:1.5px solid #16161D">Model</div><div style="padding:10px;border-bottom:1px solid #E4E2DC">LogReg</div><div style="padding:10px;border-bottom:1px solid #E4E2DC">Forest</div><div style="padding:10px;font-weight:600">XGBoost</div></div>
+            <div style="display:flex;overflow-x:auto"><div style="flex:0 0 90px"><div class="mono" style="padding:10px;font-size:11px;border-bottom:1.5px solid #16161D">Accuracy</div><div class="mono" style="padding:10px;border-bottom:1px solid #E4E2DC">0.81</div><div class="mono" style="padding:10px;border-bottom:1px solid #E4E2DC">0.86</div><div class="mono" style="padding:10px"><span style="background:#E9F6C7;padding:2px 6px;border-radius:6px">0.89</span></div></div><div style="flex:0 0 90px"><div class="mono" style="padding:10px;font-size:11px;border-bottom:1.5px solid #16161D">F1</div><div class="mono" style="padding:10px;border-bottom:1px solid #E4E2DC">0.62</div><div class="mono" style="padding:10px;border-bottom:1px solid #E4E2DC">0.68</div><div class="mono" style="padding:10px"><span style="background:#E9F6C7;padding:2px 6px;border-radius:6px">0.71</span></div></div><div style="flex:0 0 90px"><div class="mono" style="padding:10px;font-size:11px;border-bottom:1.5px solid #16161D">Time</div><div class="mono" style="padding:10px;border-bottom:1px solid #E4E2DC">4s</div><div class="mono" style="padding:10px;border-bottom:1px solid #E4E2DC">41s</div><div class="mono" style="padding:10px">28s</div></div></div>
+          </div>
+          <span aria-hidden="true" style="position:absolute;right:0;top:0;bottom:0;width:28px;background:linear-gradient(90deg,rgba(255,255,255,0),#FFFFFF)"></span>
+        </div>
+        <span class="mono" style="font-size:11px;color:#6B6B76">Fade on the right says "more this way"</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">27 Donut | smaller, legend moves below</span>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px;border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC"><svg width="120" height="120" viewBox="0 0 160 160" aria-hidden="true" style="transform:rotate(-90deg)"><circle cx="80" cy="80" r="60" fill="none" stroke="#A4DA0C" stroke-width="26" stroke-dasharray="262 377"></circle><circle cx="80" cy="80" r="60" fill="none" stroke="#25BCB8" stroke-width="26" stroke-dasharray="55 377" stroke-dashoffset="-264"></circle><circle cx="80" cy="80" r="60" fill="none" stroke="#5F78EB" stroke-width="26" stroke-dasharray="55 377" stroke-dashoffset="-321"></circle></svg><div style="display:flex;gap:14px;font-size:12px"><span>70% train</span><span>15% val</span><span>15% test</span></div></div>
+      </div>
+    </div>
+
+    <div class="phone">
+      <span class="disp" style="font-size:24px">Engineering</span>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">34 Architecture | boxes stack, arrows point down</span>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:16px;background:#C3DBF7;display:flex;justify-content:space-between"><span class="disp" style="font-size:16px">Flutter app</span><span class="mono" style="font-size:11px">client</span></div>
+          <span class="mono" style="font-size:11px">↓ REST</span>
+          <div style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:16px;background:#9EFFDD;display:flex;justify-content:space-between"><span class="disp" style="font-size:16px">Node.js + Express</span><span class="mono" style="font-size:11px">api</span></div>
+          <span class="mono" style="font-size:11px">↓ query</span>
+          <div style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:16px;background:#FFE98C;display:flex;justify-content:space-between"><span class="disp" style="font-size:16px">MongoDB</span><span class="mono" style="font-size:11px">data</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">33 Code | scrolls sideways, wrap toggle, tabs scroll</span>
+        <div style="border-radius:18px;background:#16161D;color:#E8EAED;overflow:hidden"><div style="display:flex;align-items:center;gap:4px;padding:6px 6px 0;background:#202028"><span class="mono" style="height:36px;padding:0 12px;border-radius:10px 10px 0 0;background:#16161D;font-size:11px;display:flex;align-items:center">vault.dart</span><span class="mono" style="height:36px;padding:0 12px;font-size:11px;color:#9AA3AE;display:flex;align-items:center">encrypt.dart</span><span class="mono" style="margin-left:auto;height:30px;padding:0 10px;border-radius:999px;background:#FFE98C;color:#16161D;font-size:11px;display:flex;align-items:center;margin-bottom:5px">Copy</span></div><pre class="mono" style="margin:0;padding:14px;font-size:12px;line-height:1.7;overflow-x:auto;white-space:pre">final key = await rsa.decrypt(wrappedKey);
+final aes = AesGcm.with256bits();</pre></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">36 API endpoints | method and path on top, description under</span>
+        <div style="display:flex;flex-direction:column;gap:6px"><div style="padding:10px 12px;border-radius:14px;background:#FFFFFF;border:1px solid #E4E2DC"><div style="display:flex;gap:8px;align-items:center"><span class="mono" style="font-size:10px;padding:3px 8px;border-radius:6px;background:#C3DBF7">GET</span><span class="mono" style="font-size:12px">/products</span></div><div style="font-size:13px;color:#4A4A55;margin-top:4px">List products by category</div></div><div style="padding:10px 12px;border-radius:14px;background:#FFFFFF;border:1px solid #E4E2DC"><div style="display:flex;gap:8px;align-items:center"><span class="mono" style="font-size:10px;padding:3px 8px;border-radius:6px;background:#9EFFDD">POST</span><span class="mono" style="font-size:12px">/orders</span></div><div style="font-size:13px;color:#4A4A55;margin-top:4px">Place an order</div></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">40 Roles | the matrix becomes one card per role</span>
+        <div class="hs"><sc-for list="{{roles}}" as="r" hint-placeholder-count="3"><div style="flex:0 0 220px;padding:14px;border-radius:18px;background:{{r.c}};display:flex;flex-direction:column;gap:8px"><span class="disp" style="font-size:20px">{{r.name}}</span><sc-for list="{{r.can}}" as="x" hint-placeholder-count="2"><span style="font-size:13px;display:flex;gap:8px;align-items:center"><span style="width:10px;height:10px;border-radius:999px;background:#16161D"></span>{{x}}</span></sc-for></div></sc-for></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">43 Tabs | pill scrolls if tabs don't fit. Try it</span>
+        <div style="position:relative;display:flex;padding:4px;border-radius:999px;background:#FFFFFF;border:1px solid #E4E2DC">
+          <span aria-hidden="true" style="position:absolute;top:4px;left:4px;height:40px;width:calc((100% - 8px) / 3);border-radius:999px;background:#16161D;transform:{{pillX}};transition:transform 450ms cubic-bezier(.34,1.56,.64,1)"></span>
+          <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="position:relative;flex:1;height:40px;border:0;background:transparent;color:{{t.fg}};font:600 14px 'Instrument Sans',sans-serif;cursor:pointer;transition:color 300ms">{{t.name}}</button></sc-for>
+        </div>
+        <div style="padding:16px;border-radius:18px;background:{{tabBg}};font-size:14px;transition:background-color 400ms">{{tabText}}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="lbl">41 Links | one column, big tap targets</span>
+        <div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 16px;border-radius:16px;background:#16161D;color:#FAF9F6"><span style="font-weight:600">GitHub</span><span>↗</span></div><div style="display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 16px;border-radius:16px;background:#9EFFDD"><span style="font-weight:600">Live demo</span><span>↗</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 0 };
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var data = [['LogReg', 81, '#D7EFF1'], ['KNN', 78, '#D7EFF1'], ['SVM', 84, '#A6E1DF'], ['Forest', 86, '#A6E1DF'], ['XGBoost', 89, '#25BCB8']];
+    var tabs = [['Admin', '#9EFFDD', 'Sees every order and approves new sellers.'], ['Seller', '#FFE98C', 'Lists products and tracks their own orders.'], ['Buyer', '#C3DBF7', 'Browses, pays and follows delivery.']];
+    return {
+      bars: data.map(function (d, i) { return { n: d[0], v: d[1] + '%', c: d[2], w: ((d[1] - 60) / 40 * 100) + '%', d: (i * 80) + 'ms' }; }),
+      roles: [
+        { name: 'Admin', c: '#9EFFDD', can: ['Browse products', 'See all statistics'] },
+        { name: 'Seller', c: '#FFE98C', can: ['Browse products', 'List products'] },
+        { name: 'Buyer', c: '#C3DBF7', can: ['Browse products', 'Place orders'] }
+      ],
+      tabs: tabs.map(function (t, i) { var on = s.tab === i; return { name: t[0], on: on ? 'true' : 'false', fg: on ? '#FAF9F6' : '#16161D', pick: function () { self.setState({ tab: i }); } }; }),
+      pillX: 'translateX(' + (s.tab * 100) + '%)',
+      tabBg: tabs[s.tab][1],
+      tabText: tabs[s.tab][2]
+    };
+  }
+}
+</script>
+</body>
+</html>

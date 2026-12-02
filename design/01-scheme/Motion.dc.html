@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion spec</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#3D5AFE}a:hover{color:#16161D}
+.disp{font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:-0.035em}
+.mono{font-family:'DM Mono',monospace}
+.tag{display:inline-flex;align-items:center;width:max-content;height:28px;padding:0 12px;border-radius:999px;border:1.5px solid currentColor;background:#FFFFFF;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:13px}
+.paused *, .paused *::before, .paused *::after{animation-play-state:paused !important}
+.stage{position:relative;height:210px;border-radius:14px;background:#F3F1EC;overflow:hidden}
+.ez{position:absolute;top:50%;left:0;width:18px;height:18px;margin-top:-9px;border-radius:999px;background:#16161D;animation:ez 1.8s infinite alternate}
+@keyframes ez{from{left:0}to{left:calc(100% - 18px)}}
+.e1{animation-timing-function:cubic-bezier(.34,1.56,.64,1);background:#FF584F}
+.e2{animation-timing-function:cubic-bezier(.16,1,.3,1);background:#5C5FFA}
+.e3{animation-timing-function:cubic-bezier(.65,0,.35,1);background:#00C781}
+.line{display:block;animation:lineUp 4.4s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes lineUp{0%{transform:translateY(110%)}16%,84%{transform:translateY(0)}100%{transform:translateY(-110%)}}
+.drop{animation:drop 4.4s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes drop{0%,8%{transform:translateY(-160px) rotate(-40deg)}28%,86%{transform:translateY(0) rotate(0)}100%{transform:translateY(0) rotate(0);opacity:0}}
+.rot{animation:rot 9.6s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes rot{0%,21%{transform:translateY(0)}25%,46%{transform:translateY(-52px)}50%,71%{transform:translateY(-104px)}75%,96%{transform:translateY(-156px)}100%{transform:translateY(-208px)}}
+.cur{animation:cur 5s ease-in-out infinite}
+@keyframes cur{0%,100%{transform:translate(40px,40px)}25%{transform:translate(300px,60px)}50%{transform:translate(260px,150px)}75%{transform:translate(70px,140px)}}
+.px1{animation:px1 5s ease-in-out infinite}
+@keyframes px1{0%,100%{transform:translate(-8px,-8px)}25%{transform:translate(8px,-6px)}50%{transform:translate(6px,8px)}75%{transform:translate(-7px,6px)}}
+.px2{animation:px2 5s ease-in-out infinite}
+@keyframes px2{0%,100%{transform:translate(14px,14px) rotate(10deg)}25%{transform:translate(-14px,10px) rotate(14deg)}50%{transform:translate(-10px,-14px) rotate(10deg)}75%{transform:translate(12px,-10px) rotate(6deg)}}
+.rv{animation:rv 4s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes rv{0%{opacity:0;transform:translateY(20px)}15%,88%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+.scrib{stroke-dasharray:160;animation:scrib 4s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes scrib{0%,30%{stroke-dashoffset:160}55%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.notefade{animation:notefade 4s ease-out infinite}
+@keyframes notefade{0%,45%{opacity:0;transform:rotate(-4deg) translateY(6px)}58%,88%{opacity:1;transform:rotate(-4deg) translateY(0)}100%{opacity:0}}
+.hv{animation:hv 2.6s cubic-bezier(.16,1,.3,1) infinite alternate}
+@keyframes hv{0%,30%{transform:translateY(0)}70%,100%{transform:translateY(-6px)}}
+.hvs{animation:hvs 2.6s cubic-bezier(.34,1.56,.64,1) infinite alternate}
+@keyframes hvs{0%,30%{transform:rotate(0) scale(1);border-radius:999px}70%,100%{transform:rotate(90deg) scale(1.12);border-radius:22px}}
+.flood{position:absolute;left:58px;top:120px;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:999px;background:#80FFB1;animation:flood 4.6s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes flood{0%,22%{transform:scale(1)}50%,90%{transform:scale(22)}100%{transform:scale(22);opacity:0}}
+.fcard{animation:fcard 4.6s linear infinite}
+@keyframes fcard{0%,24%{opacity:1}32%,100%{opacity:0}}
+.fshape{animation:fshape 4.6s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes fshape{0%,46%{transform:translate(-80px,80px) scale(.3);opacity:0}62%,90%{transform:translate(0,0) scale(1);opacity:1}100%{opacity:0}}
+.ftitle{animation:ftitle 4.6s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes ftitle{0%,52%{opacity:0;transform:translateY(16px)}66%,90%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+.tile{height:58px;border-radius:12px;flex-shrink:0}
+.leave{animation:leave 4s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes leave{0%,20%{width:58px;margin-right:8px;opacity:1;transform:scale(1)}30%{opacity:0;transform:scale(.8) rotate(-8deg);width:58px;margin-right:8px}45%,75%{width:0;margin-right:0;opacity:0}90%,100%{width:58px;margin-right:8px;opacity:1;transform:scale(1)}}
+.stay{width:58px;margin-right:8px}
+.prog{transform-origin:left;animation:prog 4.8s linear infinite}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.mark{animation:mark 4.8s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes mark{0%,22%{transform:translateY(0)}27%,47%{transform:translateY(34px)}52%,72%{transform:translateY(68px)}77%,100%{transform:translateY(102px)}}
+.dig{animation-duration:4s;animation-timing-function:cubic-bezier(.34,1.56,.64,1);animation-iteration-count:infinite}
+.n1{animation-name:n1}.n2{animation-name:n2}.n4{animation-name:n4}.n8{animation-name:n8}
+@keyframes n1{0%,8%{transform:translateY(0)}40%,90%{transform:translateY(-34px)}100%{transform:translateY(0)}}
+@keyframes n2{0%,8%{transform:translateY(0)}40%,90%{transform:translateY(-68px)}100%{transform:translateY(0)}}
+@keyframes n4{0%,8%{transform:translateY(0)}40%,90%{transform:translateY(-136px)}100%{transform:translateY(0)}}
+@keyframes n8{0%,8%{transform:translateY(0)}40%,90%{transform:translateY(-272px)}100%{transform:translateY(0)}}
+.tbtn{transition:background-color 300ms,color 300ms,transform 300ms cubic-bezier(.34,1.56,.64,1)}
+.tbtn:hover{background:#16161D;color:#FAF9F6;transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.ez,.line,.drop,.rot,.cur,.px1,.px2,.rv,.scrib,.notefade,.hv,.hvs,.flood,.fcard,.fshape,.ftitle,.leave,.prog,.mark,.dig{animation-duration:0s !important;animation-iteration-count:1 !important}}
+</style>
+</helmet>
+<div class="{{rootClass}}" style="width:1440px;height:1960px;box-sizing:border-box;padding:64px 80px;background:#FAF9F6;color:#16161D;font-family:'Instrument Sans',system-ui,sans-serif;display:flex;flex-direction:column;gap:36px;overflow:hidden">
+
+  <header style="display:flex;justify-content:space-between;align-items:flex-end;gap:48px">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:920px">
+      <span class="mono" style="font-size:13px;color:#6B6B76">Motion spec | every demo is live</span>
+      <h1 class="disp" style="margin:0;font-size:60px;line-height:1.04">Text glides. Shapes bounce.</h1>
+      <p style="margin:0;font-size:19px;line-height:1.55;color:#4A4A55">Two kinds of motion, kept apart. Words and content use smooth, quick easing so they're easy to read. The coloured shapes get a little overshoot, so the page feels made by hand. Under reduced motion, everything becomes a plain fade.</p>
+    </div>
+    <button type="button" class="tbtn" onClick="{{togglePause}}" style="display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:999px;border:1.5px solid #16161D;background:transparent;color:#16161D;font:600 15px 'Instrument Sans',sans-serif;cursor:pointer;flex-shrink:0">
+      <sc-if value="{{paused}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if>
+      <sc-if value="{{playing}}" hint-placeholder-val="{{true}}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></sc-if>
+      {{pauseLabel}}
+    </button>
+  </header>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+    <section style="padding:24px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:14px">
+      <h2 class="disp" style="margin:0;font-size:22px">Durations</h2>
+      <sc-for list="{{durations}}" as="d" hint-placeholder-count="4">
+        <div style="display:flex;align-items:center;gap:16px">
+          <span class="mono" style="width:64px;font-size:13px">{{d.ms}}</span>
+          <div style="height:12px;border-radius:999px;background:{{d.c}};width:{{d.w}}"></div>
+          <span style="font-size:15px;color:#4A4A55">{{d.use}}</span>
+        </div>
+      </sc-for>
+      <p class="mono" style="margin:0;font-size:12px;color:#6B6B76">Stagger 60ms, at most 6 items. Hover and press always under 300ms.</p>
+    </section>
+    <section style="padding:24px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:12px">
+      <h2 class="disp" style="margin:0;font-size:22px">Easing</h2>
+      <div style="display:flex;align-items:center;gap:16px"><span class="mono" style="width:230px;font-size:12px;color:#4A4A55">spring (.34,1.56,.64,1)<br>shapes, chips, notes</span><div style="position:relative;flex:1;height:26px;border-bottom:1.5px dashed #D3D0C7"><span class="ez e1"></span></div></div>
+      <div style="display:flex;align-items:center;gap:16px"><span class="mono" style="width:230px;font-size:12px;color:#4A4A55">out-expo (.16,1,.3,1)<br>text, cards, reveals</span><div style="position:relative;flex:1;height:26px;border-bottom:1.5px dashed #D3D0C7"><span class="ez e2"></span></div></div>
+      <div style="display:flex;align-items:center;gap:16px"><span class="mono" style="width:230px;font-size:12px;color:#4A4A55">in-out (.65,0,.35,1)<br>colour flood, page moves</span><div style="position:relative;flex:1;height:26px;border-bottom:1.5px dashed #D3D0C7"><span class="ez e3"></span></div></div>
+    </section>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+
+    <article style="padding:18px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:12px">
+      <div class="stage">
+        <div class="disp" style="position:absolute;left:22px;top:34px;font-size:30px;line-height:1.1">
+          <span style="overflow:hidden;display:block"><span class="line">Hi, I'm</span></span>
+          <span style="overflow:hidden;display:block"><span class="line" style="animation-delay:80ms">Aadarsh.</span></span>
+        </div>
+        <div class="drop" style="position:absolute;right:30px;top:30px;width:70px;height:70px;border-radius:999px;background:#FFE98C;animation-delay:120ms"></div>
+        <div class="drop" style="position:absolute;right:96px;top:100px;width:60px;height:60px;border-radius:100% 0 0 0;background:#FF584F;animation-delay:200ms"></div>
+        <div class="drop" style="position:absolute;right:24px;top:118px;width:56px;height:56px;border-radius:16px;background:#5C5FFA;animation-delay:280ms"></div>
+      </div>
+      <h3 class="disp" style="margin:0;font-size:17px">1. Hero entrance</h3>
+      <dl class="mono" style="margin:0;display:grid;grid-template-columns:76px 1fr;gap:5px 12px;font-size:12px;line-height:1.5"><dt style="color:#6B6B76">Trigger</dt><dd style="margin:0">After intro</dd><dt style="color:#6B6B76">Move</dt><dd style="margin:0">Lines rise out of a mask; shapes drop in and settle with a bounce, 80ms apart</dd><dt style="color:#6B6B76">Timing</dt><dd style="margin:0">Text 800 out-expo | shapes 900 spring</dd><dt style="color:#6B6B76">Flutter</dt><dd style="margin:0">.slideY() + .rotate(curve: Curves.elasticOut)</dd></dl>
+    </article>
+
+    <article style="padding:18px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:12px">
+      <div class="stage" style="display:flex;align-items:center;padding:0 22px;gap:10px">
+        <span style="font-size:24px;font-weight:600">I build</span>
+        <span style="height:52px;overflow:hidden;display:block;border-radius:14px"><span class="rot disp" style="display:flex;flex-direction:column;font-size:21px;line-height:52px"><span style="background:#C3DBF7;padding:0 12px">backends</span><span style="background:#FFE98C;padding:0 12px">AI systems</span><span style="background:#9EFFDD;padding:0 12px">data pipelines</span><span style="background:#FFDAD7;padding:0 12px">Flutter apps</span><span style="background:#C3DBF7;padding:0 12px">backends</span></span></span>
+      </div>
+      <h3 class="disp" style="margin:0;font-size:17px">2. Word rotator</h3>
+      <dl class="mono" style="margin:0;display:grid;grid-template-columns:76px 1fr;gap:5px 12px;font-size:12px;line-height:1.5"><dt style="color:#6B6B76">Trigger</dt><dd style="margin:0">Every 2.4s, pauses off-screen</dd><dt style="color:#6B6B76">Move</dt><dd style="margin:0">Word flips up on a highlighter; each word owns a project's soft colour</dd><dt style="color:#6B6B76">Timing</dt><dd style="margin:0">600ms spring</dd><dt style="color:#6B6B76">Flutter</dt><dd style="margin:0">AnimatedSwitcher + AnimatedContainer colour</dd></dl>
+    </article>
+
+    <article style="padding:18px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:12px">
+      <div class="stage">
+        <div class="px1" style="position:absolute;left:150px;top:44px;width:110px;height:110px;border-radius:999px;background:#EBDDFF;display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:11px;color:#4A4A55">photo</span></div>
+        <div class="px2" style="position:absolute;left:96px;top:30px;width:50px;height:50px;border-radius:14px;background:#5C5FFA"></div>
+        <div class="px2" style="position:absolute;left:270px;top:120px;width:60px;height:30px;border-radius:60px 60px 0 0;background:#FFB800"></div>
+        <svg class="cur" style="position:absolute;left:0;top:0" width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M2 2l13 9-6 1.5L6 19z" fill="#16161D" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+      </div>
+      <h3 class="disp" style="margin:0;font-size:17px">3. Cursor parallax</h3>
+      <dl class="mono" style="margin:0;display:grid;grid-template-columns:76px 1fr;gap:5px 12px;font-size:12px;line-height:1.5"><dt style="color:#6B6B76">Trigger</dt><dd style="margin:0">Pointer moves over the hero (desktop only)</dd><dt style="color:#6B6B76">Move</dt><dd style="margin:0">Shapes drift 8 to 16px against the cursor at different depths; photo barely moves</dd><dt style="color:#6B6B76">Timing</dt><dd style="margin:0">Follows pointer, eased 300ms</dd><dt style="color:#6B6B76">Flutter</dt><dd style="margin:0">MouseRegion + AnimatedSlide per shape</dd></dl>
+    </article>
+
+    <article style="padding:18px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:12px">
+      <div class="stage" style="padding:22px;box-sizing:border-box">
+        <div class="rv" style="width:68%;height:20px;border-radius:6px;background:#16161D"></div>
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <div class="rv" style="flex:1;height:96px;border-radius:12px;background:#C3DBF7;animation-delay:60ms"></div>
+          <div class="rv" style="flex:1;height:96px;border-radius:12px;background:#FFE98C;animation-delay:120ms"></div>
+        </div>
+        <span class="tag notefade" style="position:absolute;right:16px;top:14px;color:#3D5AFE">Look</span>
+        <svg style="position:absolute;right:30px;top:46px" width="60" height="40" viewBox="0 0 60 40" aria-hidden="true"><path class="scrib" d="M50 2 C 52 24, 30 34, 8 30 M18 22 L7 30 L19 37" fill="none" stroke="#3D5AFE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </div>
+      <h3 class="disp" style="margin:0;font-size:17px">4. Reveal + scribble</h3>
+      <dl class="mono" style="margin:0;display:grid;grid-template-columns:76px 1fr;gap:5px 12px;font-size:12px;line-height:1.5"><dt style="color:#6B6B76">Trigger</dt><dd style="margin:0">15% of the block in view, once</dd><dt style="color:#6B6B76">Move</dt><dd style="margin:0">Title, then cards rise 20px; the margin note's arrow draws itself last</dd><dt style="color:#6B6B76">Timing</dt><dd style="margin:0">600 out-expo | arrow 700 in-out</dd><dt style="color:#6B6B76">Flutter</dt><dd style="margin:0">VisibilityDetector + CustomPainter path metric</dd></dl>
+    </article>
+
+    <article style="padding:18px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:12px">
+      <div class="stage" style="display:flex;align-items:center;justify-content:center">
+        <div class="hv" style="width:220px;border-radius:18px;overflow:hidden;background:#FFE98C">
+          <div style="height:100px;position:relative;overflow:hidden"><div class="hvs" style="position:absolute;right:-16px;top:-16px;width:90px;height:90px;border-radius:999px;background:#FF584F"></div></div>
+          <div style="padding:10px 14px;background:#FFFFFF;display:flex;justify-content:space-between;align-items:center"><span class="disp" style="font-size:15px">Shell AI</span><span aria-hidden="true">→</span></div>
+        </div>
+      </div>
+      <h3 class="disp" style="margin:0;font-size:17px">5. Card hover</h3>
+      <dl class="mono" style="margin:0;display:grid;grid-template-columns:76px 1fr;gap:5px 12px;font-size:12px;line-height:1.5"><dt style="color:#6B6B76">Trigger</dt><dd style="margin:0">Pointer enter or keyboard focus</dd><dt style="color:#6B6B76">Move</dt><dd style="margin:0">Card lifts 6px; its shape turns 90 degrees and morphs circle to tile</dd><dt style="color:#6B6B76">Timing</dt><dd style="margin:0">Lift 300 out-expo | shape 600 spring</dd><dt style="color:#6B6B76">Flutter</dt><dd style="margin:0">MouseRegion + AnimatedRotation + borderRadius tween</dd></dl>
+    </article>
+
+    <article style="padding:18px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:12px">
+      <div class="stage">
+        <div class="fcard" style="position:absolute;left:20px;top:84px;display:flex;gap:10px"><div style="width:76px;height:72px;border-radius:12px;background:#80FFB1"></div><div style="width:76px;height:72px;border-radius:12px;background:#C3DBF7"></div><div style="width:76px;height:72px;border-radius:12px;background:#FFDAD7"></div></div>
+        <div class="flood"></div>
+        <div class="fshape" style="position:absolute;right:24px;top:24px;width:80px;height:80px;border-radius:100% 0 0 0;background:#00BA48"></div>
+        <div class="ftitle disp" style="position:absolute;left:22px;bottom:24px;font-size:22px;line-height:1.1">Smart India<br>Hackathon</div>
+      </div>
+      <h3 class="disp" style="margin:0;font-size:17px">6. Card to project: colour flood</h3>
+      <dl class="mono" style="margin:0;display:grid;grid-template-columns:76px 1fr;gap:5px 12px;font-size:12px;line-height:1.5"><dt style="color:#6B6B76">Trigger</dt><dd style="margin:0">Tap a project card</dd><dt style="color:#6B6B76">Move</dt><dd style="margin:0">The card's soft colour floods out from the tap point and becomes the project hero; its shapes spring in, then the title</dd><dt style="color:#6B6B76">Timing</dt><dd style="margin:0">Flood 600 in-out | shapes +200</dd><dt style="color:#6B6B76">Flutter</dt><dd style="margin:0">CustomTransitionPage + ClipPath circle</dd></dl>
+    </article>
+
+    <article style="padding:18px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:12px">
+      <div class="stage" style="display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 22px">
+        <div style="display:flex;gap:6px"><span style="height:28px;padding:0 12px;border-radius:999px;border:1px solid #D3D0C7;font-size:12px;display:flex;align-items:center">All</span><span style="height:28px;padding:0 12px;border-radius:999px;background:#16161D;color:#FAF9F6;font-size:12px;display:flex;align-items:center">ML</span></div>
+        <div style="display:flex"><div class="tile stay" style="background:#D7EFF1"></div><div class="tile leave" style="background:#FFAD99"></div><div class="tile stay" style="background:#E9F6C7"></div><div class="tile leave" style="background:#BDBEFF;animation-delay:40ms"></div><div class="tile stay" style="background:#E9F4FF"></div></div>
+      </div>
+      <h3 class="disp" style="margin:0;font-size:17px">7. Filter reflow</h3>
+      <dl class="mono" style="margin:0;display:grid;grid-template-columns:76px 1fr;gap:5px 12px;font-size:12px;line-height:1.5"><dt style="color:#6B6B76">Trigger</dt><dd style="margin:0">Tap a category chip</dd><dt style="color:#6B6B76">Move</dt><dd style="margin:0">Leavers tip and shrink, the grid glides shut, arrivals pop in</dd><dt style="color:#6B6B76">Timing</dt><dd style="margin:0">Out 150 | glide 450 | in 40ms stagger, spring</dd><dt style="color:#6B6B76">Flutter</dt><dd style="margin:0">AnimatedGrid / implicitly_animated list</dd></dl>
+    </article>
+
+    <article style="padding:18px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:12px">
+      <div class="stage" style="background:#E7F6EE">
+        <div style="position:absolute;left:0;top:0;right:0;height:5px;background:rgba(0,0,0,.06)"><div class="prog" style="height:5px;background:#00BA48;border-radius:0 4px 4px 0"></div></div>
+        <div style="position:absolute;left:22px;top:38px;display:flex;flex-direction:column">
+          <span class="mark" style="position:absolute;left:0;top:9px;width:16px;height:16px;border-radius:999px;background:#00BA48"></span>
+          <span style="height:34px;line-height:34px;padding-left:26px;font-size:14px;font-weight:600">Description</span>
+          <span style="height:34px;line-height:34px;padding-left:26px;font-size:14px;color:#4A4A55">Presentation</span>
+          <span style="height:34px;line-height:34px;padding-left:26px;font-size:14px;color:#4A4A55">Project report</span>
+          <span style="height:34px;line-height:34px;padding-left:26px;font-size:14px;color:#4A4A55">Results</span>
+        </div>
+        <div style="position:absolute;left:190px;top:38px;right:22px;display:flex;flex-direction:column;gap:10px"><div style="height:10px;border-radius:5px;background:#FFFFFF"></div><div style="height:10px;width:80%;border-radius:5px;background:#FFFFFF"></div><div style="height:60px;border-radius:10px;background:#FFFFFF"></div><div style="height:10px;width:60%;border-radius:5px;background:#FFFFFF"></div></div>
+      </div>
+      <h3 class="disp" style="margin:0;font-size:17px">8. Reading progress + TOC</h3>
+      <dl class="mono" style="margin:0;display:grid;grid-template-columns:76px 1fr;gap:5px 12px;font-size:12px;line-height:1.5"><dt style="color:#6B6B76">Trigger</dt><dd style="margin:0">Scroll, every frame</dd><dt style="color:#6B6B76">Move</dt><dd style="margin:0">Bar and marker take the project's strong colour; marker hops to the section in view</dd><dt style="color:#6B6B76">Timing</dt><dd style="margin:0">Bar linked | marker 300 spring</dd><dt style="color:#6B6B76">Flutter</dt><dd style="margin:0">Your TableOfContentsOffsetCubit</dd></dl>
+    </article>
+
+    <article style="padding:18px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:12px">
+      <div class="stage" style="display:flex;align-items:center;justify-content:center;gap:14px">
+        <span class="mono" style="font-size:13px;color:#4A4A55">Visitor no.</span>
+        <div class="disp" style="display:flex;gap:4px;font-size:19px">
+          <sc-for list="{{digits}}" as="d" hint-placeholder-count="5">
+            <span style="height:34px;width:26px;overflow:hidden;border-radius:8px;background:{{d.bg}};display:block;text-align:center"><span class="dig n{{d.n}}" style="display:flex;flex-direction:column;line-height:34px;animation-delay:{{d.delay}}"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+          </sc-for>
+        </div>
+      </div>
+      <h3 class="disp" style="margin:0;font-size:17px">9. Visitor odometer</h3>
+      <dl class="mono" style="margin:0;display:grid;grid-template-columns:76px 1fr;gap:5px 12px;font-size:12px;line-height:1.5"><dt style="color:#6B6B76">Trigger</dt><dd style="margin:0">Counter value arrives (counterapi)</dd><dt style="color:#6B6B76">Move</dt><dd style="margin:0">Each digit rolls up on its own chip with a small overshoot. Demo value</dd><dt style="color:#6B6B76">Timing</dt><dd style="margin:0">900 spring, 60ms apart</dd><dt style="color:#6B6B76">Flutter</dt><dd style="margin:0">AnimatedSlide per digit</dd></dl>
+    </article>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1960}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { paused: false };
+  }
+  renderVals() {
+    var self = this;
+    var paused = !!this.state.paused;
+    var chips = ['#C3DBF7', '#FFE98C', '#9EFFDD', '#FFDAD7', '#EBDDFF'];
+    return {
+      paused: paused,
+      playing: !paused,
+      rootClass: paused ? 'paused' : '',
+      pauseLabel: paused ? 'Play demos' : 'Pause demos',
+      togglePause: function () { self.setState({ paused: !self.state.paused }); },
+      durations: [
+        { ms: '150ms', w: '40px', c: '#FFDAD7', use: 'Press, colour, focus ring' },
+        { ms: '300ms', w: '80px', c: '#FFE98C', use: 'Hover lift, chips, TOC marker' },
+        { ms: '600ms', w: '160px', c: '#9EFFDD', use: 'Reveals, shape morphs, colour flood' },
+        { ms: '900ms', w: '240px', c: '#C3DBF7', use: 'Hero, intro, odometer' }
+      ],
+      digits: [0, 1, 2, 8, 4].map(function (n, i) { return { n: n, delay: (i * 60) + 'ms', bg: chips[i] }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

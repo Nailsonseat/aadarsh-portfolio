@@ -1,0 +1,34 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-12-03T10:00:00Z"},
+  "title": "Portfolio redesign wireframes",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1640, "title": "Scheme: Paint chips"},
+    "Motion.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1960, "title": "Motion spec (live)", "is_interactive": true},
+    "Type.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 1520, "title": "Display font options: pick one"},
+    "Intro.dc.html": {"x": 0, "y": 2360, "w": 1280, "h": 800, "title": "Intro loader (replaces launch page)", "is_interactive": true},
+    "Home.dc.html": {"x": 1360, "y": 2360, "w": 1440, "h": 5200, "title": "Home", "expand": "fill", "is_interactive": true},
+    "Projects.dc.html": {"x": 2880, "y": 2360, "w": 1440, "h": 2300, "title": "Work (project browser)", "expand": "fill", "is_interactive": true},
+    "ProjectDetail.dc.html": {"x": 4400, "y": 2360, "w": 1440, "h": 3900, "title": "Project page template", "expand": "fill", "is_interactive": true},
+    "CompStory.dc.html": {"x": 0, "y": 8000, "w": 1440, "h": 3700, "title": "Sections: Story (11)", "is_interactive": true},
+    "CompMedia.dc.html": {"x": 1520, "y": 8000, "w": 1440, "h": 3900, "title": "Sections: Media (12)", "is_interactive": true},
+    "CompData.dc.html": {"x": 3040, "y": 8000, "w": 1440, "h": 3100, "title": "Sections: Data and charts (9)", "is_interactive": true},
+    "CompEng.dc.html": {"x": 4560, "y": 8000, "w": 1440, "h": 3700, "title": "Sections: Engineering (11)", "is_interactive": true},
+    "Mobile.dc.html": {"x": 0, "y": 12320, "w": 390, "h": 844, "title": "Mobile: first screen + menu", "is_interactive": true},
+    "MHome.dc.html": {"x": 470, "y": 12320, "w": 390, "h": 4500, "title": "Mobile: Home (full scroll)", "is_interactive": true},
+    "MWork.dc.html": {"x": 940, "y": 12320, "w": 390, "h": 2900, "title": "Mobile: Work", "is_interactive": true},
+    "MProject.dc.html": {"x": 1410, "y": 12320, "w": 390, "h": 3100, "title": "Mobile: Project page", "is_interactive": true},
+    "MSections.dc.html": {"x": 1880, "y": 12320, "w": 1440, "h": 2100, "title": "Mobile: how sections adapt", "is_interactive": true}
+  },
+  "order": ["Main.dc.html", "Motion.dc.html", "Type.dc.html", "Intro.dc.html", "Home.dc.html", "Projects.dc.html", "ProjectDetail.dc.html", "CompStory.dc.html", "CompMedia.dc.html", "CompData.dc.html", "CompEng.dc.html", "Mobile.dc.html", "MHome.dc.html", "MWork.dc.html", "MProject.dc.html", "MSections.dc.html"],
+  "notes": {
+    "rowScheme": {"x": 0, "y": -300, "text": "1. Scheme, motion and type", "kind": "title1", "maxW": 4480},
+    "rowPages": {"x": 0, "y": 2060, "text": "2. Pages", "kind": "title1", "maxW": 5840},
+    "rowSections": {"x": 0, "y": 7700, "text": "3. Project page sections: 43 types", "kind": "title1", "maxW": 6000},
+    "rowMobile": {"x": 0, "y": 12020, "text": "4. Mobile", "kind": "title1", "maxW": 3320},
+    "howto": {"x": 0, "y": 3260, "text": "Blue-marked artboards are live: press Play to try the filters, TOC, menu, copy-email and replay buttons. Home, Work and Project page are fluid and work down to phone width.", "w": 420, "size": "m", "fill": "orange"}
+  },
+  "designSystems": []
+}

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sections: Media</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#16161D}a:hover{color:#3D5AFE}
+.disp{font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:-0.035em}
+.mono{font-family:'DM Mono',monospace}
+.cc{background:#FFFFFF;border:1px solid #E4E2DC;border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.ch{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.num{font-family:'DM Mono',monospace;font-size:13px;color:#C8372A}
+.ch h2{margin:0;font-family:'Outfit',sans-serif;font-weight:600;font-size:26px;letter-spacing:-0.03em}
+.k{font-family:'DM Mono',monospace;font-size:12px;color:#6B6B76;margin-left:auto}
+.use{margin:0;font-size:14px;line-height:1.5;color:#4A4A55}
+.mo{margin:0;font-family:'DM Mono',monospace;font-size:12px;line-height:1.5;color:#4A4A55;background:#F3F1EC;border-radius:10px;padding:8px 12px}
+.stage{border-radius:20px;background:#FAF9F6;padding:22px;flex:1}
+.ph{display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:12px;color:#4A4A55}
+.rbtn{width:44px;height:44px;border:0;border-radius:999px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 300ms cubic-bezier(.34,1.56,.64,1),background-color 300ms}
+.rbtn:hover{transform:scale(1.08)}
+.rbtn:active{transform:scale(.92)}
+.rise{animation:rise 600ms cubic-bezier(.16,1,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.pop{animation:pop 600ms cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.zoom{transition:transform 600ms cubic-bezier(.16,1,.3,1)}
+.zoomwrap:hover .zoom{transform:scale(1.04)}
+.phone{animation:phone 900ms cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes phone{from{opacity:0;transform:translateY(60px) rotate(var(--r0,0deg))}to{opacity:1}}
+.loop{animation:loop 3s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes loop{0%,15%{left:12%;top:60%}40%,55%{left:62%;top:30%}80%,100%{left:12%;top:60%}}
+.paused,.paused *{animation-play-state:paused !important}
+.wave span{display:block;width:4px;border-radius:4px;background:#5C5FFA;transform-origin:center;animation:wave 900ms ease-in-out infinite alternate}
+@keyframes wave{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.playline{transition:width 300ms linear}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms !important;animation-delay:0ms !important;animation-iteration-count:1 !important;transition-duration:1ms !important}}
+</style>
+</helmet>
+<div style="width:1440px;min-height:3900px;box-sizing:border-box;padding:64px 80px;background:#FAF9F6;color:#16161D;font-family:'Instrument Sans',system-ui,sans-serif;display:flex;flex-direction:column;gap:36px">
+  <header style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px">
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:880px">
+      <span class="mono" style="font-size:13px;color:#6B6B76">Project page sections | 2 of 4</span>
+      <h1 class="disp" style="margin:0;font-size:72px;line-height:1">Media</h1>
+      <p style="margin:0;font-size:18px;line-height:1.55;color:#4A4A55">Images, decks, documents, video and sound. Media is what goes full width below the TOC fold line, so every one of these scales cleanly between column and full width.</p>
+    </div>
+    <span aria-hidden="true" style="display:flex;gap:8px"><span style="width:56px;height:56px;border-radius:16px;background:#BDBEFF"></span><span style="width:56px;height:56px;border-radius:999px;background:#9EFFDD"></span><span style="width:56px;height:56px;background:#FFE98C;clip-path:polygon(50% 0,100% 100%,0 100%)"></span></span>
+  </header>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+
+    <article class="cc">
+      <div class="ch"><span class="num">12</span><h2>Slide deck</h2><span class="k">SlidesSection</span></div>
+      <p class="use">Your pitch or presentation, one slide at a time with a filmstrip. Source can be a PDF export, but readers see slides.</p>
+      <div class="stage" style="display:flex;flex-direction:column;gap:12px">
+        <div style="position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#FFFFFF;border:1px solid #E4E2DC">
+          <div style="display:flex;height:100%;transform:{{deckX}};transition:transform 520ms cubic-bezier(.16,1,.3,1)">
+            <sc-for list="{{slides}}" as="s" hint-placeholder-count="5"><div class="ph" style="flex:0 0 100%;height:100%;background:{{s.c}}">Slide {{s.n}}</div></sc-for>
+          </div>
+          <span class="mono" style="position:absolute;left:12px;bottom:10px;font-size:12px;background:#FFFFFF;padding:4px 8px;border-radius:8px">{{deckN}} / 5</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button type="button" class="rbtn" onClick="{{deckPrev}}" aria-label="Previous slide" style="background:#EFEDE7;color:#16161D"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <div style="flex:1;display:flex;gap:6px">
+            <sc-for list="{{slides}}" as="s" hint-placeholder-count="5"><button type="button" onClick="{{s.go}}" aria-label="Go to slide {{s.n}}" style="flex:1;height:44px;border-radius:8px;border:2px solid {{s.ring}};background:{{s.c}};cursor:pointer;transition:border-color 300ms"></button></sc-for>
+          </div>
+          <button type="button" class="rbtn" onClick="{{deckNext}}" aria-label="Next slide" style="background:#16161D;color:#FAF9F6"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        </div>
+      </div>
+      <p class="mo">Motion: slides glide sideways 520ms; active thumbnail ring moves; swipe on touch | Flutter: PageView + thumbnails</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">13</span><h2>Document</h2><span class="k">DocumentSection</span></div>
+      <p class="use">A report, paper or certificate you want people to open, not flip through. Shows a cover and the key facts.</p>
+      <div class="stage" style="display:flex;flex-direction:column;gap:14px;justify-content:center">
+        <a class="zoomwrap rise" href="#doc" style="display:flex;gap:18px;align-items:center;padding:16px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC;text-decoration:none;color:#16161D">
+          <span style="position:relative;width:96px;height:124px;flex-shrink:0;border-radius:10px;overflow:hidden;background:#D8EFFF;box-shadow:6px 6px 0 -1px #FFFFFF,6px 6px 0 0 #E4E2DC,12px 12px 0 -1px #FFFFFF,12px 12px 0 0 #E4E2DC"><span class="zoom" style="position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;padding:12px"><span style="height:8px;width:70%;border-radius:4px;background:#05B2F4"></span><span style="height:5px;width:90%;border-radius:3px;background:#FFFFFF"></span><span style="height:5px;width:80%;border-radius:3px;background:#FFFFFF"></span><span style="height:5px;width:85%;border-radius:3px;background:#FFFFFF"></span></span></span>
+          <span style="flex:1;display:flex;flex-direction:column;gap:6px"><span class="disp" style="font-size:20px">Project report</span><span class="mono" style="font-size:12px;color:#6B6B76">PDF | [N] pages | [size]</span><span style="font-size:14px;color:#4A4A55">[One line: what's inside]</span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px;border-radius:999px;background:#16161D;color:#FAF9F6;font-size:14px;font-weight:600">Open <span aria-hidden="true">↗</span></span>
+        </a>
+        <div class="rise" style="animation-delay:80ms;display:flex;gap:8px;flex-wrap:wrap"><span class="mono" style="height:30px;padding:0 10px;border-radius:8px;background:#EFEDE7;font-size:12px;display:inline-flex;align-items:center">Contents: 1 Intro</span><span class="mono" style="height:30px;padding:0 10px;border-radius:8px;background:#EFEDE7;font-size:12px;display:inline-flex;align-items:center">2 Method</span><span class="mono" style="height:30px;padding:0 10px;border-radius:8px;background:#EFEDE7;font-size:12px;display:inline-flex;align-items:center">3 Results</span></div>
+      </div>
+      <p class="mo">Motion: stacked pages fan out a little on hover | Flutter: DocumentSection(file, pages, chapters)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">14</span><h2>Image</h2><span class="k">ImageSection</span></div>
+      <p class="use">A single screenshot or photo with a caption. Tap to open full screen.</p>
+      <div class="stage">
+        <figure style="margin:0;display:flex;flex-direction:column;gap:10px">
+          <div class="zoomwrap rise" style="position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#F2E3DC;cursor:zoom-in"><div class="zoom ph" style="position:absolute;inset:0">screenshot</div><span aria-hidden="true" style="position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:999px;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5" fill="none" stroke="#16161D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
+          <figcaption style="display:flex;gap:10px;font-size:14px;color:#4A4A55"><span class="mono" style="color:#C17851">Fig. 1</span>[What the reader should notice in this image]</figcaption>
+        </figure>
+      </div>
+      <p class="mo">Motion: rises in; slow zoom on hover; opens with a shared-element grow | Flutter: Hero + InteractiveViewer</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">15</span><h2>Gallery</h2><span class="k">GallerySection</span></div>
+      <p class="use">Several screens of one flow. Arrows, swipe and keyboard all work.</p>
+      <div class="stage" style="display:flex;flex-direction:column;gap:12px">
+        <div style="position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden">
+          <div style="display:flex;height:100%;gap:12px;transform:{{galX}};transition:transform 600ms cubic-bezier(.16,1,.3,1)">
+            <sc-for list="{{gal}}" as="g" hint-placeholder-count="4"><div class="ph" style="flex:0 0 82%;height:100%;border-radius:18px;background:{{g.c}}">Screen {{g.n}}</div></sc-for>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;gap:6px"><sc-for list="{{gal}}" as="g" hint-placeholder-count="4"><span style="height:8px;width:{{g.w}};border-radius:999px;background:{{g.dot}};transition:width 400ms cubic-bezier(.34,1.56,.64,1)"></span></sc-for></div>
+          <div style="display:flex;gap:8px"><button type="button" class="rbtn" onClick="{{galPrev}}" aria-label="Previous image" style="background:#EFEDE7;color:#16161D"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button type="button" class="rbtn" onClick="{{galNext}}" aria-label="Next image" style="background:#16161D;color:#FAF9F6"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div>
+        </div>
+      </div>
+      <p class="mo">Motion: track glides 600ms, the next image peeks in, dots stretch into a pill | Flutter: PageView(viewportFraction: .82)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">16</span><h2>Before and after</h2><span class="k">CompareSection</span></div>
+      <p class="use">Drag to compare: old vs new UI, raw vs cleaned data, v1 vs v2. Try it.</p>
+      <div class="stage" style="display:flex;flex-direction:column;gap:10px">
+        <div style="position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#BDBEFF">
+          <div class="ph" style="position:absolute;inset:0;justify-content:flex-end;padding-right:24px">After</div>
+          <div class="ph" style="position:absolute;inset:0;background:#E0E0E0;justify-content:flex-start;padding-left:24px;clip-path:{{cmpClip}}">Before</div>
+          <span aria-hidden="true" style="position:absolute;top:0;bottom:0;left:{{cmpLeft}};width:3px;margin-left:-1.5px;background:#16161D"></span>
+          <span aria-hidden="true" style="position:absolute;top:50%;left:{{cmpLeft}};width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:999px;background:#16161D;color:#FAF9F6;display:flex;align-items:center;justify-content:center;font-size:14px">↔</span>
+        </div>
+        <label style="display:flex;align-items:center;gap:12px;font-size:13px;color:#4A4A55"><span class="mono">Drag</span><input type="range" min="0" max="100" value="{{cmp}}" onChange="{{onCmp}}" aria-label="Compare before and after" style="flex:1;accent-color:#5C5FFA"></label>
+      </div>
+      <p class="mo">Motion: on first view the handle sweeps 30% to 70% and back once, to show it moves | Flutter: GestureDetector + ClipRect</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">17</span><h2>Video with chapters</h2><span class="k">VideoSection</span></div>
+      <p class="use">Demo videos (YouTube or hosted). Chapters let people jump to the bit they care about.</p>
+      <div class="stage" style="display:flex;flex-direction:column;gap:10px">
+        <div style="position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#16161D">
+          <div class="ph" style="position:absolute;inset:0;color:#C9CED4">Poster frame | {{chapTitle}}</div>
+          <button type="button" class="rbtn pop" aria-label="Play demo video" style="position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;background:#FFE98C;color:#16161D"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"></path></svg></button>
+          <div style="position:absolute;left:16px;right:16px;bottom:14px;height:6px;border-radius:999px;background:rgba(255,255,255,.25);overflow:hidden"><div class="playline" style="height:6px;border-radius:999px;background:#FFE98C;width:{{chapW}}"></div></div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <sc-for list="{{chaps}}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{c.go}}" aria-pressed="{{c.on}}" style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:1px solid #E4E2DC;background:{{c.bg}};color:{{c.fg}};font:500 13px 'Instrument Sans',sans-serif;cursor:pointer;transition:background-color 300ms,color 300ms"><span class="mono" style="font-size:11px;opacity:.75">{{c.t}}</span>{{c.name}}</button></sc-for>
+        </div>
+      </div>
+      <p class="mo">Motion: play button pops; progress jumps to the chapter with a short glide | Flutter: youtube_player_iframe (existing YoutubeSection) + chapters</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">18</span><h2>Phone screens</h2><span class="k">DeviceSection(phone)</span></div>
+      <p class="use">For the Flutter apps: Acharya Setu, Vaulto, FOSS Overflow. Three screens in phone frames.</p>
+      <div class="stage" style="display:flex;justify-content:center;align-items:flex-end;gap:16px;padding-top:30px;overflow:hidden;background:#EBDDFF">
+        <div class="phone" style="--r0:-6deg;animation-delay:0ms;width:130px;height:268px;border-radius:26px;background:#16161D;padding:6px;box-sizing:border-box;transform:rotate(-4deg) translateY(10px)"><div class="ph" style="height:100%;border-radius:20px;background:#FFFFFF">Login</div></div>
+        <div class="phone" style="animation-delay:120ms;width:144px;height:296px;border-radius:28px;background:#16161D;padding:6px;box-sizing:border-box"><div class="ph" style="height:100%;border-radius:22px;background:#FFFFFF">Home</div></div>
+        <div class="phone" style="--r0:6deg;animation-delay:240ms;width:130px;height:268px;border-radius:26px;background:#16161D;padding:6px;box-sizing:border-box;transform:rotate(4deg) translateY(10px)"><div class="ph" style="height:100%;border-radius:20px;background:#FFFFFF">Detail</div></div>
+      </div>
+      <p class="mo">Motion: phones rise from below with a bounce, 120ms apart, then fan | Flutter: DeviceSection(frames, screenshots)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">19</span><h2>Browser screenshot</h2><span class="k">DeviceSection(browser)</span></div>
+      <p class="use">For the web projects: Grocery Mandi, Trance, Kastor. A tall page scrolls inside the frame on hover.</p>
+      <div class="stage" style="display:flex;align-items:center;background:#D9F5EB">
+        <div class="zoomwrap rise" style="width:100%;border-radius:16px;overflow:hidden;background:#FFFFFF;box-shadow:0 1px 0 #E4E2DC">
+          <div style="display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;background:#F3F1EC"><span style="width:10px;height:10px;border-radius:999px;background:#FF584F"></span><span style="width:10px;height:10px;border-radius:999px;background:#FFB800"></span><span style="width:10px;height:10px;border-radius:999px;background:#00C781"></span><span class="mono" style="margin-left:10px;flex:1;height:24px;border-radius:8px;background:#FFFFFF;display:flex;align-items:center;padding:0 10px;font-size:11px;color:#6B6B76">[project-url]</span></div>
+          <div style="height:220px;overflow:hidden;position:relative"><div class="zoom ph" style="position:absolute;left:0;right:0;top:0;height:220px;background:#9EFFDD">full-page screenshot</div></div>
+        </div>
+      </div>
+      <p class="mo">Motion: on hover the long screenshot scrolls up inside the frame over 4s, back on leave | Flutter: AnimatedSlide in ClipRect</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">20</span><h2>Looping demo</h2><span class="k">LoopSection</span></div>
+      <p class="use">A short silent clip (like a GIF) of one interaction. Always has a pause button.</p>
+      <div class="stage">
+        <div class="{{loopClass}}" style="position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#FFF2CC">
+          <div style="position:absolute;left:10%;top:22%;width:44%;height:26%;border-radius:12px;background:#FFFFFF"></div>
+          <div style="position:absolute;left:58%;top:22%;width:32%;height:56%;border-radius:12px;background:#FFFFFF"></div>
+          <span class="loop" aria-hidden="true" style="position:absolute;width:18px;height:18px;border-radius:999px;background:#16161D;box-shadow:0 0 0 6px rgba(22,22,29,.15)"></span>
+          <button type="button" class="rbtn" onClick="{{toggleLoop}}" aria-label="{{loopLabel}}" style="position:absolute;right:12px;bottom:12px;background:#FFFFFF;color:#16161D"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="{{loopIcon}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        </div>
+      </div>
+      <p class="mo">Motion: plays only while on screen; pauses under reduced motion | Flutter: video_player muted + looping</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">21</span><h2>Audio</h2><span class="k">AudioSection</span></div>
+      <p class="use">For Trance (music streaming) or a recorded pitch. Waveform moves only while playing.</p>
+      <div class="stage" style="display:flex;align-items:center">
+        <div style="width:100%;display:flex;align-items:center;gap:16px;padding:18px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC">
+          <button type="button" class="rbtn" onClick="{{toggleAudio}}" aria-label="{{audioLabel}}" style="width:56px;height:56px;flex-shrink:0;background:#5C5FFA;color:#FFFFFF"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{audioIcon}}" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg></button>
+          <div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0">
+            <span style="font-size:15px;font-weight:600">[Track or recording name]</span>
+            <div class="wave {{waveClass}}" aria-hidden="true" style="display:flex;align-items:center;gap:3px;height:36px">
+              <sc-for list="{{bars}}" as="b" hint-placeholder-count="40"><span style="height:{{b.h}};animation-delay:{{b.d}};opacity:{{b.o}}"></span></sc-for>
+            </div>
+          </div>
+          <span class="mono" style="font-size:12px;color:#6B6B76">[0:00]</span>
+        </div>
+      </div>
+      <p class="mo">Motion: bars breathe while playing, freeze when paused; played part is solid | Flutter: just_audio + CustomPaint waveform</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">22</span><h2>Mosaic</h2><span class="k">MosaicSection</span></div>
+      <p class="use">Several images at once with mixed sizes, e.g. event photos from a hackathon.</p>
+      <div class="stage" style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:130px 130px;gap:10px">
+        <div class="ph pop" style="grid-row:1 / 3;border-radius:18px;background:#80FFB1">team at work</div>
+        <div class="ph pop" style="animation-delay:80ms;border-radius:18px;background:#FFE98C">stage</div>
+        <div class="ph pop" style="animation-delay:160ms;border-radius:999px;background:#FFAD99">badge</div>
+        <div class="ph pop" style="animation-delay:240ms;grid-column:2 / 4;border-radius:18px;background:#C3DBF7">results board</div>
+      </div>
+      <p class="mo">Motion: tiles pop in 80ms apart; one tile may take a shape (circle) for rhythm | Flutter: StaggeredGrid</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">23</span><h2>Embed</h2><span class="k">EmbedSection</span></div>
+      <p class="use">Live things you can't screenshot well: a Kaggle notebook, Colab, Figma file or deployed demo. Loads only on click.</p>
+      <div class="stage" style="display:flex;flex-direction:column;gap:12px;justify-content:center">
+        <div class="rise" style="position:relative;overflow:hidden;border-radius:20px;background:#D7EFF1;padding:22px;display:flex;flex-direction:column;gap:14px">
+          <span aria-hidden="true" style="position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:999px;background:#25BCB8"></span>
+          <span class="mono" style="position:relative;font-size:12px">Kaggle notebook</span>
+          <span class="disp" style="position:relative;font-size:24px">[Notebook title]</span>
+          <div style="position:relative;display:flex;gap:10px;flex-wrap:wrap">
+            <a href="#embed" style="display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;background:#16161D;color:#FAF9F6;font-size:15px;font-weight:600;text-decoration:none">Load it here</a>
+            <a href="#open" style="display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;border:1.5px solid #16161D;color:#16161D;font-size:15px;font-weight:600;text-decoration:none">Open on Kaggle <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="mo">Motion: on click the card expands to the embed's height and the frame fades in | Flutter: HtmlElementView (web) + click-to-load</p>
+    </article>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { deck: 0, gal: 0, cmp: 50, chap: 0, loopPaused: false, playing: false };
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var deckCols = ['#E9F4FF', '#C3DBF7', '#E5E9FF', '#BDBEFF', '#ECEFFE'];
+    var galCols = ['#F2E3DC', '#FFDAD7', '#FFAD99', '#F7E1D7'];
+    var chaps = [['0:00', 'Intro'], ['0:42', 'Sign up'], ['1:30', 'Main flow'], ['2:55', 'Admin']];
+    var heights = [12, 20, 30, 22, 34, 26, 16, 28, 36, 24, 18, 30, 22, 14, 26, 34, 20, 28, 16, 24, 32, 18, 26, 22, 12, 28, 34, 20, 16, 30, 24, 18, 28, 14, 22, 30, 20, 26, 16, 12];
+    var mod = function (n, m) { return ((n % m) + m) % m; };
+    return {
+      deckX: 'translateX(' + (-100 * s.deck) + '%)',
+      deckN: s.deck + 1,
+      slides: deckCols.map(function (c, i) { return { n: i + 1, c: c, ring: s.deck === i ? '#16161D' : 'transparent', go: function () { self.setState({ deck: i }); } }; }),
+      deckPrev: function () { self.setState({ deck: mod(self.state.deck - 1, 5) }); },
+      deckNext: function () { self.setState({ deck: mod(self.state.deck + 1, 5) }); },
+      galX: 'translateX(calc(' + (-82 * s.gal) + '% - ' + (12 * s.gal) + 'px))',
+      gal: galCols.map(function (c, i) { return { n: i + 1, c: c, w: s.gal === i ? '28px' : '8px', dot: s.gal === i ? '#16161D' : '#D3D0C7' }; }),
+      galPrev: function () { self.setState({ gal: mod(self.state.gal - 1, 4) }); },
+      galNext: function () { self.setState({ gal: mod(self.state.gal + 1, 4) }); },
+      cmp: s.cmp,
+      cmpLeft: s.cmp + '%',
+      cmpClip: 'inset(0 ' + (100 - s.cmp) + '% 0 0)',
+      onCmp: function (e) { self.setState({ cmp: Number(e.target.value) }); },
+      chaps: chaps.map(function (c, i) { var on = s.chap === i; return { t: c[0], name: c[1], on: on ? 'true' : 'false', bg: on ? '#16161D' : '#FFFFFF', fg: on ? '#FAF9F6' : '#16161D', go: function () { self.setState({ chap: i }); } }; }),
+      chapTitle: chaps[s.chap][1],
+      chapW: [4, 24, 50, 82][s.chap] + '%',
+      loopClass: s.loopPaused ? 'paused' : '',
+      loopLabel: s.loopPaused ? 'Play loop' : 'Pause loop',
+      loopIcon: s.loopPaused ? 'M7 4l13 8-13 8z' : 'M8 5v14M16 5v14',
+      toggleLoop: function () { self.setState({ loopPaused: !self.state.loopPaused }); },
+      waveClass: s.playing ? '' : 'paused',
+      audioLabel: s.playing ? 'Pause audio' : 'Play audio',
+      audioIcon: s.playing ? 'M8 5h3v14H8zM13 5h3v14h-3z' : 'M8 5l12 7-12 7z',
+      toggleAudio: function () { self.setState({ playing: !self.state.playing }); },
+      bars: heights.map(function (h, i) { return { h: h + 'px', d: (i % 7) * 90 + 'ms', o: i < 14 ? '1' : '.35' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

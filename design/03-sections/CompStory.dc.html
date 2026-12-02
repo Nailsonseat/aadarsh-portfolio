@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sections: Story</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#16161D;text-decoration-color:#3D5AFE;text-decoration-thickness:2px;text-underline-offset:4px}a:hover{color:#3D5AFE}
+.disp{font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:-0.035em}
+.mono{font-family:'DM Mono',monospace}
+.cc{background:#FFFFFF;border:1px solid #E4E2DC;border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.ch{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.num{font-family:'DM Mono',monospace;font-size:13px;color:#C8372A}
+.ch h2{margin:0;font-family:'Outfit',sans-serif;font-weight:600;font-size:26px;letter-spacing:-0.03em}
+.k{font-family:'DM Mono',monospace;font-size:12px;color:#6B6B76;margin-left:auto}
+.use{margin:0;font-size:14px;line-height:1.5;color:#4A4A55}
+.mo{margin:0;font-family:'DM Mono',monospace;font-size:12px;line-height:1.5;color:#4A4A55;background:#F3F1EC;border-radius:10px;padding:8px 12px}
+.stage{border-radius:20px;background:#FAF9F6;padding:24px;flex:1}
+.rise{animation:rise 600ms cubic-bezier(.16,1,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.pop{animation:pop 600ms cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.grow{transform-origin:left;animation:growx 900ms cubic-bezier(.65,0,.35,1) backwards}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.growy{transform-origin:top;animation:growy 1200ms cubic-bezier(.65,0,.35,1) backwards}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.qbtn{transition:background-color 300ms}
+.qbtn:hover{background:#F3F1EC}
+.medal{animation:swing 1.2s cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes swing{from{transform:rotate(-25deg) scale(.6);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+.shine{animation:shine 3.2s ease-in-out 1.2s 2}
+@keyframes shine{0%,60%,100%{transform:translateX(-120%) rotate(20deg)}80%{transform:translateX(220%) rotate(20deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms !important;animation-delay:0ms !important;animation-iteration-count:1 !important;transition-duration:1ms !important}}
+</style>
+</helmet>
+<div style="width:1440px;min-height:3700px;box-sizing:border-box;padding:64px 80px;background:#FAF9F6;color:#16161D;font-family:'Instrument Sans',system-ui,sans-serif;display:flex;flex-direction:column;gap:36px">
+  <header style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px">
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:880px">
+      <span class="mono" style="font-size:13px;color:#6B6B76">Project page sections | 1 of 4</span>
+      <h1 class="disp" style="margin:0;font-size:72px;line-height:1">Story</h1>
+      <p style="margin:0;font-size:18px;line-height:1.55;color:#4A4A55">Words, context and people. Each card shows the section, when to use it, its entrance animation and the Flutter section class it becomes. Each one borrows a different project's colours to show the palette at work.</p>
+    </div>
+    <span aria-hidden="true" style="display:flex;gap:8px"><span style="width:56px;height:56px;border-radius:999px;background:#FFE98C"></span><span style="width:56px;height:56px;border-radius:16px;background:#C3DBF7"></span><span style="width:56px;height:56px;border-radius:100% 0 0 0;background:#FFAD99"></span></span>
+  </header>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch">
+
+    <article class="cc">
+      <div class="ch"><span class="num">01</span><h2>Rich text</h2><span class="k">TextSection</span></div>
+      <p class="use">The workhorse: sub-headings, links, inline code, lists. Max 680px wide.</p>
+      <div class="stage" style="display:flex;flex-direction:column;gap:12px">
+        <h3 class="disp" style="margin:0;font-size:22px">How the matching works</h3>
+        <p style="margin:0;font-size:16px;line-height:1.65;color:#4A4A55">Each request goes through a <strong style="color:#16161D">two-step filter</strong>. We first narrow by <code class="mono" style="font-size:13px;background:#EFEDE7;padding:2px 6px;border-radius:6px">category_id</code>, then rank with the model. More in the <a href="#">evaluation notes</a>.</p>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:16px;color:#4A4A55">
+          <li style="display:flex;gap:10px;align-items:baseline"><span style="width:8px;height:8px;border-radius:999px;background:#4075E6;flex-shrink:0;transform:translateY(-2px)"></span>Bullets are small shapes in the project's colour</li>
+          <li style="display:flex;gap:10px;align-items:baseline"><span style="width:8px;height:8px;border-radius:2px;background:#4075E6;flex-shrink:0;transform:translateY(-2px)"></span>Nested lists alternate circle and square</li>
+        </ul>
+      </div>
+      <p class="mo">Motion: paragraphs rise 16px as they enter, 60ms apart | Flutter: flutter_html (existing HtmlSection)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">02</span><h2>Pull quote</h2><span class="k">QuoteSection</span></div>
+      <p class="use">One sentence worth remembering. Use once per page, at most.</p>
+      <div class="stage" style="display:flex;align-items:center">
+        <blockquote class="rise" style="position:relative;margin:0;padding:32px 36px;border-radius:24px;background:#FFE98C;overflow:hidden;width:100%;box-sizing:border-box">
+          <span aria-hidden="true" class="pop" style="animation-delay:200ms;position:absolute;right:-24px;top:-24px;width:110px;height:110px;border-radius:999px;background:#FF584F"></span>
+          <span aria-hidden="true" class="disp" style="position:relative;display:block;font-size:72px;line-height:.6;height:34px;color:#16161D">“</span>
+          <p class="disp" style="position:relative;margin:0;font-size:28px;font-weight:500;line-height:1.3">[A sentence that sums up what this project taught you.]</p>
+          <footer class="mono" style="position:relative;margin-top:14px;font-size:13px">[Who said it, or "my notes"]</footer>
+        </blockquote>
+      </div>
+      <p class="mo">Motion: card rises, shape pops with a spring | Flutter: Container + Stack</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">03</span><h2>Callouts</h2><span class="k">CalloutSection(kind)</span></div>
+      <p class="use">Side notes that shouldn't break the flow. Three kinds, each with its own shape.</p>
+      <div class="stage" style="display:flex;flex-direction:column;gap:12px">
+        <div class="rise" style="display:flex;gap:14px;padding:16px 18px;border-radius:18px;background:#E5E9FF"><span aria-hidden="true" style="width:22px;height:22px;border-radius:999px;background:#3D5AFE;flex-shrink:0;margin-top:2px"></span><div><strong style="display:block;font-size:15px">Note</strong><span style="font-size:15px;line-height:1.55;color:#4A4A55">Extra context the reader can skip.</span></div></div>
+        <div class="rise" style="animation-delay:60ms;display:flex;gap:14px;padding:16px 18px;border-radius:18px;background:#FFF2CC"><span aria-hidden="true" style="width:22px;height:22px;border-radius:6px;background:#FFB800;flex-shrink:0;margin-top:2px"></span><div><strong style="display:block;font-size:15px">Lesson learned</strong><span style="font-size:15px;line-height:1.55;color:#4A4A55">What you'd do differently next time.</span></div></div>
+        <div class="rise" style="animation-delay:120ms;display:flex;gap:14px;padding:16px 18px;border-radius:18px;background:#FDE5DF"><span aria-hidden="true" style="width:24px;height:22px;background:#EF4B32;flex-shrink:0;margin-top:2px;clip-path:polygon(50% 0,100% 100%,0 100%)"></span><div><strong style="display:block;font-size:15px">Caveat</strong><span style="font-size:15px;line-height:1.55;color:#4A4A55">A limit or known issue, stated plainly.</span></div></div>
+      </div>
+      <p class="mo">Motion: rise in order | Flutter: one CalloutSection with a kind enum</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">04</span><h2>Key takeaways</h2><span class="k">TakeawaysSection</span></div>
+      <p class="use">The TL;DR at the top of long write-ups. Three to five points.</p>
+      <div class="stage">
+        <div style="position:relative;overflow:hidden;padding:24px;border-radius:22px;background:#EBDDFF">
+          <span aria-hidden="true" style="position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border-radius:100% 0 0 0;background:#B388FF;rotate:180deg"></span>
+          <span class="mono" style="position:relative;font-size:12px">In short</span>
+          <ol style="position:relative;margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+            <li class="rise" style="display:flex;gap:14px;align-items:baseline"><span class="disp" style="font-size:24px;width:24px">1</span><span style="font-size:16px;line-height:1.5">[The problem, in one line]</span></li>
+            <li class="rise" style="animation-delay:80ms;display:flex;gap:14px;align-items:baseline"><span class="disp" style="font-size:24px;width:24px">2</span><span style="font-size:16px;line-height:1.5">[What you built]</span></li>
+            <li class="rise" style="animation-delay:160ms;display:flex;gap:14px;align-items:baseline"><span class="disp" style="font-size:24px;width:24px">3</span><span style="font-size:16px;line-height:1.5">[The result or what you learned]</span></li>
+          </ol>
+        </div>
+      </div>
+      <p class="mo">Motion: numbered points rise 80ms apart | Flutter: TakeawaysSection(points)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">05</span><h2>Problem and solution</h2><span class="k">SplitSection</span></div>
+      <p class="use">Two columns joined by an arrow. Stacks on phones.</p>
+      <div class="stage" style="display:flex;align-items:stretch;gap:12px;flex-wrap:wrap">
+        <div class="rise" style="flex:1 1 200px;padding:20px;border-radius:20px;background:#FDE5DF;display:flex;flex-direction:column;gap:8px"><span class="mono" style="font-size:12px">Problem</span><span class="disp" style="font-size:20px">Teachers spend only 19% of their time teaching</span><span style="font-size:14px;color:#4A4A55">[One line of detail]</span></div>
+        <span aria-hidden="true" class="pop" style="animation-delay:300ms;align-self:center;width:44px;height:44px;border-radius:999px;background:#16161D;color:#FAF9F6;display:flex;align-items:center;justify-content:center;font-size:20px">→</span>
+        <div class="rise" style="animation-delay:450ms;flex:1 1 200px;padding:20px;border-radius:20px;background:#D9F5EB;display:flex;flex-direction:column;gap:8px"><span class="mono" style="font-size:12px">Solution</span><span class="disp" style="font-size:20px">One app that takes the admin work off them</span><span style="font-size:14px;color:#4A4A55">[One line of detail]</span></div>
+      </div>
+      <p class="mo">Motion: problem rises, arrow pops, solution follows 450ms later | Flutter: Wrap of two cards</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">06</span><h2>FAQ</h2><span class="k">FaqSection</span></div>
+      <p class="use">Questions people actually ask about the project. Try it.</p>
+      <div class="stage" style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{faq}}" as="q" hint-placeholder-count="3">
+          <div style="border-radius:18px;background:#FFFFFF;border:1px solid #E4E2DC;overflow:hidden">
+            <button type="button" class="qbtn" onClick="{{q.toggle}}" aria-expanded="{{q.exp}}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 18px;border:0;background:transparent;color:#16161D;font:600 16px 'Instrument Sans',sans-serif;text-align:left;cursor:pointer">{{q.q}}<span aria-hidden="true" style="width:28px;height:28px;flex-shrink:0;border-radius:999px;background:#C3DBF7;display:flex;align-items:center;justify-content:center;font-size:18px;transform:{{q.rot}};transition:transform 400ms cubic-bezier(.34,1.56,.64,1)">+</span></button>
+            <div style="display:grid;grid-template-rows:{{q.rows}};transition:grid-template-rows 450ms cubic-bezier(.16,1,.3,1)"><div style="overflow:hidden;min-height:0"><p style="margin:0;padding:0 18px 16px;font-size:15px;line-height:1.6;color:#4A4A55">{{q.a}}</p></div></div>
+          </div>
+        </sc-for>
+      </div>
+      <p class="mo">Motion: answer height eases open, plus turns into x with a spring | Flutter: ExpansionTile restyled</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">07</span><h2>Feedback quote</h2><span class="k">TestimonialSection</span></div>
+      <p class="use">What a judge, mentor, client or user said. Real words only.</p>
+      <div class="stage" style="display:flex;align-items:center">
+        <figure class="rise" style="margin:0;display:flex;gap:18px;align-items:flex-start;padding:22px;border-radius:22px;background:#FFFFFF;border:1px solid #E4E2DC;width:100%;box-sizing:border-box">
+          <span aria-hidden="true" class="pop" style="animation-delay:200ms;width:56px;height:56px;flex-shrink:0;border-radius:999px;background:#9EFFDD;display:flex;align-items:center;justify-content:center"><span class="disp" style="font-size:20px">JN</span></span>
+          <div style="display:flex;flex-direction:column;gap:10px"><blockquote style="margin:0;font-size:18px;line-height:1.5">“[Exact words from the judge or mentor.]”</blockquote><figcaption style="font-size:14px;color:#4A4A55"><strong style="color:#16161D">[Name]</strong> | [Role, organisation]</figcaption></div>
+        </figure>
+      </div>
+      <p class="mo">Motion: card rises, avatar pops | Flutter: TestimonialSection(name, role, quote, photo)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">08</span><h2>Process steps</h2><span class="k">StepsSection</span></div>
+      <p class="use">How you went from idea to result, in 3 to 5 steps.</p>
+      <div class="stage" style="display:flex;flex-direction:column;justify-content:center">
+        <div style="position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+          <span aria-hidden="true" class="grow" style="position:absolute;left:24px;right:24px;top:23px;height:2px;background:#D3D0C7"></span>
+          <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+            <div class="rise" style="position:relative;display:flex;flex-direction:column;gap:10px;animation-delay:{{s.d}}"><span class="disp" style="width:48px;height:48px;border-radius:{{s.r}};background:{{s.c}};display:flex;align-items:center;justify-content:center;font-size:20px">{{s.n}}</span><span style="font-size:15px;font-weight:600">{{s.t}}</span><span style="font-size:13px;line-height:1.45;color:#4A4A55">{{s.d2}}</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <p class="mo">Motion: connector line draws, then each step rises 120ms apart | Flutter: StepsSection(steps)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">09</span><h2>Project timeline</h2><span class="k">TimelineSection</span></div>
+      <p class="use">Dates and milestones, e.g. hackathon rounds. Replaces today's timeline icons.</p>
+      <div class="stage">
+        <div style="position:relative;padding-left:34px;display:flex;flex-direction:column;gap:18px">
+          <span aria-hidden="true" class="growy" style="position:absolute;left:10px;top:6px;bottom:6px;border-left:2px dashed #82D0A7"></span>
+          <sc-for list="{{tl}}" as="t" hint-placeholder-count="4">
+            <div class="rise" style="position:relative;animation-delay:{{t.d}}"><span aria-hidden="true" style="position:absolute;left:-34px;top:2px;width:22px;height:22px;border-radius:999px;background:{{t.c}};box-shadow:0 0 0 4px #FAF9F6"></span><span class="mono" style="font-size:12px;color:#6B6B76">{{t.when}}</span><div style="font-size:16px;font-weight:600;margin-top:2px">{{t.what}}</div></div>
+          </sc-for>
+        </div>
+      </div>
+      <p class="mo">Motion: dashed rail draws down, milestones rise as it reaches them | Flutter: TimelineSection(items)</p>
+    </article>
+
+    <article class="cc">
+      <div class="ch"><span class="num">10</span><h2>Team</h2><span class="k">TeamSection</span></div>
+      <p class="use">Who built it with you. Your own card is outlined so roles are clear.</p>
+      <div class="stage" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-content:center">
+        <sc-for list="{{team}}" as="m" hint-placeholder-count="4">
+          <div class="pop" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:20px;background:#FFFFFF;border:{{m.border}};text-align:center;animation-delay:{{m.d}}"><span aria-hidden="true" style="width:56px;height:56px;border-radius:{{m.r}};background:{{m.c}}"></span><span style="font-size:14px;font-weight:600">{{m.name}}</span><span class="mono" style="font-size:11px;color:#6B6B76">{{m.role}}</span></div>
+        </sc-for>
+      </div>
+      <p class="mo">Motion: members pop in 80ms apart; hover morphs the avatar shape | Flutter: TeamSection(members)</p>
+    </article>
+
+    <article class="cc" style="grid-column:1 / -1">
+      <div class="ch"><span class="num">11</span><h2>Award</h2><span class="k">AwardSection</span></div>
+      <p class="use">A result worth celebrating. Shown once, near the top or in the results section.</p>
+      <div class="stage" style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;position:relative;overflow:hidden;background:#E7F6EE">
+        <span aria-hidden="true" style="position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:999px;background:#80FFB1"></span>
+        <div class="medal" style="position:relative;width:120px;height:120px;border-radius:999px;background:#00BA48;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;box-shadow:inset 0 0 0 10px #80FFB1"><span class="disp" style="font-size:40px;color:#FFFFFF">1st</span><span aria-hidden="true" class="shine" style="position:absolute;top:-20px;bottom:-20px;width:30px;background:rgba(255,255,255,.45);transform:translateX(-120%) rotate(20deg)"></span></div>
+        <div class="rise" style="animation-delay:400ms;position:relative;display:flex;flex-direction:column;gap:6px"><span class="mono" style="font-size:13px">Smart India Hackathon 2023 | internal round</span><span class="disp" style="font-size:40px;line-height:1">First place, 78.33 points</span><span style="font-size:15px;color:#4A4A55">Team 404 Founders | I gave the presentation</span></div>
+      </div>
+      <p class="mo">Motion: medal swings in with a spring, a shine sweeps across it twice, then text rises | Flutter: AwardSection(title, detail, rank)</p>
+    </article>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: 0 };
+  }
+  renderVals() {
+    var self = this;
+    var qs = [
+      ['Why Flutter and not React Native?', '[Your real reason, in two sentences.]'],
+      ['What would you change now?', '[One honest improvement.]'],
+      ['Is it still running?', '[Status and link, if any.]']
+    ];
+    return {
+      faq: qs.map(function (q, i) {
+        var on = self.state.open === i;
+        return { q: q[0], a: q[1], exp: on ? 'true' : 'false', rows: on ? '1fr' : '0fr', rot: on ? 'rotate(45deg)' : 'rotate(0)', toggle: function () { self.setState({ open: self.state.open === i ? -1 : i }); } };
+      }),
+      steps: [
+        { n: '1', t: 'Research', d2: '[What you looked into]', c: '#FFE98C', r: '999px', d: '300ms' },
+        { n: '2', t: 'Prototype', d2: '[First version]', c: '#C3DBF7', r: '14px', d: '420ms' },
+        { n: '3', t: 'Test', d2: '[Who tried it]', c: '#FFDAD7', r: '100% 0 0 0', d: '540ms' },
+        { n: '4', t: 'Ship', d2: '[Where it went]', c: '#9EFFDD', r: '999px', d: '660ms' }
+      ],
+      tl: [
+        { when: '[Date]', what: 'Problem statement released', c: '#E7F6EE', d: '200ms' },
+        { when: '[Date]', what: 'Internal round: 1st, 78.33 points', c: '#82D0A7', d: '400ms' },
+        { when: '[Date]', what: '[Next round]', c: '#82D0A7', d: '600ms' },
+        { when: '[Date]', what: '[Outcome]', c: '#16161D', d: '800ms' }
+      ],
+      team: [
+        { name: 'Aadarsh', role: 'presenter', c: '#FFB800', r: '999px', border: '2px solid #16161D', d: '0ms' },
+        { name: '[Name]', role: '[role]', c: '#C3DBF7', r: '16px', border: '1px solid #E4E2DC', d: '80ms' },
+        { name: '[Name]', role: '[role]', c: '#FFDAD7', r: '100% 0 0 0', border: '1px solid #E4E2DC', d: '160ms' },
+        { name: '[Name]', role: '[role]', c: '#9EFFDD', r: '999px', border: '1px solid #E4E2DC', d: '240ms' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

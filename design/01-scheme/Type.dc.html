@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Display font options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Instrument+Serif:ital@0;1&amp;family=Syne:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#3D5AFE}a:hover{color:#16161D}
+.mono{font-family:'DM Mono',monospace}
+.fA{font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:-0.035em}
+.fB{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-0.02em;font-optical-sizing:auto}
+.fC{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-0.01em}
+.fD{font-family:'Syne',sans-serif;font-weight:700;letter-spacing:-0.03em}
+</style>
+</helmet>
+<div style="width:1440px;height:1520px;box-sizing:border-box;padding:64px 80px;background:#FAF9F6;color:#16161D;font-family:'Instrument Sans',system-ui,sans-serif;display:flex;flex-direction:column;gap:36px;overflow:hidden">
+  <header style="display:flex;flex-direction:column;gap:10px;max-width:960px">
+    <span class="mono" style="font-size:13px;color:#6B6B76">Display font options | body stays Instrument Sans in all four</span>
+    <h1 style="margin:0;font-size:44px;font-weight:600;letter-spacing:-0.02em;line-height:1.1">Four directions, set as your hero</h1>
+    <p style="margin:0;font-size:18px;line-height:1.55;color:#4A4A55">Each is a different personality, not four versions of the same sans. Pick one by letter and it goes across every board.</p>
+  </header>
+
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;flex:1">
+
+    <article style="position:relative;overflow:hidden;padding:32px;border-radius:28px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:18px">
+      <div aria-hidden="true" style="position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:999px;background:#C3DBF7"></div>
+      <span class="mono" style="position:relative;font-size:13px;color:#4A4A55">A | Outfit 600</span>
+      <h2 class="fA" style="position:relative;margin:0;font-size:84px;line-height:.98">Hi, I'm<br>Aadarsh.</h2>
+      <p class="fA" style="margin:0;font-size:30px;font-weight:500;letter-spacing:-0.02em">I build <span style="background:#FFE98C;padding:0 10px;border-radius:10px">AI systems</span> that ship.</p>
+      <div style="display:flex;gap:16px;align-items:flex-end;margin-top:auto">
+        <div style="flex:1;padding:18px;border-radius:18px;background:#EBDDFF"><span class="fA" style="display:block;font-size:26px">Acharya Setu</span><span style="font-size:14px;color:#4A4A55">Development | Flutter</span></div>
+        <div style="padding:18px;border-radius:18px;background:#9EFFDD"><span class="fA" style="display:block;font-size:44px;line-height:1">21</span><span style="font-size:14px;color:#4A4A55">projects</span></div>
+      </div>
+      <p style="margin:0;font-size:15px;line-height:1.55;color:#4A4A55"><strong style="color:#16161D">Clean geometric.</strong> Round, friendly letters. The closest grown-up relative of the Comfortaa you use today. Safe, warm, very legible.</p>
+    </article>
+
+    <article style="position:relative;overflow:hidden;padding:32px;border-radius:28px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:18px">
+      <div aria-hidden="true" style="position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:100% 0 0 0;background:#FFAD99;rotate:180deg"></div>
+      <span class="mono" style="position:relative;font-size:13px;color:#4A4A55">B | Fraunces 600</span>
+      <h2 class="fB" style="position:relative;margin:0;font-size:84px;line-height:.98">Hi, I'm<br>Aadarsh.</h2>
+      <p class="fB" style="margin:0;font-size:30px;font-weight:500">I build <span style="background:#FFE98C;padding:0 10px;border-radius:10px">AI systems</span> that ship.</p>
+      <div style="display:flex;gap:16px;align-items:flex-end;margin-top:auto">
+        <div style="flex:1;padding:18px;border-radius:18px;background:#EBDDFF"><span class="fB" style="display:block;font-size:26px">Acharya Setu</span><span style="font-size:14px;color:#4A4A55">Development | Flutter</span></div>
+        <div style="padding:18px;border-radius:18px;background:#9EFFDD"><span class="fB" style="display:block;font-size:44px;line-height:1">21</span><span style="font-size:14px;color:#4A4A55">projects</span></div>
+      </div>
+      <p style="margin:0;font-size:15px;line-height:1.55;color:#4A4A55"><strong style="color:#16161D">Soft serif.</strong> Chunky, slightly old-style serif with soft corners. Feels like a magazine about a person. The furthest from the usual engineer look.</p>
+    </article>
+
+    <article style="position:relative;overflow:hidden;padding:32px;border-radius:28px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:18px">
+      <div aria-hidden="true" style="position:absolute;right:-20px;top:-20px;width:140px;height:140px;border-radius:32px;background:#9EFFDD;rotate:14deg"></div>
+      <span class="mono" style="position:relative;font-size:13px;color:#4A4A55">C | Instrument Serif</span>
+      <h2 class="fC" style="position:relative;margin:0;font-size:104px;line-height:.92">Hi, I'm<br><em>Aadarsh.</em></h2>
+      <p class="fC" style="margin:0;font-size:36px">I build <span style="background:#FFE98C;padding:0 10px;border-radius:10px"><em>AI systems</em></span> that ship.</p>
+      <div style="display:flex;gap:16px;align-items:flex-end;margin-top:auto">
+        <div style="flex:1;padding:18px;border-radius:18px;background:#EBDDFF"><span class="fC" style="display:block;font-size:32px;line-height:1.1">Acharya Setu</span><span style="font-size:14px;color:#4A4A55">Development | Flutter</span></div>
+        <div style="padding:18px;border-radius:18px;background:#9EFFDD"><span class="fC" style="display:block;font-size:56px;line-height:1">21</span><span style="font-size:14px;color:#4A4A55">projects</span></div>
+      </div>
+      <p style="margin:0;font-size:15px;line-height:1.55;color:#4A4A55"><strong style="color:#16161D">Elegant serif.</strong> Tall, narrow and refined, with italics for emphasis. Calm and editorial; lets the coloured shapes do the playing.</p>
+    </article>
+
+    <article style="position:relative;overflow:hidden;padding:32px;border-radius:28px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;flex-direction:column;gap:18px">
+      <div aria-hidden="true" style="position:absolute;right:-10px;top:-6px;width:150px;height:130px;background:#FFE98C;clip-path:polygon(50% 0,100% 100%,0 100%)"></div>
+      <span class="mono" style="position:relative;font-size:13px;color:#4A4A55">D | Syne 700</span>
+      <h2 class="fD" style="position:relative;margin:0;font-size:80px;line-height:1">Hi, I'm<br>Aadarsh.</h2>
+      <p class="fD" style="margin:0;font-size:28px;font-weight:600">I build <span style="background:#FFE98C;padding:0 10px;border-radius:10px">AI systems</span> that ship.</p>
+      <div style="display:flex;gap:16px;align-items:flex-end;margin-top:auto">
+        <div style="flex:1;padding:18px;border-radius:18px;background:#EBDDFF"><span class="fD" style="display:block;font-size:24px">Acharya Setu</span><span style="font-size:14px;color:#4A4A55">Development | Flutter</span></div>
+        <div style="padding:18px;border-radius:18px;background:#9EFFDD"><span class="fD" style="display:block;font-size:44px;line-height:1">21</span><span style="font-size:14px;color:#4A4A55">projects</span></div>
+      </div>
+      <p style="margin:0;font-size:15px;line-height:1.55;color:#4A4A55"><strong style="color:#16161D">Art-school sans.</strong> Quirky, slightly flared letters from a French art centre's identity. Bold and memorable; reads as a designer-engineer.</p>
+    </article>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1520}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

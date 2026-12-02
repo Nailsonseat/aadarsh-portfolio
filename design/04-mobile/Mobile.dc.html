@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile home and menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#FAF9F6}
+a{color:#16161D}a:hover{color:#3D5AFE}
+.disp{font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:-0.035em}
+.mono{font-family:'DM Mono',monospace}
+.hl{display:block;transform:translateY(110%);animation:up 800ms cubic-bezier(.16,1,.3,1) forwards}
+@keyframes up{to{transform:translateY(0)}}
+.in{animation:rise 600ms cubic-bezier(.16,1,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.drop{animation:drop 900ms cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes drop{from{opacity:0;transform:translateY(-160px) rotate(-40deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+.pulse{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,186,72,.5)}70%{box-shadow:0 0 0 8px rgba(0,186,72,0)}100%{box-shadow:0 0 0 0 rgba(0,186,72,0)}}
+.ml{transition:transform 600ms cubic-bezier(.34,1.56,.64,1),opacity 400ms cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:1ms !important;animation-delay:0ms !important;transition-duration:1ms !important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#FAF9F6;color:#16161D;font-family:'Instrument Sans',system-ui,sans-serif">
+
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:0 16px;box-sizing:border-box">
+    <div aria-hidden="true">
+      <div class="drop" style="animation-delay:300ms;position:absolute;right:-50px;top:110px;width:170px;height:170px;border-radius:999px;background:#EBDDFF"></div>
+      <div class="drop" style="animation-delay:380ms;position:absolute;right:70px;top:230px;width:70px;height:70px;border-radius:100% 0 0 0;background:#FF584F"></div>
+      <div class="drop" style="animation-delay:460ms;position:absolute;right:16px;top:300px;width:52px;height:52px;border-radius:16px;background:#5C5FFA"></div>
+    </div>
+    <div style="position:relative;height:72px;display:flex;align-items:center">
+      <span style="display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="display:flex;gap:3px"><span style="width:12px;height:12px;border-radius:999px;background:#FF584F"></span><span style="width:12px;height:12px;border-radius:3px;background:#5C5FFA"></span><span style="width:12px;height:12px;background:#FFB800;clip-path:polygon(50% 0,100% 100%,0 100%)"></span></span><span class="disp" style="font-size:19px">aadarsh verma</span></span>
+    </div>
+    <div style="position:relative;display:flex;flex-direction:column;gap:20px;padding-top:28px">
+      <span class="in" style="animation-delay:100ms;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:999px;background:#E7F6EE;font-size:13px;font-weight:500"><span class="pulse" style="width:7px;height:7px;border-radius:999px;background:#00BA48"></span>Now building Edventures</span>
+      <h1 class="disp" style="margin:0;font-size:58px;line-height:.95">
+        <span style="display:block;overflow:hidden;padding-bottom:4px"><span class="hl" style="animation-delay:160ms">Hi, I'm</span></span>
+        <span style="display:block;overflow:hidden;padding-bottom:4px"><span class="hl" style="animation-delay:240ms">Aadarsh.</span></span>
+      </h1>
+      <p class="in" style="animation-delay:400ms;margin:0;font-size:22px;font-weight:600;line-height:1.3">I build <span class="disp" style="background:#FFE98C;padding:0 8px;border-radius:8px">AI systems</span> that ship.</p>
+      <p class="in" style="animation-delay:480ms;margin:0;font-size:16px;line-height:1.6;color:#4A4A55">Backend, databases and AI at Edventures. 21 projects documented here.</p>
+      <div class="in" style="animation-delay:560ms;display:flex;flex-direction:column;gap:10px">
+        <a href="MWork.dc.html" style="display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:999px;background:#16161D;color:#FAF9F6;font-weight:600;font-size:16px;text-decoration:none">See the work <span aria-hidden="true">→</span></a>
+        <a href="#resume" style="display:flex;align-items:center;justify-content:center;height:54px;border-radius:999px;border:1.5px solid #16161D;color:#16161D;font-weight:600;font-size:16px;text-decoration:none">Resume</a>
+      </div>
+    </div>
+    <div class="in" style="animation-delay:700ms;position:relative;margin-top:28px;border-radius:24px;overflow:hidden;background:#FFFFFF">
+      <div style="height:130px;position:relative;overflow:hidden;background:#EBDDFF"><div style="position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:999px;background:#B388FF"></div><div style="position:absolute;left:18px;right:60px;top:34px;bottom:-10px;border-radius:12px;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:11px;color:#6B6B76">Acharya Setu</span></div></div>
+      <div style="padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span class="mono" style="font-size:12px;color:#4A4A55">Featured | Development</span><span class="disp" style="font-size:24px">Acharya Setu</span></div>
+    </div>
+  </div>
+
+  <div aria-hidden="{{hidden}}" style="position:absolute;inset:0;background:#FFE98C;clip-path:{{clip}};transition:{{overlayT}};display:flex;flex-direction:column;padding:96px 16px 28px;box-sizing:border-box;gap:8px;visibility:{{vis}};overflow:hidden">
+    <span aria-hidden="true" class="ml" style="position:absolute;right:-70px;bottom:120px;width:220px;height:220px;border-radius:999px;background:#FF584F;transform:{{bigT}};transition-delay:{{bigD}}"></span>
+    <nav aria-label="Main" style="position:relative;display:flex;flex-direction:column">
+      <sc-for list="{{links}}" as="l" hint-placeholder-count="4">
+        <a class="ml" href="{{l.href}}" style="display:flex;align-items:center;gap:14px;padding:12px 0;text-decoration:none;color:#16161D;transform:{{l.t}};opacity:{{l.o}};transition-delay:{{l.d}}"><span aria-hidden="true" style="width:22px;height:22px;flex-shrink:0;background:{{l.c}};border-radius:{{l.r}};clip-path:{{l.clip}}"></span><span class="disp" style="font-size:48px;line-height:1">{{l.label}}</span><span class="mono" style="margin-left:auto;font-size:13px">{{l.meta}}</span></a>
+      </sc-for>
+    </nav>
+    <div class="ml" style="position:relative;margin-top:auto;display:flex;flex-direction:column;gap:14px;transform:{{footT}};opacity:{{footO}};transition-delay:{{footD}}">
+      <span class="mono" style="font-size:14px">[email address]</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="#github" style="display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:999px;background:#16161D;color:#FAF9F6;font-size:14px;font-weight:600;text-decoration:none">GitHub</a>
+        <a href="#linkedin" style="display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:999px;background:#16161D;color:#FAF9F6;font-size:14px;font-weight:600;text-decoration:none">LinkedIn</a>
+        <a href="#kaggle" style="display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:999px;background:#16161D;color:#FAF9F6;font-size:14px;font-weight:600;text-decoration:none">Kaggle</a>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" onClick="{{toggle}}" aria-label="{{btnLabel}}" aria-expanded="{{open}}" style="position:absolute;top:13px;right:16px;width:46px;height:46px;border-radius:999px;border:0;background:#16161D;color:#FAF9F6;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0">
+    <span style="display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transform:{{l1}};transition:transform 500ms cubic-bezier(.34,1.56,.64,1)"></span>
+    <span style="display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transform:{{l2}};transition:transform 500ms cubic-bezier(.34,1.56,.64,1)"></span>
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: false };
+  }
+  renderVals() {
+    var self = this;
+    var open = this.state.open;
+    var tri = 'polygon(50% 0,100% 100%,0 100%)';
+    var defs = [
+      { label: 'Work', meta: '21', href: 'MWork.dc.html', c: '#5C5FFA', r: '6px', clip: 'none' },
+      { label: 'Journey', meta: '02', href: 'MHome.dc.html', c: '#FF584F', r: '999px', clip: 'none' },
+      { label: 'About', meta: '03', href: 'MHome.dc.html', c: '#00BA48', r: '0', clip: tri },
+      { label: 'Contact', meta: '04', href: 'MHome.dc.html', c: '#16161D', r: '100% 0 0 0', clip: 'none' }
+    ];
+    return {
+      open: open,
+      hidden: open ? 'false' : 'true',
+      vis: open ? 'visible' : 'hidden',
+      clip: open ? 'circle(150% at 351px 36px)' : 'circle(0px at 351px 36px)',
+      overlayT: 'clip-path 600ms cubic-bezier(.65,0,.35,1), visibility 0s linear ' + (open ? '0ms' : '600ms'),
+      btnLabel: open ? 'Close menu' : 'Open menu',
+      l1: open ? 'translateY(4px) rotate(45deg)' : 'none',
+      l2: open ? 'translateY(-4px) rotate(-45deg)' : 'none',
+      bigT: open ? 'scale(1)' : 'scale(0)',
+      bigD: open ? '300ms' : '0ms',
+      links: defs.map(function (d, i) {
+        return Object.assign({}, d, {
+          t: open ? 'translateY(0)' : 'translateY(30px)',
+          o: open ? '1' : '0',
+          d: open ? (200 + i * 60) + 'ms' : '0ms'
+        });
+      }),
+      footT: open ? 'translateY(0)' : 'translateY(24px)',
+      footO: open ? '1' : '0',
+      footD: open ? '460ms' : '0ms',
+      toggle: function () { self.setState({ open: !self.state.open }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
