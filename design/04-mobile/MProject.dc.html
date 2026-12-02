@@ -12,7 +12,7 @@
 <style>
 body{margin:0;background:#FAF9F6}
 a{color:#16161D}a:hover{color:#3D5AFE}
-html{scroll-behavior:smooth}
+
 .disp{font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:-0.035em}
 .mono{font-family:'DM Mono',monospace}
 .hl{display:block;transform:translateY(110%);animation:up 800ms cubic-bezier(.16,1,.3,1) forwards}
@@ -28,6 +28,7 @@ html{scroll-behavior:smooth}
 .srow{transition:background-color 300ms}
 .srow:active{background:#F3F1EC}
 .blk{scroll-margin-top:24px}
+.blk:focus{outline:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:1ms !important;animation-delay:0ms !important;transition-duration:1ms !important}html{scroll-behavior:auto}}
 </style>
 </helmet>
@@ -56,12 +57,12 @@ html{scroll-behavior:smooth}
   </div>
 
   <main style="padding:36px 0 140px;display:flex;flex-direction:column;gap:20px">
-    <h2 id="m-sec-0" class="blk disp" style="margin:0 16px;font-size:34px;line-height:1">Description</h2>
+    <h2 id="m-sec-0" tabindex="-1" class="blk disp" style="margin:0 16px;font-size:34px;line-height:1">Description</h2>
     <p style="margin:0 16px;font-size:16px;line-height:1.7;color:#4A4A55">The Smart India Hackathon is a nationwide initiative to solve real problems with technology, bringing students, academics, industry and government together.</p>
     <p style="margin:0 16px;font-size:16px;line-height:1.7;color:#4A4A55">[Our problem statement and what we built.]</p>
     <blockquote style="position:relative;overflow:hidden;margin:0 16px;padding:22px;border-radius:20px;background:#80FFB1;font-family:'Outfit',sans-serif;font-weight:500;font-size:21px;line-height:1.35;letter-spacing:-0.02em"><span aria-hidden="true" style="position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:999px;background:#00BA48"></span><span style="position:relative">[One line on the hardest problem we solved.]</span></blockquote>
 
-    <h2 id="m-sec-1" class="blk disp" style="margin:32px 16px 0;font-size:34px;line-height:1">Our presentation</h2>
+    <h2 id="m-sec-1" tabindex="-1" class="blk disp" style="margin:32px 16px 0;font-size:34px;line-height:1">Our presentation</h2>
     <div style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;scrollbar-width:none">
       <div class="mono" style="flex:0 0 86%;aspect-ratio:16/10;scroll-snap-align:center;border-radius:18px;background:#E9F4FF;display:flex;align-items:center;justify-content:center;font-size:12px">Slide 1</div>
       <div class="mono" style="flex:0 0 86%;aspect-ratio:16/10;scroll-snap-align:center;border-radius:18px;background:#C3DBF7;display:flex;align-items:center;justify-content:center;font-size:12px">Slide 2</div>
@@ -69,14 +70,14 @@ html{scroll-behavior:smooth}
     </div>
     <div style="margin:0 16px;display:flex;align-items:center;justify-content:space-between"><span class="mono" style="font-size:12px;color:#4A4A55">Swipe | 1 / [N]</span><a href="#full" style="display:inline-flex;align-items:center;height:44px;padding:0 14px;border-radius:999px;background:#F3F1EC;font-size:13px;font-weight:600;text-decoration:none">Full screen</a></div>
 
-    <h2 id="m-sec-2" class="blk disp" style="margin:32px 16px 0;font-size:34px;line-height:1">Our project report</h2>
+    <h2 id="m-sec-2" tabindex="-1" class="blk disp" style="margin:32px 16px 0;font-size:34px;line-height:1">Our project report</h2>
     <a href="#report" style="margin:0 16px;display:flex;align-items:center;gap:14px;padding:12px;border-radius:20px;background:#FFFFFF;border:1px solid #E4E2DC;text-decoration:none">
       <span style="position:relative;width:52px;height:66px;flex-shrink:0;border-radius:9px;overflow:hidden;background:#80FFB1"><span style="position:absolute;right:-10px;top:-10px;width:28px;height:28px;border-radius:999px;background:#00BA48"></span><span class="mono" style="position:absolute;left:6px;bottom:6px;font-size:9px">PDF</span></span>
       <span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:15px;font-weight:600">prospective.pdf</span><span class="mono" style="font-size:11px;color:#6B6B76">[N] pages | [size]</span></span>
       <span aria-hidden="true" style="width:44px;height:44px;border-radius:999px;background:#16161D;color:#FAF9F6;display:flex;align-items:center;justify-content:center">↗</span>
     </a>
 
-    <h2 id="m-sec-3" class="blk disp" style="margin:32px 16px 0;font-size:34px;line-height:1">Hackathon results</h2>
+    <h2 id="m-sec-3" tabindex="-1" class="blk disp" style="margin:32px 16px 0;font-size:34px;line-height:1">Hackathon results</h2>
     <p style="margin:0 16px;font-size:16px;line-height:1.7;color:#4A4A55">I gave the presentation, and 404 Founders came out on top.</p>
     <div style="margin:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
       <div style="grid-column:1 / -1;position:relative;overflow:hidden;padding:18px;border-radius:20px;background:#80FFB1"><span aria-hidden="true" style="position:absolute;right:-14px;top:-14px;width:52px;height:52px;border-radius:999px;background:#00BA48"></span><span class="disp" style="display:block;font-size:44px;line-height:1">1st</span><span style="font-size:13px;color:#4A4A55">internal round</span></div>
@@ -117,11 +118,50 @@ class Component extends DCLogic {
       if (max <= 0) return;
       var active = 0;
       for (var i = 0; i < 4; i++) { var el = document.getElementById('m-sec-' + i); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) active = i; }
+      if (window.scrollY >= max - 2) active = 3;
+      if (self.jump) active = self.jump.index;
       self.setState({ progress: Math.min(1, window.scrollY / max), active: active });
     };
     window.addEventListener('scroll', this.onScroll, { passive: true });
   }
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); }
+  // Same approach as the desktop template: our own eased scroll, because the
+  // browser's smooth #anchor scroll is unreliable. Starts as the sheet closes.
+  goTo(index) {
+    var self = this;
+    var el = document.getElementById('m-sec-' + index);
+    if (!el) return;
+    this.stopJump();
+    var targetY = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      return Math.max(0, Math.min(max, el.getBoundingClientRect().top + window.scrollY - 24));
+    };
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y0 = window.scrollY;
+    var dur = reduce ? 0 : Math.max(450, Math.min(850, 380 + Math.abs(targetY() - y0) * 0.18));
+    var ease = function (p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+    var t0 = performance.now() + (reduce ? 0 : 120);
+    var cancel = function () { self.stopJump(); };
+    this.jump = { index: index, cancel: cancel };
+    ['wheel', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, cancel, { passive: true, once: true }); });
+    var step = function (now) {
+      if (!self.jump) return;
+      var p = dur ? Math.max(0, Math.min(1, (now - t0) / dur)) : 1;
+      window.scrollTo({ top: y0 + (targetY() - y0) * ease(p), behavior: 'instant' });
+      if (p < 1) { self.jump.raf = requestAnimationFrame(step); return; }
+      self.stopJump();
+      if (history.replaceState) history.replaceState(null, '', '#m-sec-' + index);
+      el.focus({ preventScroll: true });
+    };
+    this.jump.raf = requestAnimationFrame(step);
+  }
+  stopJump() {
+    var j = this.jump;
+    if (!j) return;
+    cancelAnimationFrame(j.raf);
+    ['wheel', 'touchstart'].forEach(function (ev) { window.removeEventListener(ev, j.cancel); });
+    this.jump = null;
+  }
+  componentWillUnmount() { this.stopJump(); window.removeEventListener('scroll', this.onScroll); }
   renderVals() {
     var self = this;
     var s = this.state;
@@ -142,7 +182,7 @@ class Component extends DCLogic {
       close: function () { self.setState({ open: false }); },
       toc: secs.map(function (t, i) {
         var on = s.active === i;
-        return { title: t[0], type: t[1], href: '#m-sec-' + i, bg: on ? '#E7F6EE' : 'transparent', dot: on ? '#00BA48' : '#E4E2DC', w: on ? '600' : '500', pick: function () { self.setState({ active: i, open: false }); } };
+        return { title: t[0], type: t[1], href: '#m-sec-' + i, bg: on ? '#E7F6EE' : 'transparent', dot: on ? '#00BA48' : '#E4E2DC', w: on ? '600' : '500', pick: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ active: i, open: false }); self.goTo(i); } };
       })
     };
   }

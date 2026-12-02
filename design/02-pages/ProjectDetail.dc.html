@@ -12,7 +12,7 @@
 <style>
 body{margin:0;background:#FAF9F6}
 a{color:#16161D}a:hover{color:#3D5AFE}
-html{scroll-behavior:smooth}
+
 .disp{font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:-0.035em}
 .mono{font-family:'DM Mono',monospace}
 .tag{display:inline-flex;align-items:center;width:max-content;height:32px;padding:0 14px;border-radius:999px;border:1.5px solid currentColor;background:#FFFFFF;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:14px}
@@ -28,6 +28,7 @@ html{scroll-behavior:smooth}
 .tx{transition-property:transform;transition-duration:560ms;transition-timing-function:cubic-bezier(.16,1,.3,1)}
 .mx{transition-property:margin-left;transition-duration:560ms;transition-timing-function:cubic-bezier(.16,1,.3,1)}
 .blk{scroll-margin-top:120px}
+.blk:focus{outline:none}
 .toc{transition:color 300ms,background-color 300ms}
 .toc:hover{color:#16161D;background:#F3F1EC}
 .tbtn{transition:background-color 300ms,transform 300ms cubic-bezier(.34,1.56,.64,1)}
@@ -109,12 +110,12 @@ button:focus-visible,a:focus-visible{outline:2px solid #3D5AFE;outline-offset:3p
         </div>
       </div>
 
-      <h2 id="sec-0" data-blk="0" class="blk disp tx" style="margin:{{tocMb}} 0 0;font-size:44px;line-height:1;width:{{tw}};transform:{{b.t0}};transition-delay:{{b.d0}}">Description <span class="mono" style="font-size:11px;letter-spacing:0;font-weight:400;color:#6B6B76;vertical-align:middle">HtmlSection</span></h2>
+      <h2 id="sec-0" tabindex="-1" data-blk="0" class="blk disp tx" style="margin:{{tocMb}} 0 0;font-size:44px;line-height:1;width:{{tw}};transform:{{b.t0}};transition-delay:{{b.d0}}">Description <span class="mono" style="font-size:11px;letter-spacing:0;font-weight:400;color:#6B6B76;vertical-align:middle">HtmlSection</span></h2>
       <p data-blk="1" class="blk tx" style="margin:0;font-size:18px;line-height:1.7;color:#4A4A55;width:{{tw}};transform:{{b.t1}};transition-delay:{{b.d1}}">The Smart India Hackathon is a nationwide initiative to solve real problems with technology. Launched in 2017 by the Ministry of Education's Innovation Cell and AICTE, it brings students, academics, industry experts and government officials together on pressing challenges.</p>
       <p data-blk="2" class="blk tx" style="margin:0;font-size:18px;line-height:1.7;color:#4A4A55;width:{{tw}};transform:{{b.t2}};transition-delay:{{b.d2}}">[Our problem statement and what we built, in two or three short paragraphs.]</p>
       <blockquote data-blk="3" class="blk tx" style="position:relative;box-sizing:border-box;margin:0;padding:28px 28px 28px 32px;border-radius:22px;background:{{soft}};font-family:'Outfit',sans-serif;font-weight:500;font-size:26px;line-height:1.35;letter-spacing:-0.02em;overflow:hidden;width:{{tw}};transform:{{b.t3}};transition-delay:{{b.d3}}"><span aria-hidden="true" style="position:absolute;right:-20px;top:-20px;width:80px;height:80px;border-radius:999px;background:{{strong}}"></span><span style="position:relative">[One line on the hardest problem we solved.]</span></blockquote>
 
-      <h2 id="sec-1" data-blk="4" class="blk disp tx" style="margin:56px 0 0;font-size:44px;line-height:1;width:{{tw}};transform:{{b.t4}};transition-delay:{{b.d4}}">Our presentation <span class="mono" style="font-size:11px;letter-spacing:0;font-weight:400;color:#6B6B76;vertical-align:middle">SlidesSection</span></h2>
+      <h2 id="sec-1" tabindex="-1" data-blk="4" class="blk disp tx" style="margin:56px 0 0;font-size:44px;line-height:1;width:{{tw}};transform:{{b.t4}};transition-delay:{{b.d4}}">Our presentation <span class="mono" style="font-size:11px;letter-spacing:0;font-weight:400;color:#6B6B76;vertical-align:middle">SlidesSection</span></h2>
       <figure data-blk="5" class="blk mx" style="margin:0;margin-left:{{b.m5}};transition-delay:{{b.d5}};border-radius:22px;overflow:hidden;background:#FFFFFF;border:1px solid #E4E2DC">
         <div style="aspect-ratio:16/9;background:#F3F1EC;display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:13px;color:#6B6B76">Slide {{slide}} | full width below the line</span></div>
         <figcaption style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 20px">
@@ -127,14 +128,14 @@ button:focus-visible,a:focus-visible{outline:2px solid #3D5AFE;outline-offset:3p
         </figcaption>
       </figure>
 
-      <h2 id="sec-2" data-blk="6" class="blk disp tx" style="margin:56px 0 0;font-size:44px;line-height:1;width:{{tw}};transform:{{b.t6}};transition-delay:{{b.d6}}">Our project report <span class="mono" style="font-size:11px;letter-spacing:0;font-weight:400;color:#6B6B76;vertical-align:middle">DocumentSection</span></h2>
+      <h2 id="sec-2" tabindex="-1" data-blk="6" class="blk disp tx" style="margin:56px 0 0;font-size:44px;line-height:1;width:{{tw}};transform:{{b.t6}};transition-delay:{{b.d6}}">Our project report <span class="mono" style="font-size:11px;letter-spacing:0;font-weight:400;color:#6B6B76;vertical-align:middle">DocumentSection</span></h2>
       <a data-blk="7" class="blk tx" href="#report" style="box-sizing:border-box;display:flex;align-items:center;gap:18px;padding:16px 20px 16px 16px;border-radius:22px;background:#FFFFFF;border:1px solid #E4E2DC;text-decoration:none;color:#16161D;width:{{tw}};transform:{{b.t7}};transition-delay:{{b.d7}}">
         <span style="position:relative;width:60px;height:76px;border-radius:10px;background:{{soft}};overflow:hidden;flex-shrink:0"><span style="position:absolute;right:-12px;top:-12px;width:32px;height:32px;border-radius:999px;background:{{strong}}"></span><span class="mono" style="position:absolute;left:8px;bottom:8px;font-size:10px">PDF</span></span>
         <span style="flex:1;display:flex;flex-direction:column;gap:4px"><span style="font-size:17px;font-weight:600">prospective.pdf</span><span class="mono" style="font-size:12px;color:#6B6B76">[N] pages | [size]</span></span>
         <span style="display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 18px;border-radius:999px;background:#16161D;color:#FAF9F6;font-size:14px;font-weight:600">Open <span aria-hidden="true">↗</span></span>
       </a>
 
-      <h2 id="sec-3" data-blk="8" class="blk disp tx" style="margin:56px 0 0;font-size:44px;line-height:1;width:{{tw}};transform:{{b.t8}};transition-delay:{{b.d8}}">Hackathon results <span class="mono" style="font-size:11px;letter-spacing:0;font-weight:400;color:#6B6B76;vertical-align:middle">HtmlSection + stats</span></h2>
+      <h2 id="sec-3" tabindex="-1" data-blk="8" class="blk disp tx" style="margin:56px 0 0;font-size:44px;line-height:1;width:{{tw}};transform:{{b.t8}};transition-delay:{{b.d8}}">Hackathon results <span class="mono" style="font-size:11px;letter-spacing:0;font-weight:400;color:#6B6B76;vertical-align:middle">HtmlSection + stats</span></h2>
       <p data-blk="9" class="blk tx" style="margin:0;font-size:18px;line-height:1.7;color:#4A4A55;width:{{tw}};transform:{{b.t9}};transition-delay:{{b.d9}}">We presented our idea to the expert panel in the internal round. I gave the presentation, and 404 Founders came out on top.</p>
       <div data-blk="10" class="blk mx" style="margin-left:{{b.m10}};transition-delay:{{b.d10}};display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
         <div style="position:relative;overflow:hidden;padding:22px;border-radius:22px;background:{{soft}}"><span aria-hidden="true" style="position:absolute;right:-16px;top:-16px;width:56px;height:56px;border-radius:999px;background:{{strong}}"></span><span class="disp" style="display:block;font-size:52px;line-height:1">1st</span><span style="font-size:15px;color:#4A4A55">internal round</span></div>
@@ -182,7 +183,57 @@ class Component extends DCLogic {
     this.t0 = setTimeout(function () { self.measure(); }, 400);
     this.t1 = setTimeout(function () { self.measure(); }, 1200);
   }
+  // Scroll to a section ourselves: the browser's smooth #anchor scroll is
+  // unreliable here, and blocks moving aside shift the target mid-flight, so
+  // the tween re-aims every frame and always lands exactly on the heading.
+  goTo(index) {
+    var self = this;
+    var el = document.getElementById('sec-' + index);
+    if (!el) return;
+    this.stopJump();
+    var targetY = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      return Math.max(0, Math.min(max, el.getBoundingClientRect().top + window.scrollY - 110));
+    };
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y0 = window.scrollY;
+    var dist = Math.abs(targetY() - y0);
+    var dur = reduce ? 0 : Math.max(450, Math.min(900, 380 + dist * 0.18));
+    var ease = function (p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+    var t0 = performance.now();
+    var cancel = function () { self.stopJump(); self.measure(); };
+    this.jump = { index: index, cancel: cancel };
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, cancel, { passive: true, once: true }); });
+    this.setState({ active: index });
+    // After arriving, keep the heading pinned while blocks above it finish
+    // moving into the column (their 560ms transition changes their height).
+    var SETTLE = 700;
+    var step = function (now) {
+      if (!self.jump) return;
+      var p = dur ? Math.min(1, (now - t0) / dur) : 1;
+      if (p < 1) {
+        window.scrollTo({ top: y0 + (targetY() - y0) * ease(p), behavior: 'instant' });
+        self.jump.raf = requestAnimationFrame(step);
+        return;
+      }
+      window.scrollTo({ top: targetY(), behavior: 'instant' });
+      if (!reduce && now - t0 - dur < SETTLE) { self.measure(); self.jump.raf = requestAnimationFrame(step); return; }
+      self.stopJump();
+      if (history.replaceState) history.replaceState(null, '', '#sec-' + index);
+      el.focus({ preventScroll: true });
+      self.measure();
+    };
+    this.jump.raf = requestAnimationFrame(step);
+  }
+  stopJump() {
+    var j = this.jump;
+    if (!j) return;
+    cancelAnimationFrame(j.raf);
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, j.cancel); });
+    this.jump = null;
+  }
   componentWillUnmount() {
+    this.stopJump();
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('resize', this.onScroll);
     clearTimeout(this.t0); clearTimeout(this.t1); clearTimeout(this.ts); clearTimeout(this.tm);
@@ -203,13 +254,16 @@ class Component extends DCLogic {
       var was = !!s.narrow[i];
       narrow.push(was ? top < lineY + 48 : top < lineY);
     }
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
     var active = 0;
     for (var k = 0; k < 4; k++) {
       var h = document.getElementById('sec-' + k);
       if (h && h.getBoundingClientRect().top < window.innerHeight * 0.4) active = k;
     }
-    var doc = document.documentElement;
-    var max = doc.scrollHeight - window.innerHeight;
+    if (max > 0 && window.scrollY >= max - 2) active = 3;
+    // While a TOC jump is running, the marker stays on its destination.
+    if (this.jump) active = this.jump.index;
     var progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     // The pinned TOC needs its real height so it stops when the sections end.
     var box = document.getElementById('tocbox');
@@ -278,7 +332,7 @@ class Component extends DCLogic {
           weight: on ? '600' : '500',
           current: on ? 'location' : 'false',
           tab: expanded ? '0' : '-1',
-          pick: function () { self.setState({ active: i }); }
+          pick: function (e) { if (e && e.preventDefault) e.preventDefault(); self.goTo(i); }
         };
       })
     };
