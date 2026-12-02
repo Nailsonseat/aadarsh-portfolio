@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Project page template</title>
-<script src="./support.js"></script>
+<script src="../support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -80,11 +80,11 @@ button:focus-visible,a:focus-visible{outline:2px solid #3D5AFE;outline-offset:3p
     </header>
   </div>
 
-  <div class="wrap" style="padding-top:64px;padding-bottom:120px">
+  <div class="wrap" style="padding-top:64px;padding-bottom:64px">
     <div id="flow" style="position:relative;display:flex;flex-direction:column;gap:24px">
 
-      <div class="stickytoc" style="position:sticky;top:96px;height:0;z-index:3;margin-bottom:-24px">
-        <aside id="tocbox" aria-label="On this page" style="width:{{tocW}};max-width:100%;box-sizing:border-box;padding:10px;border-radius:22px;background:#FFFFFF;border:1px solid #E4E2DC;box-shadow:0 10px 30px -18px rgba(22,22,29,.35);transition:width 520ms cubic-bezier(.16,1,.3,1)">
+      <div id="stickytoc" class="stickytoc" style="position:sticky;top:96px;height:{{tocH}};z-index:3;pointer-events:none">
+        <aside id="tocbox" aria-label="On this page" style="pointer-events:auto;width:{{tocW}};max-width:100%;box-sizing:border-box;padding:10px;border-radius:22px;background:#FFFFFF;border:1px solid #E4E2DC;box-shadow:0 10px 30px -18px rgba(22,22,29,.35);transition:width 520ms cubic-bezier(.16,1,.3,1)">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:10px;min-height:44px">
             <span style="display:flex;flex-direction:column;gap:2px;min-width:0">
               <span class="mono" style="font-size:12px;color:#6B6B76;white-space:nowrap">On this page | {{activeNum}}/4</span>
@@ -109,7 +109,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #3D5AFE;outline-offset:3p
         </div>
       </div>
 
-      <h2 id="sec-0" data-blk="0" class="blk disp tx" style="margin:0;font-size:44px;line-height:1;width:{{tw}};transform:{{b.t0}};transition-delay:{{b.d0}}">Description <span class="mono" style="font-size:11px;letter-spacing:0;font-weight:400;color:#6B6B76;vertical-align:middle">HtmlSection</span></h2>
+      <h2 id="sec-0" data-blk="0" class="blk disp tx" style="margin:{{tocMb}} 0 0;font-size:44px;line-height:1;width:{{tw}};transform:{{b.t0}};transition-delay:{{b.d0}}">Description <span class="mono" style="font-size:11px;letter-spacing:0;font-weight:400;color:#6B6B76;vertical-align:middle">HtmlSection</span></h2>
       <p data-blk="1" class="blk tx" style="margin:0;font-size:18px;line-height:1.7;color:#4A4A55;width:{{tw}};transform:{{b.t1}};transition-delay:{{b.d1}}">The Smart India Hackathon is a nationwide initiative to solve real problems with technology. Launched in 2017 by the Ministry of Education's Innovation Cell and AICTE, it brings students, academics, industry experts and government officials together on pressing challenges.</p>
       <p data-blk="2" class="blk tx" style="margin:0;font-size:18px;line-height:1.7;color:#4A4A55;width:{{tw}};transform:{{b.t2}};transition-delay:{{b.d2}}">[Our problem statement and what we built, in two or three short paragraphs.]</p>
       <blockquote data-blk="3" class="blk tx" style="position:relative;box-sizing:border-box;margin:0;padding:28px 28px 28px 32px;border-radius:22px;background:{{soft}};font-family:'Outfit',sans-serif;font-weight:500;font-size:26px;line-height:1.35;letter-spacing:-0.02em;overflow:hidden;width:{{tw}};transform:{{b.t3}};transition-delay:{{b.d3}}"><span aria-hidden="true" style="position:absolute;right:-20px;top:-20px;width:80px;height:80px;border-radius:999px;background:{{strong}}"></span><span style="position:relative">[One line on the hardest problem we solved.]</span></blockquote>
@@ -145,11 +145,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #3D5AFE;outline-offset:3p
         <div style="aspect-ratio:16/9;border-radius:22px;background:#FFFFFF;border:1px solid #E4E2DC;display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:12px;color:#6B6B76">internal_results.jpeg | tap to zoom</span></div>
         <figcaption class="mono" style="font-size:12px;color:#6B6B76">Internal round results sheet</figcaption>
       </figure>
-    </div>
-  </div>
 
-  <div class="wrap" style="padding-bottom:64px">
-    <a class="next" href="ProjectDetail.dc.html" style="position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:48px;border-radius:32px;background:#FFAD99">
+    <a data-blk="12" class="next blk" href="ProjectDetail.dc.html" style="margin-top:56px;margin-left:{{b.m12}};transition:margin-left 560ms cubic-bezier(.16,1,.3,1),transform 300ms cubic-bezier(.16,1,.3,1);transition-delay:{{b.d12}};position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:48px;border-radius:32px;background:#FFAD99">
       <span class="shp" aria-hidden="true" style="position:absolute;right:-50px;top:-50px;width:240px;height:240px;border-radius:999px;background:#F55138"></span>
       <span style="position:relative;display:flex;flex-direction:column;gap:10px">
         <span class="mono" style="font-size:13px">Next project | 05 / 21</span>
@@ -157,6 +154,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #3D5AFE;outline-offset:3p
       </span>
       <span class="tag" style="position:relative;color:#16161D">Its colours flood in when you tap</span>
     </a>
+    </div>
   </div>
 </div>
 </x-dc>
@@ -169,8 +167,8 @@ class Component extends DCLogic {
     this.GAP = 48;
     this.TEXT_W = 680;
     this.MEDIA = [5, 10, 11];
-    this.N = 12;
-    this.state = { collapsed: false, narrow: [], W: 1072, mobile: false, active: 0, progress: 0, slide: 1, stagger: false };
+    this.N = 13;
+    this.state = { collapsed: false, narrow: [], W: 1072, mobile: false, active: 0, progress: 0, slide: 1, stagger: false, tocH: 340 };
   }
   componentDidMount() {
     var self = this;
@@ -213,8 +211,11 @@ class Component extends DCLogic {
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
     var progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    if (W !== s.W || mobile !== s.mobile || active !== s.active || Math.abs(progress - s.progress) > 0.002 || narrow.join() !== s.narrow.join()) {
-      this.setState({ W: W, mobile: mobile, narrow: narrow, active: active, progress: progress });
+    // The pinned TOC needs its real height so it stops when the sections end.
+    var box = document.getElementById('tocbox');
+    var tocH = (box && line) ? Math.ceil(line.getBoundingClientRect().bottom - box.getBoundingClientRect().top) + 24 : s.tocH;
+    if (W !== s.W || mobile !== s.mobile || active !== s.active || tocH !== s.tocH || Math.abs(progress - s.progress) > 0.002 || narrow.join() !== s.narrow.join()) {
+      this.setState({ W: W, mobile: mobile, narrow: narrow, active: active, progress: progress, tocH: tocH });
     }
   }
   renderVals() {
@@ -243,6 +244,8 @@ class Component extends DCLogic {
       soft: this.props.soft ?? '#80FFB1',
       strong: this.props.strong ?? '#00BA48',
       b: b,
+      tocH: s.tocH + 'px',
+      tocMb: s.mobile ? '0px' : -(s.tocH + 24) + 'px',
       tw: s.mobile ? '100%' : textW + 'px',
       collapsed: s.collapsed,
       expandedStr: expanded ? 'true' : 'false',

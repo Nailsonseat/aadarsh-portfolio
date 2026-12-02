@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sections: Engineering</title>
-<script src="./support.js"></script>
+<script src="../support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -154,14 +154,12 @@ a{color:#16161D}a:hover{color:#3D5AFE}
       <div class="ch"><span class="num">40</span><h2>Roles and permissions</h2><span class="k">RolesSection</span></div>
       <p class="use">Who can do what, for multi-role apps like Grocery Mandi and Trance.</p>
       <div class="stage" style="overflow-x:auto">
-        <table style="width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px">
-          <thead><tr><th scope="col" style="text-align:left;font-weight:500"></th><th scope="col" style="padding:6px"><span class="disp" style="display:inline-block;padding:6px 12px;border-radius:999px;background:#9EFFDD;font-size:14px">Admin</span></th><th scope="col" style="padding:6px"><span class="disp" style="display:inline-block;padding:6px 12px;border-radius:999px;background:#FFE98C;font-size:14px">Seller</span></th><th scope="col" style="padding:6px"><span class="disp" style="display:inline-block;padding:6px 12px;border-radius:999px;background:#C3DBF7;font-size:14px">Buyer</span></th></tr></thead>
-          <tbody>
-            <sc-for list="{{perms}}" as="p" hint-placeholder-count="4">
-              <tr><th scope="row" style="text-align:left;font-weight:500;padding:10px 12px;background:#FFFFFF;border-radius:12px 0 0 12px">{{p.name}}</th><td style="text-align:center;background:#FFFFFF"><span class="pop" aria-label="{{p.aL}}" style="display:inline-block;width:20px;height:20px;border-radius:999px;background:{{p.a}};animation-delay:{{p.d}}"></span></td><td style="text-align:center;background:#FFFFFF"><span class="pop" aria-label="{{p.sL}}" style="display:inline-block;width:20px;height:20px;border-radius:999px;background:{{p.s}};animation-delay:{{p.d}}"></span></td><td style="text-align:center;background:#FFFFFF;border-radius:0 12px 12px 0"><span class="pop" aria-label="{{p.bL}}" style="display:inline-block;width:20px;height:20px;border-radius:999px;background:{{p.b}};animation-delay:{{p.d}}"></span></td></tr>
-            </sc-for>
-          </tbody>
-        </table>
+        <div role="table" aria-label="Roles and permissions" style="display:flex;flex-direction:column;gap:6px;font-size:14px;min-width:420px">
+          <div role="row" style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;align-items:center"><span role="columnheader"></span><span role="columnheader" style="text-align:center"><span class="disp" style="display:inline-block;padding:6px 12px;border-radius:999px;background:#9EFFDD;font-size:14px">Admin</span></span><span role="columnheader" style="text-align:center"><span class="disp" style="display:inline-block;padding:6px 12px;border-radius:999px;background:#FFE98C;font-size:14px">Seller</span></span><span role="columnheader" style="text-align:center"><span class="disp" style="display:inline-block;padding:6px 12px;border-radius:999px;background:#C3DBF7;font-size:14px">Buyer</span></span></div>
+          <sc-for list="{{perms}}" as="p" hint-placeholder-count="4">
+            <div role="row" style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;align-items:center;min-height:44px;border-radius:12px;background:#FFFFFF"><span role="rowheader" style="padding:10px 12px;font-weight:500">{{p.name}}</span><span role="cell" style="text-align:center"><span class="pop" aria-label="{{p.aL}}" style="display:inline-block;width:20px;height:20px;border-radius:999px;background:{{p.a}};animation-delay:{{p.d}}"></span></span><span role="cell" style="text-align:center"><span class="pop" aria-label="{{p.sL}}" style="display:inline-block;width:20px;height:20px;border-radius:999px;background:{{p.s}};animation-delay:{{p.d}}"></span></span><span role="cell" style="text-align:center"><span class="pop" aria-label="{{p.bL}}" style="display:inline-block;width:20px;height:20px;border-radius:999px;background:{{p.b}};animation-delay:{{p.d}}"></span></span></div>
+          </sc-for>
+        </div>
         <span class="mono" style="display:flex;gap:14px;margin-top:6px;font-size:11px;color:#4A4A55"><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:999px;background:#16161D"></span>can</span><span style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:999px;background:#E4E2DC"></span>can't</span></span>
       </div>
       <p class="mo">Motion: dots pop row by row | Flutter: RolesSection(roles, actions, matrix)</p>
