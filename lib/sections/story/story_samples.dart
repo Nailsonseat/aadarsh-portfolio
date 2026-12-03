@@ -2,6 +2,7 @@ import 'package:flutter/painting.dart';
 
 import '../project_section.dart';
 import '../section_sample.dart';
+import '../text_section.dart';
 import 'award_section.dart';
 import 'callout_section.dart';
 import 'faq_section.dart';
@@ -23,8 +24,29 @@ const _shellAi = ProjectPalette(soft: Color(0xFFFFE98C), strong: Color(0xFFFF584
 
 /// The Story boards' sections (design/03-sections/CompStory) with their
 /// sample content. Each one is shown in the colours of a different project.
-/// Section 1 (rich text) is [HtmlSection](../html_section.dart), not listed.
 List<SectionSample> storySamples() => const [
+  SectionSample(
+    number: 1,
+    name: 'Rich text',
+    className: 'TextSection',
+    palette: _fossOverflow,
+    section: TextSection(
+      content: [
+        SubHeading('How the matching works'),
+        Para(
+          'Each request goes through a **two-step filter**. We first narrow by `category_id`, '
+          'then rank with the model. More in the [evaluation notes](https://example.com).',
+        ),
+        Bullets([
+          ListItem(
+            "Bullets are small shapes in the project's colour",
+            children: [ListItem('Nested lists alternate circle and square')],
+          ),
+          ListItem('Links, *italic* and `code` work inside list items too'),
+        ]),
+      ],
+    ),
+  ),
   SectionSample(
     number: 2,
     name: 'Pull quote',

@@ -222,7 +222,9 @@ class _ProjectFlowState extends State<ProjectFlow> with SingleTickerProviderStat
         entries.add((title: title, kind: section.kind));
       }
       for (final block in section.blocks(context)) {
-        blocks.add(_PageBlock(child: block.child, media: block.media, topGap: blocks.isEmpty ? 0 : 24));
+        blocks.add(
+          _PageBlock(child: block.child, media: block.media, topGap: blocks.isEmpty ? 0 : block.gapBefore ?? 24),
+        );
       }
     }
     blocks.add(

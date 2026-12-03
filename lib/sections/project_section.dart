@@ -12,9 +12,13 @@ const double kTextColumnWidth = 680;
 /// ("fold line"), so a section that is long or mixes prose with a picture
 /// returns several blocks instead of one tall one.
 class SectionBlock {
-  const SectionBlock(this.child, {this.media = false});
+  const SectionBlock(this.child, {this.media = false, this.gapBefore});
 
   final Widget child;
+
+  /// Space above this block when it follows another one; the page's default
+  /// is 24. Text sections ask for more above a sub-heading and less below it.
+  final double? gapBefore;
 
   /// Media blocks fill the column and scale between the narrow column beside
   /// the table of contents and the full width below it. Every other block

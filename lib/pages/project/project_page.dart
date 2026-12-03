@@ -33,7 +33,7 @@ class _ProjectPageState extends State<ProjectPage> {
   static List<ProjectSection> _sectionsFor(Project project) => project.sections.isNotEmpty
       ? project.sections
       : [
-          TextSection(title: 'Description', paragraphs: [project.briefDescription]),
+          TextSection.paragraphs(title: 'Description', paragraphs: [project.briefDescription]),
         ];
 
   @override

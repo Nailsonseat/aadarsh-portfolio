@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_text.dart';
+import '../../widgets/asset_picture.dart';
 import '../../widgets/auto_fit_grid.dart';
 import '../../widgets/entrance.dart';
 import '../../widgets/shapes.dart';
@@ -23,7 +24,7 @@ class StackItem {
   /// The shape in the 40px slot; defaults to circle, tile, quarter, half in turn.
   final ShapeKind? shape;
 
-  /// A raster logo that replaces the shape (a Flutter asset path).
+  /// A logo that replaces the shape (a Flutter asset path, PNG, JPEG or SVG).
   final String? asset;
 
   /// Any widget that replaces the shape, for example an SVG logo. It is shown
@@ -85,7 +86,13 @@ class _StackTile extends StatelessWidget {
 
   Widget _slot() {
     if (item.logo != null) return SizedBox.square(dimension: 40, child: item.logo);
-    if (item.asset != null) return SizedBox.square(dimension: 40, child: Image.asset(item.asset!, fit: BoxFit.contain));
+    final asset = item.asset;
+    if (asset != null) {
+      return SizedBox.square(
+        dimension: 40,
+        child: AssetPicture(asset, fit: BoxFit.contain, alignment: Alignment.center, semanticLabel: item.name),
+      );
+    }
     return ShapeBlock(kind: shape, color: color, width: 40, tileRadius: 10);
   }
 

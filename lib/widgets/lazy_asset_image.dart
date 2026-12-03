@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
+import 'asset_picture.dart';
+
 /// An asset image that is only loaded once it scrolls into view, then fades
 /// in. Keeps the first load of long pages light.
 class LazyAssetImage extends StatefulWidget {
@@ -38,15 +40,12 @@ class _LazyAssetImageState extends State<LazyAssetImage> {
         if (!_load && info.visibleFraction > 0 && mounted) setState(() => _load = true);
       },
       child: _load
-          ? Image.asset(
+          ? AssetPicture(
               widget.asset,
               fit: widget.fit,
               alignment: widget.alignment,
               cacheWidth: widget.cacheWidth,
-              width: double.infinity,
-              height: double.infinity,
               semanticLabel: widget.semanticLabel,
-              excludeFromSemantics: widget.semanticLabel == null,
               frameBuilder: (context, child, frame, wasSynchronouslyLoaded) => AnimatedOpacity(
                 opacity: frame == null && !wasSynchronouslyLoaded ? 0 : 1,
                 duration: const Duration(milliseconds: 300),
