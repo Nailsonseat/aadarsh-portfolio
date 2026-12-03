@@ -45,5 +45,6 @@ List<ProjectSection> smartIndiaHackathon2023Sections() => const [
     asset: 'lib/assets/images/project_images/smart_india_hackathon_2023/internal_results.jpeg',
     caption: 'Internal Results',
     aspectRatio: 877 / 723,
+    natural: true,
   ),
 ];

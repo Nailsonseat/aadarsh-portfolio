@@ -235,6 +235,7 @@ List<ProjectSection> ecommerceShoppersSections() => const [
     caption: 'Correlation heatmap',
     figure: 1,
     aspectRatio: 1.165,
+    natural: true,
   ),
   TextSection(
     content: [
@@ -253,6 +254,7 @@ List<ProjectSection> ecommerceShoppersSections() => const [
     caption: 'Accuracy of all the models',
     figure: 2,
     aspectRatio: 2.03,
+    natural: true,
   ),
   TextSection(
     content: [
@@ -269,6 +271,7 @@ List<ProjectSection> ecommerceShoppersSections() => const [
     caption: 'Precision of all the models',
     figure: 3,
     aspectRatio: 2.019,
+    natural: true,
   ),
   TextSection(
     content: [
@@ -284,6 +287,7 @@ List<ProjectSection> ecommerceShoppersSections() => const [
     caption: 'Recall of all the models',
     figure: 4,
     aspectRatio: 2.019,
+    natural: true,
   ),
   TextSection(
     content: [
@@ -299,5 +303,6 @@ List<ProjectSection> ecommerceShoppersSections() => const [
     caption: 'F1 of all the models',
     figure: 5,
     aspectRatio: 2.019,
+    natural: true,
   ),
 ];

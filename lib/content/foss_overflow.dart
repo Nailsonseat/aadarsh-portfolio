@@ -8,8 +8,12 @@ const String _shots = 'lib/assets/images/project_images/foss_overflow/';
 const String _icons = 'lib/assets/icons/tech_stack/';
 
 /// Phone screens in frames; [screens] are (label, file name in the project's images).
-DeviceSection _phones(List<(String, String)> screens) => DeviceSection.phone(
-  screens: [for (final (label, file) in screens) DeviceScreen(label: label, asset: '$_shots$file')],
+/// With [captions] the label is also written under each phone.
+DeviceSection _phones(List<(String, String)> screens, {bool captions = false}) => DeviceSection.phone(
+  screens: [
+    for (final (label, file) in screens)
+      DeviceScreen(label: label, asset: '$_shots$file', caption: captions ? label : null),
+  ],
 );
 
 /// The sections of the FOSS Overflow page (Smart Insti App), in page order.
@@ -194,7 +198,6 @@ List<ProjectSection> fossOverflowSections() => [
         'The admin has the option to add, view, delete students. Through this feature the admin can add students '
         'which can access the app for their respective institute.',
       ),
-      Para('*Student Entry* | *Multi Choice Roles* | *Graduation Year Picker* | *View Students*'),
     ],
   ),
   _phones([
@@ -202,7 +205,7 @@ List<ProjectSection> fossOverflowSections() => [
     ('Multi Choice Roles', 'multi_choice_roles.png'),
     ('Graduation Year Picker', 'year_picker.png'),
     ('View Students', 'view_students.png'),
-  ]),
+  ], captions: true),
   const TextSection(
     content: [
       Para(
@@ -212,10 +215,9 @@ List<ProjectSection> fossOverflowSections() => [
       ),
       SubHeading('2. Add and Manage Courses', level: 4),
       Para('The admin has the option to add, view, delete courses.'),
-      Para('*Course Entry* | *View Courses*'),
     ],
   ),
-  _phones([('Course Entry', 'course_entry.png'), ('View Courses', 'view_courses.png')]),
+  _phones([('Course Entry', 'course_entry.png'), ('View Courses', 'view_courses.png')], captions: true),
   const TextSection(
     content: [
       Para(
@@ -224,10 +226,9 @@ List<ProjectSection> fossOverflowSections() => [
       ),
       SubHeading('3. Add and Manage faculties', level: 4),
       Para('The admin has the option to add, view, delete faculty.'),
-      Para('*Faculty Entry* | *View Faculties*'),
     ],
   ),
-  _phones([('Faculty Entry', 'faculty_entry.png'), ('View Faculties', 'view_faculties.png')]),
+  _phones([('Faculty Entry', 'faculty_entry.png'), ('View Faculties', 'view_faculties.png')], captions: true),
   const TextSection(
     content: [
       Para(
@@ -236,10 +237,9 @@ List<ProjectSection> fossOverflowSections() => [
       ),
       SubHeading('4. Add and Manage Mess Menus', level: 4),
       Para('The admin has the option to add, view, delete mess menus.'),
-      Para('*Menu Entry* | *Manage Menu*'),
     ],
   ),
-  _phones([('Menu Entry', 'menu_entry.png'), ('Manage Menu', 'manage_menu.png')]),
+  _phones([('Menu Entry', 'menu_entry.png'), ('Manage Menu', 'manage_menu.png')], captions: true),
   const TextSection(
     content: [
       Para(
@@ -248,10 +248,9 @@ List<ProjectSection> fossOverflowSections() => [
       ),
       SubHeading('5. Add and Manage Rooms', level: 4),
       Para('The admin has the option to add, view, delete rooms.'),
-      Para('*Manage rooms*'),
     ],
   ),
-  _phones([('Manage rooms', 'manage_rooms.png')]),
+  _phones([('Manage rooms', 'manage_rooms.png')], captions: true),
   const TextSection(
     content: [
       Para('The manage rooms page has a simple grid like UI for adding and viewing rooms same as the home page.'),
@@ -329,7 +328,12 @@ List<ProjectSection> fossOverflowSections() => [
       ),
     ],
   ),
-  const ImageSection(asset: '${_shots}timetable_1.png', caption: 'Time tables 1', aspectRatio: 1684 / 816),
+  const ImageSection(
+    asset: '${_shots}timetable_1.png',
+    caption: 'Time tables 1',
+    aspectRatio: 1684 / 816,
+    natural: true,
+  ),
   _phones([('Time tables 2', 'timetable_2.png')]),
 
   // conclusion.html

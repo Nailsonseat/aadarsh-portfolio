@@ -34,6 +34,7 @@ List<ProjectSection> samsungSolveForTomorrowSections() => const [
     asset: 'lib/assets/images/project_images/samsung_solve_for_tomorrow/certificate.png',
     caption: 'Certificate',
     aspectRatio: 1693 / 1156,
+    natural: true,
   ),
   TextSection(
     content: [
@@ -53,6 +54,7 @@ List<ProjectSection> samsungSolveForTomorrowSections() => const [
     asset: 'lib/assets/images/project_images/samsung_solve_for_tomorrow/shortlist.png',
     caption: 'Shortlist',
     aspectRatio: 1,
+    natural: true,
     fit: BoxFit.contain,
   ),
   TextSection(

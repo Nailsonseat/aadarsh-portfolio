@@ -120,6 +120,7 @@ List<ProjectSection> acharyaSetuSections() => [
     asset: '$_images/Acharya_Setu_Question_Context_Generation.png',
     caption: 'Context Generation Example',
     aspectRatio: _portraitFrame,
+    natural: true,
     fit: BoxFit.contain,
   ),
   const TextSection(
@@ -137,6 +138,7 @@ List<ProjectSection> acharyaSetuSections() => [
     asset: '$_images/Acharya_Setu_Template_Randomizer.png',
     caption: 'Template Randomizer Example',
     aspectRatio: _portraitFrame,
+    natural: true,
     fit: BoxFit.contain,
   ),
   const TextSection(
@@ -154,6 +156,7 @@ List<ProjectSection> acharyaSetuSections() => [
     asset: '$_images/Acharya_Setu_Question_Segmentation.png',
     caption: 'Question Segmentation Example',
     aspectRatio: _portraitFrame,
+    natural: true,
     fit: BoxFit.contain,
   ),
   const TextSection(
@@ -169,6 +172,7 @@ List<ProjectSection> acharyaSetuSections() => [
     asset: '$_images/Acharya_Setu_Question_Distribution.png',
     caption: 'Question Distribution Example',
     aspectRatio: _portraitFrame,
+    natural: true,
     fit: BoxFit.contain,
   ),
   const TextSection(
@@ -182,13 +186,12 @@ List<ProjectSection> acharyaSetuSections() => [
         'one way or another. Hence finally after long hours of brainstorming, I decided on three options Google, '
         'Phone number, and Email. These options will be used to authenticate a user.',
       ),
-      Para(_oldNew),
     ],
   ),
   const DeviceSection.phone(
     screens: [
-      DeviceScreen(label: 'Login options, old', asset: '$_images/login_opt_old.png'),
-      DeviceScreen(label: 'Login options, new', asset: '$_images/login_opt_new.png'),
+      DeviceScreen(label: 'Login options, old', asset: '$_images/login_opt_old.png', caption: 'Old'),
+      DeviceScreen(label: 'Login options, new', asset: '$_images/login_opt_new.png', caption: 'New'),
     ],
   ),
   const TextSection(
@@ -198,19 +201,18 @@ List<ProjectSection> acharyaSetuSections() => [
         "The OTP based login is based on Google's api for SMS but the limitation is that the length of OTP is fixed "
         "to six. So therefore I have wrapped the otp boxes in a 'Wrap' widget.",
       ),
-      Para(_oldNew),
     ],
   ),
   const DeviceSection.phone(
     screens: [
-      DeviceScreen(label: 'Number input, old', asset: '$_images/number_input_old.png'),
-      DeviceScreen(label: 'Number input, new', asset: '$_images/number_input_new.png'),
+      DeviceScreen(label: 'Number input, old', asset: '$_images/number_input_old.png', caption: 'Old'),
+      DeviceScreen(label: 'Number input, new', asset: '$_images/number_input_new.png', caption: 'New'),
     ],
   ),
   const DeviceSection.phone(
     screens: [
-      DeviceScreen(label: 'OTP page, old', asset: '$_images/otp_page_old.png'),
-      DeviceScreen(label: 'OTP page, new', asset: '$_images/otp_page_new.png'),
+      DeviceScreen(label: 'OTP page, old', asset: '$_images/otp_page_old.png', caption: 'Old'),
+      DeviceScreen(label: 'OTP page, new', asset: '$_images/otp_page_new.png', caption: 'New'),
     ],
   ),
   const TextSection(
@@ -220,19 +222,18 @@ List<ProjectSection> acharyaSetuSections() => [
         'EmailJs api is used to send email to send OTP, in this case I have also fixed the length of the OTP to six '
         'for consistency for the SMS based login.',
       ),
-      Para(_oldNew),
     ],
   ),
   const DeviceSection.phone(
     screens: [
-      DeviceScreen(label: 'Email page, old', asset: '$_images/email_old.png'),
-      DeviceScreen(label: 'Email page, new', asset: '$_images/email_new.png'),
+      DeviceScreen(label: 'Email page, old', asset: '$_images/email_old.png', caption: 'Old'),
+      DeviceScreen(label: 'Email page, new', asset: '$_images/email_new.png', caption: 'New'),
     ],
   ),
   const DeviceSection.phone(
     screens: [
-      DeviceScreen(label: 'Email registration page, old', asset: '$_images/email_reg_old.png'),
-      DeviceScreen(label: 'Email registration page, new', asset: '$_images/email_reg_new.png'),
+      DeviceScreen(label: 'Email registration page, old', asset: '$_images/email_reg_old.png', caption: 'Old'),
+      DeviceScreen(label: 'Email registration page, new', asset: '$_images/email_reg_new.png', caption: 'New'),
     ],
   ),
   const TextSection(
@@ -248,6 +249,7 @@ List<ProjectSection> acharyaSetuSections() => [
     asset: '$_images/google_web.png',
     caption: 'Google login on the web',
     aspectRatio: 3948 / 2102,
+    natural: true,
     fit: BoxFit.contain,
   ),
   const TextSection(
@@ -270,6 +272,3 @@ List<ProjectSection> acharyaSetuSections() => [
 
 /// The tall feature pictures are shown whole, about 800px high at full width.
 const double _portraitFrame = 4 / 3;
-
-/// The old page put these pairs in a table headed "Old" and "New".
-const String _oldNew = '*Old* on the left, *new* on the right.';

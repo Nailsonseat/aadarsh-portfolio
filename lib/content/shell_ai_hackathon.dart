@@ -86,6 +86,7 @@ List<ProjectSection> shellAiHackathonSections() => [
     asset: 'lib/assets/images/project_images/shell_ai_hackathon/initial_biomass.png',
     caption: 'Initial Biomass Image',
     aspectRatio: 1412 / 1008,
+    natural: true,
   ),
   const TextSection(
     content: [
@@ -101,6 +102,7 @@ List<ProjectSection> shellAiHackathonSections() => [
     asset: 'lib/assets/images/project_images/shell_ai_hackathon/solution_flow.png',
     caption: 'Solution Flow Image',
     aspectRatio: 2772 / 1112,
+    natural: true,
   ),
   const TextSection(
     content: [
@@ -119,11 +121,13 @@ List<ProjectSection> shellAiHackathonSections() => [
     asset: 'lib/assets/images/project_images/shell_ai_hackathon/unclustered.png',
     caption: 'Unclustered',
     aspectRatio: 563 / 455,
+    natural: true,
   ),
   const ImageSection(
     asset: 'lib/assets/images/project_images/shell_ai_hackathon/clustered.png',
     caption: 'Clustered',
     aspectRatio: 563 / 455,
+    natural: true,
   ),
   const TextSection(
     title: 'Results',

@@ -99,6 +99,7 @@ List<ProjectSection> ondcBuildForBharatSections() => [
     asset: 'lib/assets/images/project_images/ondc_build_for_bharat/landing_page.png',
     caption: 'Landing Page',
     aspectRatio: _screenshotAspect,
+    natural: true,
   ),
   const TextSection(
     content: [
@@ -110,6 +111,7 @@ List<ProjectSection> ondcBuildForBharatSections() => [
     asset: 'lib/assets/images/project_images/ondc_build_for_bharat/add_product.png',
     caption: 'Add Product',
     aspectRatio: _screenshotAspect,
+    natural: true,
   ),
   const TextSection(
     content: [
@@ -124,6 +126,7 @@ List<ProjectSection> ondcBuildForBharatSections() => [
     asset: 'lib/assets/images/project_images/ondc_build_for_bharat/loading_screen.png',
     caption: 'Loading Page',
     aspectRatio: _screenshotAspect,
+    natural: true,
   ),
   const TextSection(
     content: [
@@ -138,6 +141,7 @@ List<ProjectSection> ondcBuildForBharatSections() => [
     asset: 'lib/assets/images/project_images/ondc_build_for_bharat/edit_product.png',
     caption: 'Product Edit/Confirmation Page',
     aspectRatio: _screenshotAspect,
+    natural: true,
   ),
   const TextSection(
     content: [
@@ -149,6 +153,7 @@ List<ProjectSection> ondcBuildForBharatSections() => [
     asset: 'lib/assets/images/project_images/ondc_build_for_bharat/metrics.png',
     caption: 'Metrics',
     aspectRatio: _screenshotAspect,
+    natural: true,
   ),
   const TextSection(
     title: 'Conclusion',

@@ -125,6 +125,7 @@ List<ProjectSection> classicSnakeSections() => const [
     caption: 'Menu',
     figure: 1,
     aspectRatio: 1.684,
+    natural: true,
   ),
   TextSection(
     content: [
@@ -149,6 +150,7 @@ List<ProjectSection> classicSnakeSections() => const [
     caption: 'Options',
     figure: 2,
     aspectRatio: 1.628,
+    natural: true,
   ),
   TextSection(
     content: [
@@ -177,12 +179,14 @@ List<ProjectSection> classicSnakeSections() => const [
     caption: 'Gameplay',
     figure: 3,
     aspectRatio: 1.513,
+    natural: true,
   ),
   ImageSection(
     asset: 'lib/assets/images/project_images/classic_snake/gameplay_two.png',
     caption: 'Gameplay',
     figure: 4,
     aspectRatio: 1.587,
+    natural: true,
   ),
   TextSection(
     title: 'Conclusion',

@@ -154,6 +154,7 @@ List<ProjectSection> dataIntoIplSections() => const [
     caption: 'Histogram of the frequency of the runs scored by the batters and bowlers',
     figure: 1,
     aspectRatio: 1.493,
+    natural: true,
   ),
   TextSection(
     content: [

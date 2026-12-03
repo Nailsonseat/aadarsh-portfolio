@@ -97,11 +97,27 @@ List<ProjectSection> tranceSections() => [
     asset: '${_shots}login_page.png',
     caption: 'Login Page',
     aspectRatio: 3940 / 2000,
+    natural: true,
   ),
-  const ImageSection(asset: '${_shots}creator_page.png', caption: 'Creator Portal', aspectRatio: 3936 / 2012),
-  const ImageSection(asset: '${_shots}add_song.png', caption: 'Add Song Modal', aspectRatio: 3934 / 2008),
-  const ImageSection(asset: '${_shots}player_page.png', caption: 'Music Player', aspectRatio: 3942 / 2014),
-  const ImageSection(asset: '${_shots}admin_page.png', caption: 'Admin Page', aspectRatio: 3940 / 2018),
+  const ImageSection(
+    asset: '${_shots}creator_page.png',
+    caption: 'Creator Portal',
+    aspectRatio: 3936 / 2012,
+    natural: true,
+  ),
+  const ImageSection(
+    asset: '${_shots}add_song.png',
+    caption: 'Add Song Modal',
+    aspectRatio: 3934 / 2008,
+    natural: true,
+  ),
+  const ImageSection(
+    asset: '${_shots}player_page.png',
+    caption: 'Music Player',
+    aspectRatio: 3942 / 2014,
+    natural: true,
+  ),
+  const ImageSection(asset: '${_shots}admin_page.png', caption: 'Admin Page', aspectRatio: 3940 / 2018, natural: true),
 
   const VideoSection(title: 'Demo Video', videoLink: 'https://youtu.be/vqNatIsuscQ'),
 ];

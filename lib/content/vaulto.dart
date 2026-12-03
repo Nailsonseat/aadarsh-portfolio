@@ -100,12 +100,22 @@ List<ProjectSection> vaultoSections() => [
       Para('Here is a handy flowchart, that explain what happens when you register for Vaulto.'),
     ],
   ),
-  const ImageSection(asset: '${_shots}vaulto_register.png', caption: 'Register workflow', aspectRatio: 1927 / 1091),
+  const ImageSection(
+    asset: '${_shots}vaulto_register.png',
+    caption: 'Register workflow',
+    aspectRatio: 1927 / 1091,
+    natural: true,
+  ),
   const TextSection(
     content: [
       SubHeading('Login workflow'),
       Para('Here is a handy flowchart, that explain what happens when you login to Vaulto.'),
     ],
   ),
-  const ImageSection(asset: '${_shots}vaulto_login.png', caption: 'Login workflow', aspectRatio: 2518 / 935),
+  const ImageSection(
+    asset: '${_shots}vaulto_login.png',
+    caption: 'Login workflow',
+    aspectRatio: 2518 / 935,
+    natural: true,
+  ),
 ];
