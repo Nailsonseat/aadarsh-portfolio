@@ -12,6 +12,9 @@ import 'components/projects/youtube_section.dart';
 
 class Project {
   final String title;
+
+  /// Compact name for chips and tight labels; falls back to [title].
+  final String? shortTitle;
   final String image;
   final String briefDescription;
   final String source;
@@ -27,6 +30,7 @@ class Project {
 
   Project({
     required this.title,
+    this.shortTitle,
     required this.image,
     required this.source,
     required this.pagePath,
@@ -39,6 +43,8 @@ class Project {
     required this.timelineIcons,
     required this.tableOfContents,
   });
+
+  String get chipTitle => shortTitle ?? title;
 }
 
 Project getProject(String title) {
@@ -66,6 +72,7 @@ ProjectPageTemplate getProjectPageTemplate(String title) {
 List<Project> projects = [
   Project(
     title: ProjectNames.googleGenAiExchange,
+    shortTitle: 'Gen AI Exchange',
     image: 'lib/assets/images/project_banners/gen_ai_exchange.jpg',
     source: '',
     pagePath: '/home/Gen_AI_Exchange',
@@ -81,6 +88,7 @@ List<Project> projects = [
   ),
   Project(
     title: ProjectNames.ondcBuildForBharat,
+    shortTitle: 'ONDC',
     image: 'lib/assets/images/project_banners/ondc.png',
     source: "https://github.com/HareNTortoise/ONDC-Build-For-Bharat",
     pagePath: '/home/ONDC_Build_For_Bharat',
@@ -127,6 +135,7 @@ List<Project> projects = [
   ),
   Project(
     title: ProjectNames.samsungSolveForTomorrow,
+    shortTitle: 'Samsung SFT',
     image: 'lib/assets/images/project_banners/samsung_solve_for_tomorrow.jpg',
     source: '',
     pagePath: '/home/Samsung_Solve_For_Tomorrow',
@@ -157,6 +166,7 @@ List<Project> projects = [
   ),
   Project(
     title: ProjectNames.smartIndiaHackathon2023,
+    shortTitle: 'SIH 2023',
     image: 'lib/assets/images/project_banners/smart_india_hackathon_2023.png',
     source: '',
     pagePath: '/home/Smart_India_Hackathon_2023',
@@ -248,6 +258,7 @@ List<Project> projects = [
   ),
   Project(
     title: ProjectNames.shellAIHackathon,
+    shortTitle: 'Shell AI',
     image: 'lib/assets/images/project_banners/shell.jpg',
     source: 'https://github.com/Nailsonseat/Shell_AI_Hackathon',
     pagePath: '/home/Shell_AI_Hackathon',
@@ -382,6 +393,7 @@ List<Project> projects = [
   ),
   Project(
     title: ProjectNames.businessDataManagement,
+    shortTitle: 'BDM',
     image: 'lib/assets/images/project_banners/business_data_management.jpg',
     source: '',
     pagePath: '/home/Business_Data_Management',
@@ -466,6 +478,7 @@ List<Project> projects = [
   ),
   Project(
     title: ProjectNames.portfolioWebsite,
+    shortTitle: 'Portfolio',
     image: 'lib/assets/images/project_banners/portfolio.png',
     source: "https://github.com/Nailsonseat/Portfolio_Website",
     pagePath: '/home/Portfolio_Website',
@@ -484,6 +497,7 @@ List<Project> projects = [
   ),
   Project(
     title: ProjectNames.hospitalManagementUtility,
+    shortTitle: 'Hospital Mgmt',
     image: 'lib/assets/images/project_banners/hospital_management_utility.png',
     source: "https://github.com/Nailsonseat/Hospital-Management-Utility",
     pagePath: '/home/Hospital_Management_Utility',
@@ -502,6 +516,7 @@ List<Project> projects = [
   ),
   Project(
     title: ProjectNames.ecommerceShoppersBehaviourAndUnderstanding,
+    shortTitle: 'E-commerce',
     image: 'lib/assets/images/project_banners/e_commerce_behaviour_understanding.png',
     source: "https://github.com/Nailsonseat/E-commerce-Shopper-s-Behaviour-Understanding",
     pagePath: '/home/Ecommerce_Shoppers_Behaviour_and_Understanding',
@@ -595,6 +610,7 @@ List<Project> projects = [
   ),
   Project(
     title: ProjectNames.classicSnake,
+    shortTitle: 'Classic Snake',
     image: 'lib/assets/images/project_banners/snake.png',
     source: "https://github.com/Nailsonseat/Classic-Snake-By-2D-Focused-Frames-per-second",
     pagePath: '/home/Classic_Snake_FFPS',
@@ -665,6 +681,7 @@ List<Project> projects = [
   ),
   Project(
     title: ProjectNames.yoshopWebScraper,
+    shortTitle: 'Yoshop',
     image: 'lib/assets/images/project_banners/yoshop_scraper.png',
     source: "https://github.com/Nailsonseat/Yoshop-Web-Scraper",
     pagePath: '/home/Yoshop_Web_Scraper',
