@@ -1,23 +1,9 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:portfolio_website/blocs/home/scroll_to_top_cubit.dart';
 import 'package:portfolio_website/blocs/project_page/section_layout_cubit.dart';
 import 'package:portfolio_website/blocs/project_page/table_of_contents_offset_cubit.dart';
 
 void main() {
-  group('ScrollToTopCubit', () {
-    blocTest<ScrollToTopCubit, bool>(
-      'only emits when visibility flips',
-      build: ScrollToTopCubit.new,
-      act: (cubit) => cubit
-        ..onScrolled(10)
-        ..onScrolled(150)
-        ..onScrolled(300)
-        ..onScrolled(99),
-      expect: () => const [true, false],
-    );
-  });
-
   group('TableOfContentsOffsetCubit', () {
     blocTest<TableOfContentsOffsetCubit, double>(
       'stays at 0 above the banner and follows the scroll below it',

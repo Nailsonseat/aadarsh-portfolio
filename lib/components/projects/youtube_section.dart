@@ -7,7 +7,9 @@ class YoutubeSection extends StatelessWidget{
   final String videoLink;
   final String title;
 
-  final _controller = YoutubePlayerController(
+  // Lazy: `projects` builds every section up front, and a player controller
+  // should only exist for a video that is actually shown.
+  late final _controller = YoutubePlayerController(
     params: const YoutubePlayerParams(
       mute: false,
       showControls: true,
