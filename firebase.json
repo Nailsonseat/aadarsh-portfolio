@@ -5,6 +5,10 @@
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "headers": [
       {
+        "source": "**",
+        "headers": [{ "key": "Document-Isolation-Policy", "value": "isolate-and-credentialless" }]
+      },
+      {
         "source": "**/*.@(js|mjs|wasm|otf|ttf|woff2|png|jpg|jpeg|webp|svg|mp3|mp4)",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
       },
