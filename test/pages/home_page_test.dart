@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -93,6 +94,30 @@ void main() {
     expect(secondWidth, isNot(closeTo(firstWidth, 1)));
     // The tail sits right after the slot: it moved by as much as the slot grew.
     expect(secondTail - firstTail, closeTo(secondWidth - firstWidth, 1));
+  });
+
+  testWidgets('hovering a number card lifts it, and it settles back when the pointer leaves', (tester) async {
+    await pumpHome(tester);
+    final card = find.text('projects documented');
+    // A tall window shows the whole page, so there is nothing to scroll to.
+    tester.view.physicalSize = const Size(1440, 4000);
+    await tester.pump(const Duration(seconds: 1)); // the cards reveal
+
+    double top() => tester.getTopLeft(find.ancestor(of: card, matching: find.byType(ClipRRect)).first).dy;
+    final rest = top();
+
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: Offset.zero);
+    addTearDown(mouse.removePointer);
+    await mouse.moveTo(tester.getCenter(card));
+    await tester.pump(); // the animation starts on this frame
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(top(), closeTo(rest - 6, .5));
+
+    await mouse.moveTo(Offset.zero);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(top(), closeTo(rest, .5));
   });
 
   testWidgets('"See the work" opens the Work page', (tester) async {
