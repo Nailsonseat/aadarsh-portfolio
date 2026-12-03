@@ -266,47 +266,39 @@ class _BuildLineState extends State<_BuildLine> {
     final slotSize = widget.fontSize * .92;
     final slotHeight = slotSize * 1.4;
     final words = _words;
-    final wordStyle = AppText.display(slotSize, height: 1, color: AppColors.ink);
-    final scaler = MediaQuery.textScalerOf(context);
-    final widths = [for (final word in words) _slotWidth(word.text, wordStyle, scaler)];
-    final widest = widths.reduce(math.max);
-    final duration = _animate ? _slide : Duration.zero;
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: 10,
       runSpacing: 6,
       children: [
         Text('I build', style: style),
-        // The slot's width eases to fit the current word, in step with the
-        // slide, so "that ship." glides left or right with it.
-        TweenAnimationBuilder<double>(
-          tween: Tween<double>(end: widths[_index]),
-          duration: duration,
-          curve: AppMotion.expo,
-          builder: (context, width, child) => SizedBox(width: width, height: slotHeight, child: child),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: OverflowBox(
-              alignment: Alignment.topLeft,
-              minWidth: widest,
-              maxWidth: widest,
-              maxHeight: double.infinity,
-              child: TweenAnimationBuilder<double>(
-                tween: Tween<double>(end: -slotHeight * _index),
-                duration: duration,
-                curve: AppMotion.expo,
-                builder: (context, dy, child) => Transform.translate(offset: Offset(0, dy), child: child),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: Align(
+            alignment: Alignment.topLeft,
+            widthFactor: 1,
+            heightFactor: 1 / words.length,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween<double>(end: -slotHeight * _index),
+              duration: _animate ? _slide : Duration.zero,
+              curve: AppMotion.expo,
+              builder: (context, dy, child) => Transform.translate(offset: Offset(0, dy), child: child),
+              child: IntrinsicWidth(
                 child: Column(
-                  mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     for (final word in words)
                       Container(
                         height: slotHeight,
                         color: word.color,
-                        padding: const EdgeInsets.symmetric(horizontal: _slotPadding),
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
                         alignment: Alignment.centerLeft,
-                        child: Text(word.text, maxLines: 1, softWrap: false, style: wordStyle),
+                        child: Text(
+                          word.text,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: AppText.display(slotSize, height: 1, color: AppColors.ink),
+                        ),
                       ),
                   ],
                 ),
@@ -317,21 +309,6 @@ class _BuildLineState extends State<_BuildLine> {
         Text('that ship.', style: style),
       ],
     );
-  }
-
-  static const double _slotPadding = 14;
-
-  /// Width of the highlighted slot for [text]: the word plus its side padding.
-  static double _slotWidth(String text, TextStyle style, TextScaler scaler) {
-    final painter = TextPainter(
-      text: TextSpan(text: text, style: style),
-      textDirection: TextDirection.ltr,
-      textScaler: scaler,
-      maxLines: 1,
-    )..layout();
-    final width = painter.width.ceilToDouble() + _slotPadding * 2;
-    painter.dispose();
-    return width;
   }
 }
 
