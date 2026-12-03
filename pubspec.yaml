@@ -71,6 +71,7 @@ dependencies:
   html: ">=0.15.4 <0.15.7"
   http: ^1.6.0
   shared_preferences: ^2.5.6
+  visibility_detector: ^0.4.0+2
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -126,6 +127,19 @@ flutter:
     - family: Quicksand
       fonts:
         - asset: lib/fonts/Quicksand-VariableFont_weight.ttf
+    # "Paint chips" scheme: Outfit (display), Instrument Sans (body), DM Mono
+    # (metadata). All three are SIL OFL; the licences sit next to the files.
+    - family: Outfit
+      fonts:
+        - asset: lib/fonts/Outfit-Variable.ttf
+    - family: InstrumentSans
+      fonts:
+        - asset: lib/fonts/InstrumentSans-Variable.ttf
+    - family: DMMono
+      fonts:
+        - asset: lib/fonts/DMMono-Regular.ttf
+        - asset: lib/fonts/DMMono-Medium.ttf
+          weight: 500
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
