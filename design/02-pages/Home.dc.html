@@ -29,6 +29,16 @@ a{color:#16161D}a:hover{color:#3D5AFE}
 .card .shp{transition:transform 600ms cubic-bezier(.34,1.56,.64,1),border-radius 600ms cubic-bezier(.34,1.56,.64,1)}
 .card:hover .shp{transform:rotate(90deg) scale(1.12);border-radius:28px}
 .card .shot{transition:transform 600ms cubic-bezier(.16,1,.3,1)}
+.stat{transition:transform 300ms cubic-bezier(.16,1,.3,1)}
+.stat:hover{transform:translateY(-6px)}
+.stat .sshp{transform-origin:center;transition:transform 600ms cubic-bezier(.34,1.56,.64,1),border-radius 600ms cubic-bezier(.34,1.56,.64,1)}
+.stat:hover .sshp{transform:scale(2.1) rotate(90deg);border-radius:26px !important}
+.stat .sshp2{transform:translateY(0) rotate(0);opacity:0;transition:transform 600ms cubic-bezier(.34,1.56,.64,1) 60ms,opacity 200ms}
+.stat:hover .sshp2{transform:translateY(-40px) rotate(-18deg);opacity:.45}
+.stat .snum{display:inline-block;align-self:flex-start;transform-origin:left bottom;transition:transform 450ms cubic-bezier(.34,1.56,.64,1)}
+.stat:hover .snum{transform:scale(1.08) translateY(-2px)}
+.stat .slbl{transition:transform 300ms cubic-bezier(.16,1,.3,1),color 300ms}
+.stat:hover .slbl{transform:translateX(4px);color:#16161D}
 .card:hover .shot{transform:translateY(-8px) rotate(-1.5deg)}
 .row{text-decoration:none;color:#16161D;transition:padding 300ms cubic-bezier(.16,1,.3,1),background-color 300ms}
 .row:hover{padding-left:16px;background:#FFFFFF;color:#16161D}
@@ -114,10 +124,11 @@ a{color:#16161D}a:hover{color:#3D5AFE}
   <section class="wrap" aria-label="Numbers" style="padding-bottom:64px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
       <sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
-        <div class="rv" style="position:relative;overflow:hidden;padding:26px;border-radius:24px;background:{{s.bg}};display:flex;flex-direction:column;gap:8px;animation-delay:{{s.delay}}">
-          <span aria-hidden="true" style="position:absolute;right:-18px;top:-18px;width:72px;height:72px;border-radius:{{s.radius}};background:{{s.fg}}"></span>
-          <span class="disp" style="font-size:60px;line-height:1">{{s.big}}</span>
-          <span style="font-size:15px;color:#4A4A55">{{s.label}}</span>
+        <div class="rv stat" style="position:relative;overflow:hidden;padding:26px;border-radius:24px;background:{{s.bg}};display:flex;flex-direction:column;gap:8px;animation-delay:{{s.delay}}">
+          <span class="sshp" aria-hidden="true" style="position:absolute;right:-18px;top:-18px;width:72px;height:72px;border-radius:{{s.radius}};background:{{s.fg}}"></span>
+          <span class="sshp2" aria-hidden="true" style="position:absolute;right:28px;bottom:-30px;width:44px;height:44px;border-radius:12px;background:{{s.fg}}"></span>
+          <span class="disp snum" style="position:relative;font-size:60px;line-height:1">{{s.big}}</span>
+          <span class="slbl" style="position:relative;font-size:15px;color:#4A4A55">{{s.label}}</span>
         </div>
       </sc-for>
     </div>
