@@ -213,6 +213,9 @@ class _BuildLineState extends State<_BuildLine> {
   static const Duration _every = Duration(milliseconds: 2400);
   static const Duration _slide = Duration(milliseconds: 520);
 
+  /// Space either side of a word inside the slot.
+  static const double _padding = 14;
+
   Timer? _timer;
   Timer? _snap;
 
@@ -223,6 +226,18 @@ class _BuildLineState extends State<_BuildLine> {
   bool _started = false;
 
   List<HeroWord> get _words => [...HomeContent.heroWords, HomeContent.heroWords.first];
+
+  static double _wordWidth(String text, TextStyle style, TextScaler scaler) {
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: TextDirection.ltr,
+      textScaler: scaler,
+      maxLines: 1,
+    )..layout();
+    final width = painter.width.ceilToDouble();
+    painter.dispose();
+    return width;
+  }
 
   @override
   void didChangeDependencies() {
@@ -266,42 +281,50 @@ class _BuildLineState extends State<_BuildLine> {
     final slotSize = widget.fontSize * .92;
     final slotHeight = slotSize * 1.4;
     final words = _words;
+    final wordStyle = AppText.display(slotSize, height: 1, color: AppColors.ink);
+    final scaler = MediaQuery.textScalerOf(context);
+    // The slot is as wide as the current word plus its padding and eases to the
+    // next one with the slide, so "that ship." glides along with it. The strip of
+    // words is as wide as the widest one, so no word is cut short while it shows.
+    final widths = [for (final word in words) _wordWidth(word.text, wordStyle, scaler) + 2 * _padding];
+    final stripWidth = widths.reduce(math.max);
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: 10,
       runSpacing: 6,
       children: [
         Text('I build', style: style),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: Align(
+        TweenAnimationBuilder<double>(
+          tween: Tween<double>(end: widths[_index]),
+          duration: _animate ? _slide : Duration.zero,
+          curve: AppMotion.expo,
+          builder: (context, width, child) => ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: SizedBox(width: width, height: slotHeight, child: child),
+          ),
+          child: OverflowBox(
             alignment: Alignment.topLeft,
-            widthFactor: 1,
-            heightFactor: 1 / words.length,
+            minWidth: stripWidth,
+            maxWidth: stripWidth,
+            minHeight: 0,
+            maxHeight: double.infinity,
             child: TweenAnimationBuilder<double>(
               tween: Tween<double>(end: -slotHeight * _index),
               duration: _animate ? _slide : Duration.zero,
               curve: AppMotion.expo,
               builder: (context, dy, child) => Transform.translate(offset: Offset(0, dy), child: child),
-              child: IntrinsicWidth(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final word in words)
-                      Container(
-                        height: slotHeight,
-                        color: word.color,
-                        padding: const EdgeInsets.symmetric(horizontal: 14),
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          word.text,
-                          maxLines: 1,
-                          softWrap: false,
-                          style: AppText.display(slotSize, height: 1, color: AppColors.ink),
-                        ),
-                      ),
-                  ],
-                ),
+              child: Column(
+                children: [
+                  for (final word in words)
+                    Container(
+                      width: stripWidth,
+                      height: slotHeight,
+                      color: word.color,
+                      padding: const EdgeInsets.symmetric(horizontal: _padding),
+                      alignment: Alignment.centerLeft,
+                      child: Text(word.text, maxLines: 1, softWrap: false, style: wordStyle),
+                    ),
+                ],
               ),
             ),
           ),

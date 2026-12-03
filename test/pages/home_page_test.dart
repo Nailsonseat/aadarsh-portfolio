@@ -9,12 +9,16 @@ import 'package:portfolio_website/blocs/home/visitor_count_cubit.dart';
 import 'package:portfolio_website/data/visitor_repository.dart';
 import 'package:portfolio_website/pages/home/home_content.dart';
 import 'package:portfolio_website/pages/home/home_page.dart';
+import '../support/render_section.dart' show loadAppFonts;
 import 'package:visibility_detector/visibility_detector.dart';
 
 class _MockVisitorRepository extends Mock implements VisitorRepository {}
 
 void main() {
   late _MockVisitorRepository repository;
+
+  // The real fonts, so the hero line is as wide as on screen and "that ship." stays beside the slot.
+  setUpAll(loadAppFonts);
 
   setUp(() {
     repository = _MockVisitorRepository();
@@ -68,6 +72,27 @@ void main() {
     for (final entry in HomeContent.work) {
       expect(find.text(entry.title), findsOneWidget);
     }
+  });
+
+  testWidgets('the word slot eases to each word\'s width and "that ship." moves with it', (tester) async {
+    await pumpHome(tester);
+    await tester.pump(const Duration(seconds: 1)); // entrances
+
+    final slot = find.ancestor(of: find.text('backends'), matching: find.byType(ClipRRect)).first;
+    final tail = find.text('that ship.');
+
+    final firstWidth = tester.getSize(slot).width;
+    final firstTail = tester.getTopLeft(tail).dx;
+
+    // The slot shows "backends" first; after one turn it shows "AI systems".
+    await tester.pump(const Duration(milliseconds: 2400));
+    await tester.pump(const Duration(milliseconds: 600));
+    final secondWidth = tester.getSize(slot).width;
+    final secondTail = tester.getTopLeft(tail).dx;
+
+    expect(secondWidth, isNot(closeTo(firstWidth, 1)));
+    // The tail sits right after the slot: it moved by as much as the slot grew.
+    expect(secondTail - firstTail, closeTo(secondWidth - firstWidth, 1));
   });
 
   testWidgets('"See the work" opens the Work page', (tester) async {
