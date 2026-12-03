@@ -22,6 +22,11 @@ enum BestOf {
 }
 
 /// A metric column of a [TableSection].
+///
+/// ```dart
+/// MetricColumn('Accuracy', best: BestOf.highest)
+/// MetricColumn('Train time', best: BestOf.lowest)
+/// ```
 class MetricColumn {
   const MetricColumn(this.label, {this.best = BestOf.none});
 
@@ -30,6 +35,10 @@ class MetricColumn {
 }
 
 /// One model or version: its [label] and one printed value per metric column.
+///
+/// ```dart
+/// MetricRow('XGBoost', ['0.89', '0.71', '28s'], bold: true)
+/// ```
 class MetricRow {
   const MetricRow(this.label, this.cells, {this.bold = false});
 
@@ -37,15 +46,39 @@ class MetricRow {
 
   /// Values as printed ("0.89", "28s", "[n]"). Best-in-column is decided from
   /// the first number in each text; cells without a number are never marked.
+  /// A row with fewer cells than there are columns shows a dash for the rest.
   final List<String> cells;
 
   /// Draws the row label heavier, for the row to look at.
   final bool bold;
+
+  /// The value in column [column], or a dash when the row has none.
+  String cell(int column) => column < cells.length ? cells[column] : '–';
 }
 
 /// Metrics table (board 30): several models or versions across several metrics.
 /// The best value of each column is marked with the project's soft colour. Rows
 /// fade in 80ms apart and the marks pop last. Scrolls sideways when narrow.
+///
+/// Media block. The first column is a little wider than the metric columns and
+/// holds the model or version names; every metric column is right-aligned in
+/// DM Mono so the digits line up. Set each column's [MetricColumn.best] to say
+/// whether high (accuracy) or low (time, loss) wins.
+///
+/// ```dart
+/// TableSection(
+///   columns: [
+///     MetricColumn('Accuracy', best: BestOf.highest),
+///     MetricColumn('F1', best: BestOf.highest),
+///     MetricColumn('Train time', best: BestOf.lowest),
+///   ],
+///   rows: [
+///     MetricRow('Logistic regression', ['0.81', '0.62', '4s']),
+///     MetricRow('Random forest', ['0.86', '0.68', '41s']),
+///     MetricRow('XGBoost', ['0.89', '0.71', '28s'], bold: true),
+///   ],
+/// )
+/// ```
 class TableSection extends ProjectSection {
   const TableSection({
     super.title,
@@ -55,7 +88,7 @@ class TableSection extends ProjectSection {
     this.sample = false,
   });
 
-  /// Header of the first column.
+  /// Header of the first column ("Model", "Version", "Team").
   final String rowHeader;
   final List<MetricColumn> columns;
   final List<MetricRow> rows;
@@ -71,7 +104,7 @@ class TableSection extends ProjectSection {
   List<int> bestRows(int column) {
     final best = columns[column].best;
     if (best == BestOf.none) return const [];
-    final numbers = [for (final row in rows) _firstNumber(row.cells[column])];
+    final numbers = [for (final row in rows) _firstNumber(row.cell(column))];
     final known = [for (final n in numbers) ?n];
     if (known.isEmpty) return const [];
     final target = best == BestOf.highest ? known.reduce(math.max) : known.reduce(math.min);
@@ -177,7 +210,7 @@ class _MetricTable extends StatelessWidget {
 
 /// "XGBoost: Accuracy 0.89 (best), F1 0.71 (best), Train time 28s".
 String _rowLabel(MetricRow row, List<MetricColumn> columns, List<bool> marked) =>
-    '${row.label}: ${[for (var c = 0; c < columns.length; c++) '${columns[c].label} ${row.cells[c]}${marked[c] ? ' (best)' : ''}'].join(', ')}';
+    '${row.label}: ${[for (var c = 0; c < columns.length; c++) '${columns[c].label} ${row.cell(c)}${marked[c] ? ' (best)' : ''}'].join(', ')}';
 
 class _HeaderRow extends StatelessWidget {
   const _HeaderRow({required this.rowHeader, required this.columns, required this.widths});
@@ -278,7 +311,7 @@ class _BodyRowState extends State<_BodyRow> {
                   child: Align(
                     alignment: Alignment.centerRight,
                     child: _Cell(
-                      text: row.cells[c],
+                      text: row.cell(c),
                       marked: widget.marked[c],
                       color: widget.markColor,
                       play: widget.marksPlay,

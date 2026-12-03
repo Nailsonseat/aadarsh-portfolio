@@ -9,6 +9,11 @@ import 'data_common.dart';
 /// One cell of a [MatrixSection]: a [caption] ("true positive") and either a
 /// [value] or, until the real number is known, a `[n]` placeholder shaded by
 /// [depth].
+///
+/// ```dart
+/// MatrixCell(caption: 'true positive', value: 1204)
+/// MatrixCell(caption: 'false negative', depth: .33) // placeholder
+/// ```
 class MatrixCell {
   const MatrixCell({required this.caption, this.value, this.depth = 0});
 
@@ -25,6 +30,25 @@ class MatrixCell {
 /// Confusion matrix (board 28): how a classifier gets things right and wrong.
 /// Colour depth is the count: the palest cell is the project's soft colour,
 /// the deepest a darkened strong colour. Cells pop in reading order.
+///
+/// Media block, centred. Cells are at most 130px wide and 110px tall (the board's
+/// size) and shrink to fit a phone. Any number of rows and columns works, so a
+/// multi-class matrix is the same section; [MatrixSection.binary] is the
+/// two-by-two yes/no case. Put real counts in [MatrixCell.value] and the shading
+/// follows; keep the `[n]` placeholders (and `sample: true`) until you have them.
+/// Captions are cut after two lines, so keep them to a few words. Rows or label
+/// lists of different lengths are fine: a missing cell is left blank and a
+/// missing label is left empty. [MatrixSection.binary] is a factory, so a
+/// binary matrix cannot be a `const` expression.
+///
+/// ```dart
+/// MatrixSection.binary(
+///   trueNegative: MatrixCell(caption: 'true negative', value: 9120),
+///   falsePositive: MatrixCell(caption: 'false positive', value: 412),
+///   falseNegative: MatrixCell(caption: 'false negative', value: 733),
+///   truePositive: MatrixCell(caption: 'true positive', value: 1204),
+/// )
+/// ```
 class MatrixSection extends ProjectSection {
   const MatrixSection({
     super.title,
@@ -54,7 +78,10 @@ class MatrixSection extends ProjectSection {
     sample: sample,
   );
 
+  /// Above each column; a column without a label is left blank.
   final List<String> columnLabels;
+
+  /// Left of each row; a row without a label is left blank.
   final List<String> rowLabels;
 
   /// Rows of cells, top to bottom.
@@ -70,7 +97,7 @@ class MatrixSection extends ProjectSection {
     final summary = [
       for (var r = 0; r < rows.length; r++)
         for (var c = 0; c < rows[r].length; c++)
-          '${rowLabels[r]}, ${columnLabels[c]}: ${rows[r][c].caption} ${_valueText(rows[r][c])}',
+          '${_label(rowLabels, r)}, ${_label(columnLabels, c)}: ${rows[r][c].caption} ${_valueText(rows[r][c])}',
     ].join('; ');
     return [
       SectionBlock(
@@ -87,6 +114,8 @@ class MatrixSection extends ProjectSection {
       ),
     ];
   }
+
+  static String _label(List<String> labels, int i) => i < labels.length ? labels[i] : '';
 
   static String _valueText(MatrixCell cell) => cell.value == null ? '[n]' : formatNumber(cell.value!);
 }
@@ -121,9 +150,9 @@ class _Matrix extends StatelessWidget {
     return VisibleOnce(
       builder: (context, visible) => LayoutBuilder(
         builder: (context, constraints) {
-          final columns = section.columnLabels.length;
+          final columns = rows.fold<int>(section.columnLabels.length, (n, row) => row.length > n ? row.length : n);
           final headerWidth = constraints.maxWidth < 420 ? 76.0 : 90.0;
-          final cellWidth = ((constraints.maxWidth - headerWidth - columns * _gap) / columns).clamp(60.0, 150.0);
+          final cellWidth = ((constraints.maxWidth - headerWidth - columns * _gap) / columns).clamp(60.0, 130.0);
           return Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -134,11 +163,11 @@ class _Matrix extends StatelessWidget {
                   spacing: _gap,
                   children: [
                     SizedBox(width: headerWidth),
-                    for (final label in section.columnLabels)
+                    for (var c = 0; c < columns; c++)
                       SizedBox(
                         width: cellWidth,
                         child: Text(
-                          label,
+                          MatrixSection._label(section.columnLabels, c),
                           textAlign: TextAlign.center,
                           style: AppText.mono(12, color: AppColors.ink2),
                         ),
@@ -153,7 +182,7 @@ class _Matrix extends StatelessWidget {
                       SizedBox(
                         width: headerWidth,
                         child: Text(
-                          section.rowLabels[r],
+                          MatrixSection._label(section.rowLabels, r),
                           textAlign: TextAlign.right,
                           style: AppText.mono(12, color: AppColors.ink2),
                         ),
@@ -204,10 +233,17 @@ class _MatrixCellView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(MatrixSection._valueText(cell), style: AppText.display(30, color: fg)),
+          // A long count shrinks to fit the cell.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(MatrixSection._valueText(cell), style: AppText.display(30, color: fg)),
+          ),
+          // Two lines at most: the cell keeps the board's height.
           Text(
             cell.caption,
             textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: AppText.mono(11, color: fg),
           ),
         ],

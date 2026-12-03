@@ -12,13 +12,27 @@ import 'data_common.dart';
 /// Score gauge (board 31): one score out of a maximum, such as a judges' total,
 /// an accuracy or a Lighthouse score. The arc fills with a long ease-out and the
 /// caption rises once it lands.
+///
+/// Reading-width block: the 240 by 140 gauge with the number inside and the
+/// [headline] and [caption] beside it (below it on narrow screens). A [value]
+/// above [max] fills the arc, below zero leaves it empty. Pass [valueText]
+/// when the printed number should differ from [value] ("92.4%", "A+").
+///
+/// ```dart
+/// GaugeSection(
+///   value: 78.33,
+///   unit: 'of 100 points',
+///   headline: 'Highest in the internal round',
+///   caption: 'Smart India Hackathon 2023',
+/// )
+/// ```
 class GaugeSection extends ProjectSection {
   const GaugeSection({
     super.title,
     required this.value,
     this.max = 100,
     this.valueText,
-    required this.unit,
+    this.unit = '',
     this.headline,
     this.caption,
     this.sample = false,
@@ -30,7 +44,8 @@ class GaugeSection extends ProjectSection {
   /// The big number as printed; defaults to [value].
   final String? valueText;
 
-  /// Under the number ("of 100 points").
+  /// Under the number ("of 100 points"); nothing when empty. Two short lines
+  /// at most.
   final String unit;
 
   /// Beside the gauge ("Highest in the internal round").
@@ -82,7 +97,7 @@ class _Gauge extends StatelessWidget {
             label: chartLabel(
               'Gauge',
               sample: section.sample,
-              description: '$text ${section.unit}',
+              description: '$text ${section.unit}'.trim(),
               summary: section.headline ?? '',
             ),
             child: SizedBox(
@@ -109,8 +124,27 @@ class _Gauge extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(text, style: AppText.display(40)),
-                        Text(section.unit, style: AppText.mono(12, color: AppColors.ink2, height: 1.3)),
+                        // Inside the arc there is room for about 150px; a longer
+                        // number shrinks to fit.
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 150),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(text, style: AppText.display(40)),
+                          ),
+                        ),
+                        // Two lines at most, inside the arc.
+                        if (section.unit.isNotEmpty)
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 150),
+                            child: Text(
+                              section.unit,
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppText.mono(12, color: AppColors.ink2, height: 1.3),
+                            ),
+                          ),
                       ],
                     ),
                   ),

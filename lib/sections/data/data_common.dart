@@ -95,8 +95,12 @@ class CountUpText extends StatelessWidget {
     delay: delay,
     duration: duration,
     curve: AppMotion.expo,
-    builder: (context, t, _) =>
-        Text('$prefix${(end * t.clamp(0.0, 1.0)).toStringAsFixed(decimals)}$suffix', style: style),
+    builder: (context, t, _) => Text(
+      '$prefix${(end * t.clamp(0.0, 1.0)).toStringAsFixed(decimals)}$suffix',
+      style: style,
+      maxLines: 1,
+      softWrap: false,
+    ),
     child: const SizedBox.shrink(),
   );
 }
@@ -124,6 +128,21 @@ Widget popIn({
   ),
   child: child,
 );
+
+/// Width of [text] set in [style] on one line, at the reader's text size. Used
+/// to keep columns that line up (ranks, percentages) as wide as their widest
+/// entry.
+double measureText(BuildContext context, String text, TextStyle style) {
+  final painter = TextPainter(
+    text: TextSpan(text: text, style: style),
+    textDirection: TextDirection.ltr,
+    textScaler: MediaQuery.textScalerOf(context),
+    maxLines: 1,
+  )..layout();
+  final width = painter.width;
+  painter.dispose();
+  return width;
+}
 
 /// Whether the text colour on [background] should be ink (light washes) or
 /// white (strong colours).

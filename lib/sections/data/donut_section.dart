@@ -12,10 +12,18 @@ import 'data_common.dart';
 
 /// One slice of a [DonutSection]. The legend shows its share of the total, so
 /// [value] can be a count or a percentage.
+///
+/// ```dart
+/// DonutSlice('Training', 70)
+/// DonutSlice('Test', 15, color: Color(0xFF5F78EB))
+/// ```
 class DonutSlice {
   const DonutSlice(this.label, this.value, {this.color});
 
   final String label;
+
+  /// Its size, in any unit: only the ratio to the other slices matters. A
+  /// negative value counts as zero.
   final double value;
 
   /// Defaults to a ramp built from the project's strong colour.
@@ -25,6 +33,22 @@ class DonutSlice {
 /// Donut (board 27): parts of a whole, such as a train/validation/test split,
 /// with a legend beside it. Three to five slices. The slices sweep in one
 /// after another and each legend row rises as its slice starts.
+///
+/// Reading-width block: the ring (180px) sits beside the legend and the legend
+/// wraps under it on narrow screens. Slices without a [DonutSlice.color] take a
+/// ramp from the project's strong colour; the legend marker alternates square,
+/// circle and triangle so it does not rely on colour alone.
+///
+/// ```dart
+/// DonutSection(
+///   description: 'train, validation and test split',
+///   slices: [
+///     DonutSlice('Training', 70),
+///     DonutSlice('Validation', 15),
+///     DonutSlice('Test', 15),
+///   ],
+/// )
+/// ```
 class DonutSection extends ProjectSection {
   const DonutSection({super.title, required this.slices, this.description = 'parts of a whole', this.sample = false});
 
@@ -61,7 +85,9 @@ class _Donut extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = ProjectColors.of(context);
     final slices = section.slices;
-    final total = slices.fold<double>(0, (sum, s) => sum + s.value);
+    // A negative value counts as zero: a part cannot be smaller than nothing.
+    final amounts = [for (final s in slices) s.value > 0 ? s.value : 0.0];
+    final total = amounts.fold<double>(0, (sum, v) => sum + v);
     final ramp = [
       palette.strong,
       Color.lerp(palette.strong, AppColors.ink, .3)!,
@@ -70,7 +96,7 @@ class _Donut extends StatelessWidget {
       Color.lerp(palette.strong, AppColors.white, .7)!,
     ];
     final colors = [for (var i = 0; i < slices.length; i++) slices[i].color ?? ramp[i % ramp.length]];
-    final shares = [for (final s in slices) total <= 0 ? 0.0 : s.value / total];
+    final shares = [for (final v in amounts) total <= 0 ? 0.0 : v / total];
     // Each slice sweeps for longer the bigger it is and starts a little before
     // the previous one ends.
     final starts = <double>[];
@@ -84,6 +110,12 @@ class _Donut extends StatelessWidget {
     }
     final totalMs = starts.isEmpty ? 1.0 : starts.last + lengths.last;
     String percent(int i) => '${formatNumber(shares[i] * 100, maxDecimals: 1)}%';
+    // The percentages line up in a column as wide as the widest one.
+    final percentStyle = AppText.display(22, height: 1.2);
+    final percentWidth = [
+      56.0,
+      for (var i = 0; i < slices.length; i++) measureText(context, percent(i), percentStyle).ceilToDouble() + 2,
+    ].reduce(math.max);
     return VisibleOnce(
       builder: (context, visible) => Wrap(
         spacing: 28,
@@ -135,8 +167,11 @@ class _Donut extends StatelessWidget {
                       children: [
                         _LegendMarker(index: i, color: colors[i]),
                         const SizedBox(width: 10),
-                        SizedBox(width: 56, child: Text(percent(i), style: AppText.display(22, height: 1.2))),
-                        Text(slices[i].label, style: AppText.body(14, height: 1.4)),
+                        SizedBox(
+                          width: percentWidth,
+                          child: Text(percent(i), style: percentStyle),
+                        ),
+                        Flexible(child: Text(slices[i].label, style: AppText.body(14, height: 1.4))),
                       ],
                     ),
                   ),
@@ -184,10 +219,12 @@ class _DonutPainter extends CustomPainter {
       ..strokeWidth = stroke;
     canvas.drawCircle(rect.center, rect.width / 2, track);
     final circumference = 2 * math.pi * 60;
+    // A lone slice is the whole ring: no gap to leave for a neighbour.
+    final gap = shares.where((share) => share > 0).length > 1 ? 2 / circumference * 2 * math.pi : 0.0;
     var start = -math.pi / 2;
     for (var i = 0; i < shares.length; i++) {
       final full = shares[i] * 2 * math.pi;
-      final sweep = math.max(0.0, full - 2 / circumference * 2 * math.pi) * progress[i];
+      final sweep = math.max(0.0, full - gap) * progress[i];
       if (sweep > 0) {
         canvas.drawArc(
           rect,

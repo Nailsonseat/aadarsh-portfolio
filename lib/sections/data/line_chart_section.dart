@@ -11,7 +11,11 @@ import '../project_section.dart';
 import 'data_common.dart';
 
 /// One line of a [LineChartSection]: [values] are spread evenly from left to
-/// right (epochs, weeks, overs).
+/// right (epochs, weeks, overs). A series of one value is drawn as a dot.
+///
+/// ```dart
+/// LineSeries(label: 'Training', values: [1.0, .6, .3, .12, .05])
+/// ```
 class LineSeries {
   const LineSeries({required this.label, required this.values, this.color, this.dashed = false});
 
@@ -38,6 +42,23 @@ class LineMarker {
 /// Line chart (board 26): change over time, with a pill to show or hide each
 /// series. The lines draw left to right over 1.6 seconds, the second one 300ms
 /// behind, then the [marker] pops.
+///
+/// Media block. Each series gets the project's strong colour, then coral,
+/// indigo and amber, unless it brings its own; give the "other" series
+/// `dashed: true` so the two stay apart without colour. The chart is 520 by 200
+/// units scaled to the column and never taller than 320px.
+///
+/// ```dart
+/// LineChartSection(
+///   description: 'training and validation loss over 10 epochs',
+///   caption: 'Epoch | the ring marks where validation stops improving',
+///   marker: LineMarker(series: 1, index: 7),
+///   series: [
+///     LineSeries(label: 'Training', values: [1, .7, .5, .3, .2, .1]),
+///     LineSeries(label: 'Validation', dashed: true, values: [.9, .7, .5, .35, .3, .3]),
+///   ],
+/// )
+/// ```
 class LineChartSection extends ProjectSection {
   const LineChartSection({
     super.title,
@@ -56,6 +77,8 @@ class LineChartSection extends ProjectSection {
   /// What the chart shows, for screen readers ("loss falling over 10 epochs").
   final String description;
 
+  /// A ring on one point, drawn once the lines have finished. Ignored when it
+  /// points at a series or a value that does not exist.
   final LineMarker? marker;
 
   /// Shows the "sample data" badge.
@@ -91,7 +114,17 @@ class _LineChartState extends State<_LineChart> {
   /// The chart is drawn on a 520 by 200 board that scales with its width.
   static const double _aspect = 520 / 200;
 
+  /// Wide columns get a flatter chart instead of a very tall one.
+  static const double _minHeight = 160;
+  static const double _maxHeight = 320;
+
   void _toggle(int i) => setState(() => _shown = [..._shown]..[i] = !_shown[i]);
+
+  @override
+  void didUpdateWidget(_LineChart oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (_shown.length != widget.section.series.length) _shown = List.filled(widget.section.series.length, true);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -100,6 +133,7 @@ class _LineChartState extends State<_LineChart> {
     final defaults = [palette.strong, AppColors.coral, AppColors.indigo, AppColors.amber];
     final colors = [for (var i = 0; i < section.series.length; i++) section.series[i].color ?? defaults[i % 4]];
     final geometry = _Geometry.of(section.series);
+    final marker = _validMarker(section);
     final duration = AppMotion.reduced(context) ? Duration.zero : const Duration(milliseconds: 300);
     final lastDelay = 300 * (section.series.length > 1 ? section.series.length - 1 : 0);
     final total = Duration(milliseconds: 1600 + lastDelay > 2100 ? 1600 + lastDelay : 2100);
@@ -135,46 +169,54 @@ class _LineChartState extends State<_LineChart> {
                     '${s.label} from ${formatNumber(s.values.first)} to ${formatNumber(s.values.last)}',
               ].join(', '),
             ),
-            child: AspectRatio(
-              aspectRatio: _aspect,
-              child: Entrance(
-                play: visible,
-                duration: total,
-                curve: Curves.linear,
-                builder: (context, t, _) {
-                  final ms = t * total.inMilliseconds;
-                  return Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      const CustomPaint(painter: _GridPainter()),
-                      for (var i = 0; i < section.series.length; i++)
-                        AnimatedOpacity(
-                          opacity: _shown[i] ? 1 : .25,
-                          duration: duration,
-                          child: CustomPaint(
-                            painter: _SeriesPainter(
-                              values: section.series[i].values,
-                              geometry: geometry,
-                              color: colors[i],
-                              dashed: section.series[i].dashed,
-                              progress: AppMotion.inOut.transform(((ms - 300 * i) / 1600).clamp(0.0, 1.0)),
+            child: LayoutBuilder(
+              builder: (context, constraints) => SizedBox(
+                height: constraints.maxWidth.isFinite
+                    ? (constraints.maxWidth / _aspect).clamp(_minHeight, _maxHeight)
+                    : 200.0,
+                child: Entrance(
+                  play: visible,
+                  duration: total,
+                  curve: Curves.linear,
+                  builder: (context, t, _) {
+                    final ms = t * total.inMilliseconds;
+                    return Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        const CustomPaint(painter: _GridPainter()),
+                        for (var i = 0; i < section.series.length; i++)
+                          AnimatedOpacity(
+                            opacity: _shown[i] ? 1 : .25,
+                            duration: duration,
+                            child: CustomPaint(
+                              painter: _SeriesPainter(
+                                values: section.series[i].values,
+                                geometry: geometry,
+                                color: colors[i],
+                                dashed: section.series[i].dashed,
+                                progress: AppMotion.inOut.transform(((ms - 300 * i) / 1600).clamp(0.0, 1.0)),
+                              ),
                             ),
                           ),
-                        ),
-                      if (section.marker != null)
-                        CustomPaint(
-                          painter: _MarkerPainter(
-                            series: section.series[section.marker!.series],
-                            index: section.marker!.index,
-                            geometry: geometry,
-                            color: colors[section.marker!.series],
-                            pop: AppMotion.spring.transform(((ms - 1600) / 500).clamp(0.0, 1.0)),
+                        if (marker != null)
+                          AnimatedOpacity(
+                            opacity: _shown[marker.series] ? 1 : .25,
+                            duration: duration,
+                            child: CustomPaint(
+                              painter: _MarkerPainter(
+                                series: section.series[marker.series],
+                                index: marker.index,
+                                geometry: geometry,
+                                color: colors[marker.series],
+                                pop: AppMotion.spring.transform(((ms - 1600) / 500).clamp(0.0, 1.0)),
+                              ),
+                            ),
                           ),
-                        ),
-                    ],
-                  );
-                },
-                child: const SizedBox.shrink(),
+                      ],
+                    );
+                  },
+                  child: const SizedBox.shrink(),
+                ),
               ),
             ),
           ),
@@ -187,6 +229,14 @@ class _LineChartState extends State<_LineChart> {
       ),
     );
   }
+}
+
+/// The section's marker when it points at a real value.
+LineMarker? _validMarker(LineChartSection section) {
+  final marker = section.marker;
+  if (marker == null || marker.series < 0 || marker.series >= section.series.length) return null;
+  final values = section.series[marker.series].values;
+  return marker.index >= 0 && marker.index < values.length ? marker : null;
 }
 
 /// A pill that shows or hides one series; the row's hit area is 44px tall.
@@ -234,7 +284,16 @@ class _SeriesToggle extends StatelessWidget {
                   decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2)),
                 ),
                 const SizedBox(width: 8),
-                Text(label, style: AppText.body(13, color: AppColors.ink, weight: 500, height: 1)),
+                // A long series name is cut instead of pushing the pill out of
+                // the column.
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.body(13, color: AppColors.ink, weight: 500, height: 1),
+                  ),
+                ),
               ],
             ),
           ),
@@ -261,7 +320,7 @@ class _Geometry {
   final double max;
 
   Offset point(Size size, List<double> values, int i) {
-    final x = values.length < 2 ? 0.0 : size.width * i / (values.length - 1);
+    final x = values.length < 2 ? size.width / 2 : size.width * i / (values.length - 1);
     final unit = (values[i] - min) / (max - min);
     final y = (174 - unit * 154) * size.height / 200;
     return Offset(x, y);
@@ -308,7 +367,12 @@ class _SeriesPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (values.length < 2 || progress <= 0) return;
+    if (values.isEmpty || progress <= 0) return;
+    if (values.length == 1) {
+      // One value has no line to draw: a dot where it lands.
+      canvas.drawCircle(geometry.point(size, values, 0), 5 * progress, Paint()..color = color);
+      return;
+    }
     canvas.clipRect(Offset.zero & size);
     final path = _smoothPath([for (var i = 0; i < values.length; i++) geometry.point(size, values, i)]);
     final paint = Paint()

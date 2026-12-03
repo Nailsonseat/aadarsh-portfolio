@@ -12,6 +12,10 @@ import 'data_common.dart';
 enum BarTone { soft, mid, strong }
 
 /// One bar: a [label] under it and a [value] on its hover tag.
+///
+/// ```dart
+/// BarDatum('XGBoost', 89)
+/// ```
 class BarDatum {
   const BarDatum(this.label, this.value, {this.tone});
 
@@ -26,6 +30,24 @@ class BarDatum {
 /// Bar chart (board 25): compare a few values, such as the accuracy of each
 /// model tried. Bars grow from the axis with a small bounce, 80ms apart; a
 /// value tag pops above a bar on hover or keyboard focus.
+///
+/// Media block. The best bar is the project's strong colour, the next two are
+/// halfway, the rest soft; give a [BarDatum.tone] to override. The axis starts
+/// at [min] so small gaps stay visible, say so in [description] when it is not
+/// zero.
+///
+/// ```dart
+/// BarChartSection(
+///   description: 'accuracy of five models on the test set',
+///   min: 60,
+///   max: 100,
+///   bars: [
+///     BarDatum('LogReg', 81),
+///     BarDatum('SVM', 84),
+///     BarDatum('XGBoost', 89),
+///   ],
+/// )
+/// ```
 class BarChartSection extends ProjectSection {
   const BarChartSection({
     super.title,
@@ -48,7 +70,8 @@ class BarChartSection extends ProjectSection {
   /// Value at the axis. The board starts at 60 so small gaps stay visible.
   final double min;
 
-  /// Value at the top of the chart; defaults to the tallest bar.
+  /// Value at the top of the chart; defaults to the tallest bar. A [max] that
+  /// is not above [min] is ignored.
   final double? max;
 
   /// Shows the "sample data" badge.
@@ -97,6 +120,9 @@ class _BarChart extends StatelessWidget {
 
   static const double _plotHeight = 220;
 
+  /// The axis line sits under the bars, not over them.
+  static const double _axis = 1.5;
+
   /// Room above the plot for the value tag of the tallest bar.
   static const double _tagSpace = 30;
   static const double _gap = 14;
@@ -105,7 +131,9 @@ class _BarChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = ProjectColors.of(context);
     final bars = section.bars;
-    final top = section.max ?? bars.fold<double>(section.min + 1, (m, b) => b.value > m ? b.value : m);
+    final tallest = bars.fold<double>(section.min + 1, (m, b) => b.value > m ? b.value : m);
+    final max = section.max;
+    final top = max != null && max > section.min ? max : tallest;
     final range = top - section.min;
     Color colorOf(int i) => switch (section.toneOf(i)) {
       BarTone.soft => palette.soft,
@@ -117,7 +145,7 @@ class _BarChart extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
-            height: _tagSpace + _plotHeight,
+            height: _tagSpace + _plotHeight + _axis,
             child: Stack(
               children: [
                 Positioned.fill(
@@ -127,6 +155,7 @@ class _BarChart extends StatelessWidget {
                 Positioned.fill(
                   left: 4,
                   right: 4,
+                  bottom: _axis,
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -174,7 +203,7 @@ class _BarChart extends StatelessWidget {
   }
 }
 
-/// Gridlines every 55px and the axis under the bars.
+/// Gridlines every 55px above a 1.5px axis; the bars stand on the axis.
 class _PlotPainter extends CustomPainter {
   const _PlotPainter();
 
@@ -183,14 +212,15 @@ class _PlotPainter extends CustomPainter {
     final grid = Paint()
       ..color = AppColors.line
       ..strokeWidth = 1;
+    final plot = size.height - _BarChart._axis;
     for (var k = 1; k <= 4; k++) {
-      final y = size.height - k * (size.height / 4) + .5;
+      final y = plot - k * (plot / 4) + .5;
       canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
     }
     final axis = Paint()
       ..color = AppColors.ink
-      ..strokeWidth = 1.5;
-    canvas.drawLine(Offset(0, size.height - .75), Offset(size.width, size.height - .75), axis);
+      ..strokeWidth = _BarChart._axis;
+    canvas.drawLine(Offset(0, plot + _BarChart._axis / 2), Offset(size.width, plot + _BarChart._axis / 2), axis);
   }
 
   @override

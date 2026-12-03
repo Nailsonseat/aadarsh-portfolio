@@ -10,6 +10,12 @@ import 'data_common.dart';
 
 /// One headline number: either a [count] that counts up when the tile comes
 /// into view, or fixed [text] such as "1st".
+///
+/// ```dart
+/// StatItem.count(404, 'Founders')
+/// StatItem.count(4.5, 'average rating', decimals: 1, suffix: '/5')
+/// StatItem.text('1st', 'internal round')
+/// ```
 class StatItem {
   const StatItem.count(num this.count, this.label, {this.decimals = 0, this.prefix = '', this.suffix = ''})
     : text = null;
@@ -30,6 +36,21 @@ class StatItem {
 /// Stat tiles (board 24): two to four headline numbers. The first tile is a
 /// soft wash with a strong circle, the others are white with a faded shape.
 /// Tiles rise 80ms apart and the numbers count up. Real values only.
+///
+/// Media block: the tiles share the row, as many as fit with at least 160px
+/// each, and wrap onto more rows on narrow screens. Keep each number short
+/// (about eight characters, "1st", "12,345"): a longer one shrinks to fit its
+/// tile.
+///
+/// ```dart
+/// StatsSection(
+///   stats: [
+///     StatItem.count(78, 'points (78.33)'),
+///     StatItem.text('1st', 'internal round'),
+///     StatItem.count(404, 'Founders'),
+///   ],
+/// )
+/// ```
 class StatsSection extends ProjectSection {
   const StatsSection({super.title, required this.stats});
 
@@ -51,7 +72,7 @@ class _StatsGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return VisibleOnce(
       builder: (context, visible) => AutoFitGrid(
-        minCellWidth: 170,
+        minCellWidth: 160,
         gap: 12,
         children: [
           for (var i = 0; i < stats.length; i++)
@@ -87,9 +108,9 @@ class _StatTile extends StatelessWidget {
     final palette = ProjectColors.of(context);
     final first = index == 0;
     final shape = _shapes[index % _shapes.length];
-    final numberStyle = AppText.display(48);
     final count = item.count;
     final size = first ? 50.0 : 44.0;
+    final numberStyle = AppText.display(48);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: first ? palette.soft : AppColors.white,
@@ -118,17 +139,39 @@ class _StatTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (count != null)
-                    CountUpText(
-                      play: visible,
-                      end: count,
-                      decimals: item.decimals,
-                      prefix: item.prefix,
-                      suffix: item.suffix,
-                      style: numberStyle,
-                    )
-                  else
-                    Text(item.text!, style: numberStyle),
+                  // A long number ("12,345,678") shrinks to fit its tile instead
+                  // of spilling out. An invisible copy of the final number holds
+                  // the width, so the scale does not change while it counts up.
+                  // (A FittedBox rather than a LayoutBuilder: the grid measures
+                  // its tiles with IntrinsicHeight, which LayoutBuilder refuses.)
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Stack(
+                      children: [
+                        Opacity(
+                          opacity: 0,
+                          child: RichText(
+                            text: TextSpan(text: item.finalText, style: numberStyle),
+                            textScaler: MediaQuery.textScalerOf(context),
+                            maxLines: 1,
+                            softWrap: false,
+                          ),
+                        ),
+                        if (count != null)
+                          CountUpText(
+                            play: visible,
+                            end: count,
+                            decimals: item.decimals,
+                            prefix: item.prefix,
+                            suffix: item.suffix,
+                            style: numberStyle,
+                          )
+                        else
+                          Text(item.text!, style: numberStyle, maxLines: 1, softWrap: false),
+                      ],
+                    ),
+                  ),
                   Text(item.label, style: AppText.body(14, height: 1.4)),
                 ],
               ),
