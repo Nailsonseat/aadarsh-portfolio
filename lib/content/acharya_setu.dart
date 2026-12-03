@@ -36,11 +36,36 @@ List<ProjectSection> acharyaSetuSections() => [
   const StackSection(
     title: 'Techstack',
     items: [
-      StackItem(name: 'Flutter', role: 'Cross-platform apps from one codebase', asset: '$_icons/flutter.svg'),
-      StackItem(name: 'Dart', role: 'Programming language used with Flutter', asset: '$_icons/dart.svg'),
-      StackItem(name: 'Firebase', role: "Google's app development platform", asset: '$_icons/firebase.svg'),
-      StackItem(name: 'Firestore', role: 'Cloud-hosted NoSQL database', asset: '$_icons/firestore.svg'),
-      StackItem(name: 'Firebase Hosting', role: 'Web hosting for the web app', asset: '$_icons/firebase-hosting.svg'),
+      StackItem(
+        name: 'Flutter',
+        url: 'https://flutter.dev',
+        role: 'Cross-platform apps from one codebase',
+        asset: '$_icons/flutter.svg',
+      ),
+      StackItem(
+        name: 'Dart',
+        url: 'https://dart.dev',
+        role: 'Programming language used with Flutter',
+        asset: '$_icons/dart.svg',
+      ),
+      StackItem(
+        name: 'Firebase',
+        url: 'https://firebase.google.com',
+        role: "Google's app development platform",
+        asset: '$_icons/firebase.svg',
+      ),
+      StackItem(
+        name: 'Firestore',
+        url: 'https://firebase.google.com/docs/firestore',
+        role: 'Cloud-hosted NoSQL database',
+        asset: '$_icons/firestore.svg',
+      ),
+      StackItem(
+        name: 'Firebase Hosting',
+        url: 'https://firebase.google.com/docs/hosting',
+        role: 'Web hosting for the web app',
+        asset: '$_icons/firebase-hosting.svg',
+      ),
     ],
   ),
   const TextSection(

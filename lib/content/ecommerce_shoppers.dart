@@ -80,23 +80,37 @@ List<ProjectSection> ecommerceShoppersSections() => const [
     items: [
       StackItem(
         name: 'Scikit-Learn',
+        url: 'https://scikit-learn.org/stable/',
         role: 'Machine learning in Python',
         asset: 'lib/assets/icons/tech_stack/scikit-learn.svg',
       ),
-      StackItem(name: 'NumPy', role: 'Scientific computing in Python', asset: 'lib/assets/icons/tech_stack/numpy.svg'),
+      StackItem(
+        name: 'NumPy',
+        url: 'https://numpy.org/doc/',
+        role: 'Scientific computing in Python',
+        asset: 'lib/assets/icons/tech_stack/numpy.svg',
+      ),
       StackItem(
         name: 'Pandas',
+        url: 'https://pandas.pydata.org/docs/',
         role: 'Data manipulation and analysis',
         asset: 'lib/assets/icons/tech_stack/pandas.svg',
       ),
-      StackItem(name: 'XGBoost', role: 'Optimized gradient boosting', asset: 'lib/assets/icons/tech_stack/xgboost.svg'),
+      StackItem(
+        name: 'XGBoost',
+        url: 'https://xgboost.readthedocs.io/en/latest/',
+        role: 'Optimized gradient boosting',
+        asset: 'lib/assets/icons/tech_stack/xgboost.svg',
+      ),
       StackItem(
         name: 'Matplotlib',
+        url: 'https://matplotlib.org/stable/contents.html',
         role: 'Static, animated and interactive plots',
         asset: 'lib/assets/icons/tech_stack/matplotlib.svg',
       ),
       StackItem(
         name: 'Seaborn',
+        url: 'https://seaborn.pydata.org/introduction.html',
         role: 'Statistical graphics on top of Matplotlib',
         asset: 'lib/assets/icons/tech_stack/seaborn.svg',
       ),

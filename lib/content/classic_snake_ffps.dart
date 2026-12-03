@@ -76,6 +76,7 @@ List<ProjectSection> classicSnakeSections() => const [
     items: [
       StackItem(
         name: 'C++',
+        url: 'https://isocpp.org/',
         role: 'General-purpose programming language',
         asset: 'lib/assets/icons/tech_stack/cpp.svg',
       ),

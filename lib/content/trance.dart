@@ -27,12 +27,42 @@ List<ProjectSection> tranceSections() => [
   const StackSection(
     title: 'Tech Stack',
     items: [
-      StackItem(name: 'Vue', role: 'Progressive JavaScript framework for UIs', asset: '${_icons}vue.svg'),
-      StackItem(name: 'Jinja', role: 'Templating engine for Python', asset: '${_icons}jinja.svg'),
-      StackItem(name: 'Bootstrap', role: 'Front-end toolkit for HTML, CSS and JS', asset: '${_icons}bootstrap.svg'),
-      StackItem(name: 'Redis', role: 'In-memory data structure store', asset: '${_icons}redis.svg'),
-      StackItem(name: 'Celery', role: 'Asynchronous task queue', asset: '${_icons}celery.svg'),
-      StackItem(name: 'MySQL', role: 'Open-source relational database', asset: '${_icons}mysql.svg'),
+      StackItem(
+        name: 'Vue',
+        url: 'https://vuejs.org',
+        role: 'Progressive JavaScript framework for UIs',
+        asset: '${_icons}vue.svg',
+      ),
+      StackItem(
+        name: 'Jinja',
+        url: 'https://jinja.palletsprojects.com',
+        role: 'Templating engine for Python',
+        asset: '${_icons}jinja.svg',
+      ),
+      StackItem(
+        name: 'Bootstrap',
+        url: 'https://getbootstrap.com',
+        role: 'Front-end toolkit for HTML, CSS and JS',
+        asset: '${_icons}bootstrap.svg',
+      ),
+      StackItem(
+        name: 'Redis',
+        url: 'https://redis.io',
+        role: 'In-memory data structure store',
+        asset: '${_icons}redis.svg',
+      ),
+      StackItem(
+        name: 'Celery',
+        url: 'https://docs.celeryproject.org',
+        role: 'Asynchronous task queue',
+        asset: '${_icons}celery.svg',
+      ),
+      StackItem(
+        name: 'MySQL',
+        url: 'https://www.mysql.com',
+        role: 'Open-source relational database',
+        asset: '${_icons}mysql.svg',
+      ),
     ],
   ),
   TextSection(

@@ -21,21 +21,25 @@ List<ProjectSection> shellAiHackathonSections() => [
     items: [
       StackItem(
         name: 'Scikit-learn',
+        url: 'https://scikit-learn.org',
         role: 'Machine learning algorithms in Python',
         asset: 'lib/assets/icons/tech_stack/scikit-learn.svg',
       ),
       StackItem(
         name: 'TensorFlow',
+        url: 'https://www.tensorflow.org',
         role: 'End-to-end open-source platform for machine learning',
         asset: 'lib/assets/icons/tech_stack/tensorflow.svg',
       ),
       StackItem(
         name: 'NumPy',
+        url: 'https://numpy.org',
         role: 'Scientific computing with Python',
         asset: 'lib/assets/icons/tech_stack/numpy.svg',
       ),
       StackItem(
         name: 'Matplotlib',
+        url: 'https://matplotlib.org',
         role: 'Static, animated and interactive visualizations',
         asset: 'lib/assets/icons/tech_stack/matplotlib.svg',
       ),

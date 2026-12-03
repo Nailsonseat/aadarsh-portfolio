@@ -25,10 +25,30 @@ List<ProjectSection> groceryMandiSections() => [
   const StackSection(
     title: 'Tech Stack',
     items: [
-      StackItem(name: 'Flask', role: 'Lightweight WSGI web framework in Python', asset: '${_icons}flask.svg'),
-      StackItem(name: 'Jinja', role: 'Templating engine for Python', asset: '${_icons}jinja.svg'),
-      StackItem(name: 'Bootstrap', role: 'Front-end toolkit for HTML, CSS and JS', asset: '${_icons}bootstrap.svg'),
-      StackItem(name: 'MySQL', role: 'Open-source relational database', asset: '${_icons}mysql.svg'),
+      StackItem(
+        name: 'Flask',
+        url: 'https://flask.palletsprojects.com',
+        role: 'Lightweight WSGI web framework in Python',
+        asset: '${_icons}flask.svg',
+      ),
+      StackItem(
+        name: 'Jinja',
+        url: 'https://jinja.palletsprojects.com',
+        role: 'Templating engine for Python',
+        asset: '${_icons}jinja.svg',
+      ),
+      StackItem(
+        name: 'Bootstrap',
+        url: 'https://getbootstrap.com',
+        role: 'Front-end toolkit for HTML, CSS and JS',
+        asset: '${_icons}bootstrap.svg',
+      ),
+      StackItem(
+        name: 'MySQL',
+        url: 'https://www.mysql.com',
+        role: 'Open-source relational database',
+        asset: '${_icons}mysql.svg',
+      ),
     ],
   ),
   TextSection(

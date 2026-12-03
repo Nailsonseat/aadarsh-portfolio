@@ -93,15 +93,36 @@ List<ProjectSection> fossOverflowSections() => [
   const StackSection(
     title: 'Tech Stack',
     items: [
-      StackItem(name: 'Flutter', role: 'Natively compiled apps from a single codebase', asset: '${_icons}flutter.svg'),
+      StackItem(
+        name: 'Flutter',
+        url: 'https://flutter.dev',
+        role: 'Natively compiled apps from a single codebase',
+        asset: '${_icons}flutter.svg',
+      ),
       StackItem(
         name: 'Node.js',
+        url: 'https://nodejs.org/',
         role: 'JavaScript runtime for server-side development',
         asset: '${_icons}node_js_logo.svg',
       ),
-      StackItem(name: 'Express.js', role: 'Web application framework for Node.js', asset: '${_icons}express.svg'),
-      StackItem(name: 'Riverpod', role: 'State management library for Flutter', asset: '${_icons}riverpod.svg'),
-      StackItem(name: 'MongoDB', role: 'NoSQL, document-oriented database', asset: '${_icons}mongodb.svg'),
+      StackItem(
+        name: 'Express.js',
+        url: 'https://expressjs.com/',
+        role: 'Web application framework for Node.js',
+        asset: '${_icons}express.svg',
+      ),
+      StackItem(
+        name: 'Riverpod',
+        url: 'https://riverpod.dev/',
+        role: 'State management library for Flutter',
+        asset: '${_icons}riverpod.svg',
+      ),
+      StackItem(
+        name: 'MongoDB',
+        url: 'https://www.mongodb.com/',
+        role: 'NoSQL, document-oriented database',
+        asset: '${_icons}mongodb.svg',
+      ),
     ],
   ),
   TextSection(

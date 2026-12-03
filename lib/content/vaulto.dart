@@ -26,9 +26,24 @@ List<ProjectSection> vaultoSections() => [
   const StackSection(
     title: 'Tech Stack',
     items: [
-      StackItem(name: 'Flutter', role: 'Natively compiled apps from a single codebase', asset: '${_icons}flutter.svg'),
-      StackItem(name: 'Firebase', role: 'Platform by Google for mobile and web apps', asset: '${_icons}firebase.svg'),
-      StackItem(name: 'Bloc', role: 'State management library for Flutter', asset: '${_icons}bloc.svg'),
+      StackItem(
+        name: 'Flutter',
+        url: 'https://flutter.dev',
+        role: 'Natively compiled apps from a single codebase',
+        asset: '${_icons}flutter.svg',
+      ),
+      StackItem(
+        name: 'Firebase',
+        url: 'https://firebase.google.com/',
+        role: 'Platform by Google for mobile and web apps',
+        asset: '${_icons}firebase.svg',
+      ),
+      StackItem(
+        name: 'Bloc',
+        url: 'https://bloclibrary.dev/',
+        role: 'State management library for Flutter',
+        asset: '${_icons}bloc.svg',
+      ),
     ],
   ),
   TextSection(
