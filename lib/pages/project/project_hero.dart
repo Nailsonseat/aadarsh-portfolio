@@ -237,9 +237,19 @@ class _Header extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (final (i, line) in lines.indexed)
-                    Entrance.lineUp(
-                      delay: Duration(milliseconds: 560 + 80 * i),
-                      child: Text(line, style: AppText.display(titleSize, height: .95)),
+                    // The line-up clips to the line box, which at .95 cuts the tail of
+                    // a g or y: pad the box below the text and take the padding back
+                    // out of the layout height.
+                    Align(
+                      alignment: Alignment.topLeft,
+                      heightFactor: .95 / (.95 + .25),
+                      child: Entrance.lineUp(
+                        delay: Duration(milliseconds: 560 + 80 * i),
+                        child: Padding(
+                          padding: EdgeInsets.only(bottom: titleSize * .25),
+                          child: Text(line, style: AppText.display(titleSize, height: .95)),
+                        ),
+                      ),
                     ),
                 ],
               ),
