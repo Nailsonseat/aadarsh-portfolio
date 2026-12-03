@@ -44,7 +44,21 @@ class DiagramLink {
 ///
 /// [links] holds one entry per gap between nodes (`nodes.length - 1`); a
 /// missing entry is an unlabelled line. [note] is the dashed pill underneath,
-/// for something that sits beside the whole chain, like authentication.
+/// for something that sits beside the whole chain, like authentication. The
+/// nodes sit in a row when there is room and stack with vertical lines on a
+/// phone.
+///
+/// ```dart
+/// DiagramSection(
+///   nodes: [
+///     DiagramNode(kind: 'client', name: 'Flutter app', detail: 'Riverpod'),
+///     DiagramNode(kind: 'api', name: 'Node.js', detail: 'Express'),
+///     DiagramNode(kind: 'data', name: 'MongoDB', shape: DiagramShape.store),
+///   ],
+///   links: [DiagramLink(label: 'REST'), DiagramLink(label: 'query')],
+///   note: 'Auth: Firebase | sits beside the API',
+/// )
+/// ```
 class DiagramSection extends ProjectSection {
   const DiagramSection({super.title, required this.nodes, this.links = const [], this.note});
 

@@ -28,7 +28,18 @@ class Endpoint {
 }
 
 /// API endpoints (board 36): the routes that matter, with method and one line
-/// each. Rows rise 50ms apart.
+/// each. Rows rise 50ms apart. The method chip is coloured by what the method
+/// does: read, create, change, delete.
+///
+/// ```dart
+/// EndpointsSection(
+///   title: 'API',
+///   routes: [
+///     Endpoint(method: 'GET', path: '/products', what: 'List products by category'),
+///     Endpoint(method: 'POST', path: '/orders', what: 'Place an order'),
+///   ],
+/// )
+/// ```
 class EndpointsSection extends ProjectSection {
   const EndpointsSection({super.title, required this.routes});
 

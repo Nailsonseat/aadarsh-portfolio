@@ -28,7 +28,18 @@ class SchemaTable {
 
 /// Data model (board 37): the main tables or collections and how they link.
 /// Three or four, not the whole database. [links] holds one label per gap
-/// between tables ("1:n", "n:m").
+/// between tables ("1:n", "n:m"). The tables sit in a row when there is room
+/// and stack on a phone.
+///
+/// ```dart
+/// SchemaSection(
+///   tables: [
+///     SchemaTable(name: 'users', fields: [SchemaField('id', 'uuid', key: true), SchemaField('name', 'text')]),
+///     SchemaTable(name: 'orders', fields: [SchemaField('id', 'uuid', key: true), SchemaField('user_id', 'fk')]),
+///   ],
+///   links: ['1:n'],
+/// )
+/// ```
 class SchemaSection extends ProjectSection {
   const SchemaSection({super.title, required this.tables, this.links = const []});
 

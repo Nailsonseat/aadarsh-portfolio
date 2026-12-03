@@ -28,6 +28,18 @@ class RoleAction {
 /// Roles and permissions (board 40): who can do what, for apps with several
 /// kinds of user. A dot per role and action, dark for "can" and pale for
 /// "can't", popping in row by row. Scrolls sideways on narrow screens.
+///
+/// Each [RoleAction.can] lists one flag per role, in the order of [roles].
+///
+/// ```dart
+/// RolesSection(
+///   roles: [RoleColumn(name: 'Admin'), RoleColumn(name: 'Buyer')],
+///   actions: [
+///     RoleAction('Browse products', [true, true]),
+///     RoleAction('See all statistics', [true, false]),
+///   ],
+/// )
+/// ```
 class RolesSection extends ProjectSection {
   const RolesSection({super.title, required this.roles, required this.actions});
 
@@ -112,39 +124,48 @@ class _ActionRow extends StatelessWidget {
   final Duration delay;
 
   @override
-  Widget build(BuildContext context) => Container(
-    constraints: const BoxConstraints(minHeight: 44),
-    decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(12)),
-    child: Row(
-      children: [
-        Expanded(
-          flex: 16,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Text(action.name, style: AppText.body(14, weight: 500, color: AppColors.ink, height: 1.3)),
-          ),
-        ),
-        for (var i = 0; i < roles.length; i++)
+  Widget build(BuildContext context) => Semantics(
+    // The row is named after its action, so each dot's "Admin can" is read
+    // with what it is about.
+    container: true,
+    label: action.name,
+    child: Container(
+      constraints: const BoxConstraints(minHeight: 44),
+      decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(12)),
+      child: Row(
+        children: [
           Expanded(
-            flex: 10,
-            child: Center(
-              child: Semantics(
-                label: '${roles[i].name} ${i < action.can.length && action.can[i] ? 'can' : 'cannot'}',
-                child: engPop(
-                  play: play,
-                  delay: delay,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: i < action.can.length && action.can[i] ? AppColors.ink : AppColors.line,
-                      shape: BoxShape.circle,
+            flex: 16,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              child: ExcludeSemantics(
+                child: Text(action.name, style: AppText.body(14, weight: 500, color: AppColors.ink, height: 1.3)),
+              ),
+            ),
+          ),
+          for (var i = 0; i < roles.length; i++)
+            Expanded(
+              flex: 10,
+              child: Center(
+                child: Semantics(
+                  container: true,
+                  label: '${roles[i].name} ${i < action.can.length && action.can[i] ? 'can' : 'cannot'}',
+                  child: engPop(
+                    play: play,
+                    delay: delay,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: i < action.can.length && action.can[i] ? AppColors.ink : AppColors.line,
+                        shape: BoxShape.circle,
+                      ),
+                      child: const SizedBox.square(dimension: 20),
                     ),
-                    child: const SizedBox.square(dimension: 20),
                   ),
                 ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     ),
   );
 }

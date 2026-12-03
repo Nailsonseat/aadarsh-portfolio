@@ -27,7 +27,19 @@ class CodeFile {
 }
 
 /// Code (board 33): a short, meaningful snippet in a dark card, with a tab per
-/// file when the same idea exists in several, and a Copy button.
+/// file when the same idea exists in several, and a Copy button that copies
+/// the open file. Long lines scroll sideways; the language is coloured from
+/// the file name (see [CodeLanguage]).
+///
+/// ```dart
+/// CodeSection(
+///   title: 'Key wrapping',
+///   files: [
+///     CodeFile(name: 'vault.dart', code: 'final key = await rsa.decrypt(wrapped);'),
+///     CodeFile(name: 'schema.sql', code: 'create table users (id uuid primary key);'),
+///   ],
+/// )
+/// ```
 class CodeSection extends ProjectSection {
   const CodeSection({super.title, required this.files});
 

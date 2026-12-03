@@ -19,7 +19,17 @@ class TerminalLine {
 
 /// Terminal (board 38): a command and its real output, such as a training run,
 /// a benchmark or a deploy. The command types itself once, then the output
-/// lines appear 200ms apart.
+/// lines appear 200ms apart. Long lines scroll sideways.
+///
+/// ```dart
+/// TerminalSection(
+///   command: 'python train.py --epochs 10',
+///   lines: [
+///     TerminalLine('epoch 10/10 | loss 0.21 | val_acc 0.94'),
+///     TerminalLine('done in 4m 12s', highlight: true),
+///   ],
+/// )
+/// ```
 class TerminalSection extends ProjectSection {
   const TerminalSection({super.title, required this.command, this.lines = const [], this.prompt = r'$'});
 
@@ -124,50 +134,63 @@ class _TerminalViewState extends State<_TerminalView> with SingleTickerProviderS
             children: [
               const Row(spacing: 6, children: [_Dot(AppColors.coral), _Dot(AppColors.amber), _Dot(AppColors.mint)]),
               const SizedBox(height: 12),
-              AnimatedBuilder(
-                animation: _clock,
-                builder: (context, _) {
-                  final elapsed = _clock.value * _clock.duration!.inMilliseconds;
-                  final typed = _clock.isCompleted
-                      ? command.length
-                      : (((elapsed - _typingStartMs) / _typingMs).clamp(0.0, 1.0) * command.length).floor();
-                  final caretOn = _clock.isCompleted || elapsed % _blinkMs < _blinkMs / 2;
-                  return Text.rich(
-                    TextSpan(
-                      style: base,
-                      children: [
-                        TextSpan(
-                          text: '${section.prompt} ',
-                          style: const TextStyle(color: CodeColors.keyword),
-                        ),
-                        TextSpan(text: command.substring(0, typed)),
-                        WidgetSpan(
-                          alignment: PlaceholderAlignment.middle,
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 1),
-                            child: SizedBox(
-                              width: 8,
-                              height: 15,
-                              child: ColoredBox(color: caretOn ? CodeColors.keyword : const Color(0x00000000)),
-                            ),
+              // Output is laid out in columns, so a long line scrolls sideways
+              // instead of wrapping.
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                primary: false,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AnimatedBuilder(
+                      animation: _clock,
+                      builder: (context, _) {
+                        final elapsed = _clock.value * _clock.duration!.inMilliseconds;
+                        final typed = _clock.isCompleted
+                            ? command.length
+                            : (((elapsed - _typingStartMs) / _typingMs).clamp(0.0, 1.0) * command.length).floor();
+                        final caretOn = _clock.isCompleted || elapsed % _blinkMs < _blinkMs / 2;
+                        return Text.rich(
+                          TextSpan(
+                            style: base,
+                            children: [
+                              TextSpan(
+                                text: '${section.prompt} ',
+                                style: const TextStyle(color: CodeColors.keyword),
+                              ),
+                              TextSpan(text: command.substring(0, typed)),
+                              WidgetSpan(
+                                alignment: PlaceholderAlignment.middle,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 1),
+                                  child: SizedBox(
+                                    width: 8,
+                                    height: 15,
+                                    child: ColoredBox(color: caretOn ? CodeColors.keyword : const Color(0x00000000)),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          softWrap: false,
+                        );
+                      },
+                    ),
+                    for (var i = 0; i < section.lines.length; i++)
+                      engRise(
+                        play: widget.visible,
+                        delay: ms(outputStart + 200 * i),
+                        child: Text(
+                          section.lines[i].text,
+                          softWrap: false,
+                          style: base.copyWith(
+                            color: section.lines[i].highlight ? CodeColors.keyword : const Color(0xFFC9CED4),
                           ),
                         ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-              for (var i = 0; i < section.lines.length; i++)
-                engRise(
-                  play: widget.visible,
-                  delay: ms(outputStart + 200 * i),
-                  child: Text(
-                    section.lines[i].text,
-                    style: base.copyWith(
-                      color: section.lines[i].highlight ? CodeColors.keyword : const Color(0xFFC9CED4),
-                    ),
-                  ),
+                      ),
+                  ],
                 ),
+              ),
             ],
           ),
         ),

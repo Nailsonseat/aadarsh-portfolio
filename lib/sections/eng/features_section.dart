@@ -26,7 +26,18 @@ class FeatureItem {
 }
 
 /// Features (board 39): what the product does, as cards. They rise 60ms apart;
-/// on hover a card lifts and its circle turns into a rounded square.
+/// on hover a card lifts and its circle turns into a rounded square. Cards sit
+/// side by side in the full column and one under the other on a phone.
+///
+/// ```dart
+/// FeaturesSection(
+///   title: 'What it does',
+///   items: [
+///     FeatureItem(title: 'RSA-wrapped keys', text: 'Every secret has its own key.'),
+///     FeatureItem(title: 'Cards and notes', text: 'More than passwords.', color: AppColors.sky),
+///   ],
+/// )
+/// ```
 class FeaturesSection extends ProjectSection {
   const FeaturesSection({super.title, required this.items});
 

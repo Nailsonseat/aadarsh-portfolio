@@ -290,7 +290,6 @@ class _PanelSampleView extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
         spacing: 8,
         children: [
           Text('$name can', style: AppText.display(20, height: 1.15)),
@@ -310,17 +309,18 @@ class _PanelSampleView extends StatelessWidget {
             ],
           );
         }
+        // Two thirds of the three-column grid, 16:7, with the card as tall as the tile.
         final tileWidth = (constraints.maxWidth - 24) * 2 / 3 + 12;
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 12,
-          children: [
-            SizedBox(
-              width: tileWidth,
-              child: AspectRatio(aspectRatio: 16 / 7, child: tile),
-            ),
-            Expanded(child: card),
-          ],
+        return SizedBox(
+          height: tileWidth * 7 / 16,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 12,
+            children: [
+              SizedBox(width: tileWidth, child: tile),
+              Expanded(child: card),
+            ],
+          ),
         );
       },
     );

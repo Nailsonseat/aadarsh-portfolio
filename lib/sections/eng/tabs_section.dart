@@ -9,6 +9,7 @@ import '../../theme/app_text.dart';
 import '../../widgets/entrance.dart';
 import '../../widgets/pressable.dart';
 import '../project_section.dart';
+import '../text_section.dart' show ProseSubHeading;
 import 'eng_common.dart';
 
 /// One tab of a [TabsSection]: its label and the sections shown under it.
@@ -29,7 +30,18 @@ class TabEntry {
 /// them, for example one tab per role or per platform, which keeps long pages
 /// short. The black pill slides to the chosen tab with a spring and the new
 /// panel rises in, replaying its sections' entrances. The sections inside show
-/// their blocks one under the other; their own headings are not drawn.
+/// their blocks one under the other, spaced as on the page; a section with a
+/// title shows it as a sub-heading.
+///
+/// ```dart
+/// TabsSection(
+///   title: 'Two kinds of user',
+///   tabs: [
+///     TabEntry(label: 'Seller', sections: [TextSection(content: [Para('Lists products.')])]),
+///     TabEntry(label: 'Buyer', soft: AppColors.sky, sections: [StatsSection(...)]),
+///   ],
+/// )
+/// ```
 class TabsSection extends ProjectSection {
   const TabsSection({super.title, required this.tabs});
 
@@ -63,20 +75,23 @@ class _TabsState extends State<_Tabs> {
   bool _chosen = false;
   late final List<GlobalKey> _tabKeys = List.generate(widget.tabs.length, (_) => GlobalKey());
 
-  /// Width of each tab: 120 at least, wider for a long label.
-  List<double> _widths() {
+  /// Width of each tab: 120 at least, wider for a long label. The labels never
+  /// change, so this is worked out once.
+  late final List<double> _widths = _measureTabs();
+
+  List<double> _measureTabs() {
     final style = AppText.body(14, weight: 600, height: 1);
-    return [
-      for (final tab in widget.tabs)
-        math.max(
-          _minTabWidth,
-          (TextPainter(
-                text: TextSpan(text: tab.label, style: style),
-                textDirection: TextDirection.ltr,
-              )..layout()).width +
-              44,
-        ),
-    ];
+    return [for (final tab in widget.tabs) math.max(_minTabWidth, _labelWidth(tab.label, style) + 44)];
+  }
+
+  static double _labelWidth(String label, TextStyle style) {
+    final painter = TextPainter(
+      text: TextSpan(text: label, style: style),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final width = painter.width;
+    painter.dispose();
+    return width;
   }
 
   void _select(int index) {
@@ -97,7 +112,7 @@ class _TabsState extends State<_Tabs> {
   Widget build(BuildContext context) {
     if (widget.tabs.isEmpty) return const SizedBox.shrink();
     final reduced = AppMotion.reduced(context);
-    final widths = _widths();
+    final widths = _widths;
     final offsets = <double>[];
     var running = 0.0;
     for (final w in widths) {
@@ -213,19 +228,35 @@ class _TabButton extends StatelessWidget {
   );
 }
 
+/// The sections under a tab, one block under the other as on the page. A
+/// section with a title shows it as a sub-heading; the page's table of
+/// contents only lists the tabs' own section.
 class _Panel extends StatelessWidget {
   const _Panel({required this.sections});
 
   final List<ProjectSection> sections;
 
+  static const double _gap = 24;
+
   @override
   Widget build(BuildContext context) {
-    final blocks = [for (final section in sections) ...section.blocks(context)];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 12,
-      children: [
-        for (final block in blocks)
+    final children = <Widget>[];
+    void add(Widget child, double gap) {
+      children.add(
+        Padding(
+          padding: EdgeInsets.only(top: children.isEmpty ? 0 : gap),
+          child: child,
+        ),
+      );
+    }
+
+    for (final section in sections) {
+      if (section.title.isNotEmpty) add(ProseSubHeading(section.title), 40);
+      var first = section.title.isNotEmpty;
+      for (final block in section.blocks(context)) {
+        final gap = first ? 12.0 : block.gapBefore ?? _gap;
+        first = false;
+        add(
           block.media
               ? block.child
               : Align(
@@ -235,7 +266,10 @@ class _Panel extends StatelessWidget {
                     child: block.child,
                   ),
                 ),
-      ],
-    );
+          gap,
+        );
+      }
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
   }
 }

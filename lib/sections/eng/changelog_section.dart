@@ -27,6 +27,18 @@ class ChangelogEntry {
 /// Version changes (board 42): how the project grew, from v1 to v2 or from the
 /// hackathon build to the final one. The version line draws, v2 pops, and the
 /// added, changed and removed rows follow.
+///
+/// ```dart
+/// ChangelogSection(
+///   from: 'Hackathon build',
+///   to: 'Final',
+///   entries: [
+///     ChangelogEntry(ChangeKind.added, 'Seller dashboard'),
+///     ChangelogEntry(ChangeKind.changed, 'Cart moved to the server, so it survives a reinstall'),
+///     ChangelogEntry(ChangeKind.removed, 'Guest checkout'),
+///   ],
+/// )
+/// ```
 class ChangelogSection extends ProjectSection {
   const ChangelogSection({super.title, required this.from, required this.to, required this.entries});
 
@@ -55,19 +67,36 @@ class _Changelog extends StatelessWidget {
         Semantics(
           label: 'From ${section.from} to ${section.to}',
           excludeSemantics: true,
-          child: Row(
-            spacing: 10,
-            children: [
-              _VersionPill(label: section.from, background: AppColors.line, foreground: AppColors.ink),
-              Expanded(
-                child: SizedBox(height: 2, child: GrowLine(play: visible)),
-              ),
-              engPop(
-                play: visible,
-                delay: ms(400),
-                child: _VersionPill(label: section.to, background: AppColors.ink, foreground: AppColors.paper),
-              ),
-            ],
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              // A long version label shortens with an ellipsis instead of
+              // pushing the line out of the column; the line keeps some room.
+              final pillWidth = ((constraints.maxWidth - 2 * 10 - 32) / 2).clamp(0.0, double.infinity);
+              return Row(
+                spacing: 10,
+                children: [
+                  _VersionPill(
+                    label: section.from,
+                    background: AppColors.line,
+                    foreground: AppColors.ink,
+                    maxWidth: pillWidth,
+                  ),
+                  Expanded(
+                    child: SizedBox(height: 2, child: GrowLine(play: visible)),
+                  ),
+                  engPop(
+                    play: visible,
+                    delay: ms(400),
+                    child: _VersionPill(
+                      label: section.to,
+                      background: AppColors.ink,
+                      foreground: AppColors.paper,
+                      maxWidth: pillWidth,
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ),
         for (var i = 0; i < section.entries.length; i++)
@@ -82,17 +111,26 @@ class _Changelog extends StatelessWidget {
 }
 
 class _VersionPill extends StatelessWidget {
-  const _VersionPill({required this.label, required this.background, required this.foreground});
+  const _VersionPill({required this.label, required this.background, required this.foreground, required this.maxWidth});
 
   final String label;
   final Color background;
   final Color foreground;
+  final double maxWidth;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-    decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(999)),
-    child: Text(label, style: AppText.display(14, color: foreground, height: 1.2)),
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: maxWidth),
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(999)),
+      child: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppText.display(14, color: foreground, height: 1.2),
+      ),
+    ),
   );
 }
 

@@ -67,7 +67,18 @@ class ProjectLink {
 }
 
 /// Links and repo (board 41): where to see it for real. Cards rise 80ms apart
-/// and lift on hover.
+/// and lift on hover. Put it last on a page, just above the next project. A
+/// link with an empty address is drawn but opens nothing.
+///
+/// ```dart
+/// LinksSection(
+///   links: [
+///     ProjectLink.repo(title: 'vaulto', url: 'https://github.com/me/vaulto', detail: 'Dart | 12 stars'),
+///     ProjectLink.demo(url: 'https://vaulto.example.com', detail: 'vaulto.example.com'),
+///     ProjectLink.store(url: 'https://play.google.com/store/apps/details?id=x', detail: '1k installs'),
+///   ],
+/// )
+/// ```
 class LinksSection extends ProjectSection {
   const LinksSection({super.title, required this.links});
 
@@ -132,6 +143,9 @@ class _LinkCard extends StatelessWidget {
         offset: const Offset(0, -3),
         duration: AppMotion.hover,
         child: Container(
+          // Fill the grid cell: Pressable loosens its constraints, which would
+          // shrink the card to its text.
+          width: double.infinity,
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(18)),
           child: Column(
