@@ -236,18 +236,17 @@ class _VideoPlayerSectionState extends State<VideoPlayerSection> {
     final label = [poster?.label ?? 'Poster frame', ?chapterName].join(' | ');
     final placeholder = MediaPlaceholder(label: label, color: AppColors.ink, textColor: const Color(0xFFC9CED4));
     if (poster != null || id == null) return placeholder;
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        placeholder,
-        Image.network(
-          YoutubePlayerController.getThumbnail(videoId: id),
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
-          frameBuilder: (context, child, frame, sync) =>
-              AnimatedOpacity(opacity: frame == null && !sync ? 0 : 1, duration: AppMotion.hover, child: child),
-        ),
-      ],
+    // YouTube's thumbnail. No placeholder label behind it: the dark frame shows
+    // while it loads, or if it fails.
+    return Image.network(
+      YoutubePlayerController.getThumbnail(videoId: id),
+      fit: BoxFit.cover,
+      // i.ytimg.com sends no CORS headers, so Flutter's own image fetch is
+      // refused on the web; an <img> element needs none.
+      webHtmlElementStrategy: WebHtmlElementStrategy.prefer,
+      errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
+      frameBuilder: (context, child, frame, sync) =>
+          AnimatedOpacity(opacity: frame == null && !sync ? 0 : 1, duration: AppMotion.hover, child: child),
     );
   }
 
