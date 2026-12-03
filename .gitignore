@@ -44,3 +44,12 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firebase CLI deploy cache
+.firebase/
+
+# Per-developer DevTools settings
+devtools_options.yaml
+
+# Claude Code: keep the shared launch config, not personal settings
+.claude/settings.local.json
