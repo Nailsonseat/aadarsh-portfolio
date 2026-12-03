@@ -1,0 +1,17 @@
+{
+  "hosting": {
+    "site": "aadarsh-portfolio-x",
+    "public": "build/web",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "headers": [
+      {
+        "source": "**/*.@(js|mjs|wasm|otf|ttf|woff2|png|jpg|jpeg|webp|svg|mp3|mp4)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+      },
+      {
+        "source": "/@(index.html|flutter_service_worker.js|flutter_bootstrap.js|version.json)",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      }
+    ]
+  }
+}
