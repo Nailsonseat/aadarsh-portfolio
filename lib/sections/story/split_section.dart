@@ -27,7 +27,16 @@ class SplitSection extends ProjectSection {
     this.problemDetail,
     required this.solution,
     this.solutionDetail,
+    this.problemLabel = 'Problem',
+    this.solutionLabel = 'Solution',
   });
+
+  /// The small label over the first card; "Before" suits a rewrite or a
+  /// transformation better than "Problem".
+  final String problemLabel;
+
+  /// The small label over the second card.
+  final String solutionLabel;
 
   /// One line naming the problem.
   final String problem;
@@ -64,7 +73,7 @@ class _Split extends StatelessWidget {
         final problem = riseIn(
           visible,
           _Card(
-            label: 'Problem',
+            label: section.problemLabel,
             headline: section.problem,
             detail: section.problemDetail,
             color: const Color(0xFFFDE5DF),
@@ -73,7 +82,7 @@ class _Split extends StatelessWidget {
         final solution = riseIn(
           visible,
           _Card(
-            label: 'Solution',
+            label: section.solutionLabel,
             headline: section.solution,
             detail: section.solutionDetail,
             color: const Color(0xFFD9F5EB),

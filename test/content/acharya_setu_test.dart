@@ -56,7 +56,7 @@ void main() {
         ],
       ],
     };
-    expect(paths, hasLength(greaterThan(20)));
+    expect(paths, hasLength(greaterThan(15)));
     for (final path in paths) {
       expect(File(path).existsSync(), isTrue, reason: path);
     }

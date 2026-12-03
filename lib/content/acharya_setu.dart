@@ -3,6 +3,7 @@ import '../sections/eng/stack_section.dart';
 import '../sections/media/device_section.dart';
 import '../sections/media/image_section.dart';
 import '../sections/project_section.dart';
+import '../sections/story/split_section.dart';
 import '../sections/text_section.dart';
 
 const String _images = 'lib/assets/images/project_images/acharya_setu';
@@ -116,12 +117,18 @@ List<ProjectSection> acharyaSetuSections() => [
       ),
     ],
   ),
-  const ImageSection(
-    asset: '$_images/Acharya_Setu_Question_Context_Generation.png',
-    caption: 'Context Generation Example',
-    aspectRatio: _portraitFrame,
-    natural: true,
-    fit: BoxFit.contain,
+  const SplitSection(
+    problemLabel: 'Before',
+    problem: 'A plain question',
+    problemDetail:
+        'Calculate the area of a square with side = 4 unit. Also find the cost of painting if the cost of '
+        'painting is 9 Rs/sq. unit.',
+    solutionLabel: 'After',
+    solution: 'The same question, with context',
+    solutionDetail:
+        'You are working on a home improvement project, and you want to calculate the area of a square that '
+        'you plan to repaint. The square-shaped wall has a side length of 4 meters. Additionally, you need to '
+        'determine the cost of painting the wall, considering the painting cost is 9 Rs / square meter.',
   ),
   const TextSection(
     content: [
@@ -134,12 +141,17 @@ List<ProjectSection> acharyaSetuSections() => [
       ),
     ],
   ),
-  const ImageSection(
-    asset: '$_images/Acharya_Setu_Template_Randomizer.png',
-    caption: 'Template Randomizer Example',
-    aspectRatio: _portraitFrame,
-    natural: true,
-    fit: BoxFit.contain,
+  const SplitSection(
+    problemLabel: 'Template',
+    problem: 'Variables are marked',
+    problemDetail:
+        'Calculate the area of a square with **side** = 4 unit. Also find the cost of painting if the '
+        '**cost of painting** = 9 Rs/sq. unit.',
+    solutionLabel: 'Published',
+    solution: 'Every student gets new values',
+    solutionDetail:
+        'Calculate the area of a square with **side** = 34 unit. Also find the cost of painting if the '
+        '**cost of painting** = 173 Rs/sq. unit.\n\n*Variable limits: 1 <= side <= 100, 5 <= cost of painting <= 500*',
   ),
   const TextSection(
     content: [
@@ -152,12 +164,26 @@ List<ProjectSection> acharyaSetuSections() => [
     ],
   ),
   // The old page showed the Template Randomizer picture here; this file is the segmentation one.
-  const ImageSection(
-    asset: '$_images/Acharya_Setu_Question_Segmentation.png',
-    caption: 'Question Segmentation Example',
-    aspectRatio: _portraitFrame,
-    natural: true,
-    fit: BoxFit.contain,
+  const SplitSection(
+    problemLabel: 'Before',
+    problem: 'One long question',
+    problemDetail:
+        'A factory produces widgets at a rate of 120 widgets per hour. The factory operates for 8 hours a '
+        'day. The widgets are then packaged in boxes, with each box holding 25 widgets. The packaged boxes are loaded '
+        'onto trucks, and each truck can carry 200 boxes. Calculate the total number of widgets produced by the '
+        'factory in a single day and the boxes that are needed to package all the widgets produced in a day. Also '
+        'determine the minimum number of trucks required to transport all the boxes of widgets to the distribution '
+        'center.',
+    solutionLabel: 'After',
+    solution: 'The same question in small parts',
+    solutionDetail:
+        'A factory produces widgets at a rate of 120 widgets per hour. The factory operates for 8 hours a '
+        'day. The widgets are then packaged in boxes, with each box holding 25 widgets. The packaged boxes are loaded '
+        'onto trucks, and each truck can carry 200 boxes.\n\n'
+        '•  Calculate the total number of widgets produced by the factory in a single day.\n'
+        '•  How many boxes are needed to package all the widgets produced in a day?\n'
+        '•  Determine the minimum number of trucks required to transport all the boxes of widgets to the '
+        'distribution center.',
   ),
   const TextSection(
     content: [
@@ -168,12 +194,16 @@ List<ProjectSection> acharyaSetuSections() => [
       ),
     ],
   ),
-  const ImageSection(
-    asset: '$_images/Acharya_Setu_Question_Distribution.png',
-    caption: 'Question Distribution Example',
-    aspectRatio: _portraitFrame,
-    natural: true,
-    fit: BoxFit.contain,
+  const SplitSection(
+    problemLabel: 'Teacher',
+    problem: 'One question for the class',
+    problemDetail: 'Calculate the area of a square with **side** = 4 unit.',
+    solutionLabel: 'Students',
+    solution: 'A different version for each',
+    solutionDetail:
+        '**Student 1:** Calculate the area of a square with **side** = 43 unit.\n\n'
+        '**Student 2:** Calculate the area of a square with **side** = 68 unit.\n\n'
+        '**Student 3:** Calculate the area of a square with **side** = 13 unit.',
   ),
   const TextSection(
     title: 'Progress',
@@ -269,6 +299,3 @@ List<ProjectSection> acharyaSetuSections() => [
     ],
   ),
 ];
-
-/// The tall feature pictures are shown whole, about 800px high at full width.
-const double _portraitFrame = 4 / 3;
