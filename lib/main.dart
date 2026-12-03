@@ -7,6 +7,9 @@ import 'package:portfolio_website/data/visitor_repository.dart';
 import 'package:portfolio_website/routes.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 
+/// The browser tab title of every page except a project's.
+const String appTitle = "Aadarsh's Portfolio";
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Gemini.init(apiKey: const String.fromEnvironment('GEMINI_API_KEY'));
@@ -34,7 +37,7 @@ class MyApp extends StatelessWidget {
             const Breakpoint(start: 801, end: double.infinity, name: DESKTOP),
           ],
           child: MaterialApp.router(
-            title: 'Portfolio Website',
+            title: appTitle,
             theme: ThemeData(useMaterial3: true),
             routerConfig: routes,
             // Several dependencies (flutter_html, percent_indicator, timelines_plus,

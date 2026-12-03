@@ -1,8 +1,10 @@
+import 'package:flutter/services.dart' show ApplicationSwitcherDescription, SystemChrome;
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' show Scaffold;
 
 import '../../all_projects.dart';
+import '../../main.dart' show appTitle;
 import '../../sections/project_section.dart';
 import '../../sections/text_section.dart';
 import '../../theme/app_colors.dart';
@@ -42,6 +44,10 @@ class _ProjectPageState extends State<ProjectPage> {
 
   @override
   void dispose() {
+    // Title only sets the tab title; put the site's own back when leaving.
+    SystemChrome.setApplicationSwitcherDescription(
+      const ApplicationSwitcherDescription(label: appTitle, primaryColor: 0xFF1D1B22),
+    );
     _scroll.removeListener(_updateProgress);
     _scroll.dispose();
     _progress.dispose();
