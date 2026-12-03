@@ -156,14 +156,17 @@ class DocumentCard extends StatelessWidget {
                 runSpacing: 8,
                 children: [
                   for (var i = 0; i < section.chapters.length; i++)
+                    // Each chip is as wide as its text (a Container with an alignment would fill the row).
                     Container(
                       height: 30,
                       padding: const EdgeInsets.symmetric(horizontal: 10),
-                      alignment: Alignment.center,
                       decoration: BoxDecoration(color: AppColors.chip, borderRadius: BorderRadius.circular(8)),
-                      child: Text(
-                        '${i == 0 ? 'Contents: ' : ''}${i + 1} ${section.chapters[i]}',
-                        style: AppText.mono(12, color: AppColors.ink, height: 1),
+                      child: Center(
+                        widthFactor: 1,
+                        child: Text(
+                          '${i == 0 ? 'Contents: ' : ''}${i + 1} ${section.chapters[i]}',
+                          style: AppText.mono(12, color: AppColors.ink, height: 1),
+                        ),
                       ),
                     ),
                 ],

@@ -27,4 +27,10 @@ class MediaPicture {
         placeholderColor: color,
         cacheWidth: cacheWidth,
       );
+
+  /// A small version of the picture for a filmstrip: the picture itself, or
+  /// just its colour while it is a placeholder (a label would not fit).
+  Widget buildThumb({Alignment alignment = Alignment.center}) => asset == null
+      ? ColoredBox(color: color, child: const SizedBox.expand())
+      : SectionImage(asset: asset, label: label, alignment: alignment, cacheWidth: 240);
 }

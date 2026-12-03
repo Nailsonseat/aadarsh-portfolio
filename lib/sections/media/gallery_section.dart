@@ -52,7 +52,7 @@ class _GalleryStripState extends State<GalleryStrip> {
   static const double _gap = 12;
   static const Duration _glide = Duration(milliseconds: 600);
 
-  final PageController _pages = PageController(viewportFraction: _fraction);
+  PageController _pages = PageController(viewportFraction: _fraction);
   late List<Object> _tags = List.generate(widget.images.length, (_) => Object());
   int _index = 0;
   int _animations = 0;
@@ -97,6 +97,18 @@ class _GalleryStripState extends State<GalleryStrip> {
     if (_animations == 0 && page != _index) setState(() => _index = page);
   }
 
+  /// An image is 82% of the strip and the gap comes on top of that (the
+  /// board's `flex: 0 0 82%` with a 12px gap), so a page is a little wider
+  /// than 82% of the strip, by a fraction that depends on its width.
+  void _fitPager(double width) {
+    if (width <= 0) return;
+    final fraction = (width * _fraction + _gap) / width;
+    if ((fraction - _pages.viewportFraction).abs() < .0005) return;
+    final old = _pages;
+    _pages = PageController(initialPage: _index, viewportFraction: fraction);
+    WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+  }
+
   @override
   Widget build(BuildContext context) {
     final images = widget.images;
@@ -129,8 +141,9 @@ class _GalleryStripState extends State<GalleryStrip> {
                 aspectRatio: widget.aspectRatio,
                 child: LayoutBuilder(
                   builder: (context, constraints) {
+                    _fitPager(constraints.maxWidth);
                     // Shape of one image's frame, for the full-screen grow.
-                    final itemAspect = (constraints.maxWidth * _fraction - _gap) / constraints.maxHeight;
+                    final itemAspect = constraints.maxWidth * _fraction / constraints.maxHeight;
                     return ClipRRect(
                       borderRadius: BorderRadius.circular(18),
                       child: ScrollConfiguration(

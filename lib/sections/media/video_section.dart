@@ -6,6 +6,7 @@ import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_motion.dart';
 import '../../theme/app_text.dart';
+import '../../utils/open_url.dart';
 import '../../widgets/entrance.dart';
 import '../../widgets/pressable.dart';
 import '../media_placeholder.dart';
@@ -31,7 +32,17 @@ String formatVideoTime(int seconds) {
 ///
 /// The page shows a poster and a play button. The YouTube player (and its
 /// controller) is only created once the reader presses play or a chapter, and
-/// is closed when the section leaves the page.
+/// is closed when the section leaves the page. A link that is not YouTube
+/// opens in a new tab instead.
+///
+/// ```dart
+/// VideoSection(
+///   title: 'Demo',
+///   videoLink: 'https://youtu.be/dQw4w9WgXcQ',
+///   chapters: [('Intro', 0), ('Sign up', 42), ('Main flow', 90)],
+///   length: Duration(minutes: 3, seconds: 20),
+/// )
+/// ```
 class VideoSection extends ProjectSection {
   const VideoSection({
     super.title,
@@ -168,7 +179,11 @@ class _VideoPlayerSectionState extends State<VideoPlayerSection> {
 
   void _begin(double seconds) {
     final id = _videoId;
-    if (id == null) return;
+    if (id == null) {
+      // Not a YouTube link: there is no player for it here, so open it.
+      unawaited(openUrl(widget.videoLink));
+      return;
+    }
     final player = (widget.playerFactory ?? _YoutubeHandle.new)(id);
     unawaited(player.start(seconds).catchError((Object _) {}));
     setState(() => _player = player);
@@ -361,7 +376,15 @@ class _ChapterChip extends StatelessWidget {
             children: [
               Text(time, style: AppText.mono(11, color: fg.withValues(alpha: .75), height: 1)),
               const SizedBox(width: 8),
-              Text(label, style: AppText.body(13, color: fg, weight: 500, height: 1)),
+              // A very long name ends in an ellipsis instead of running out of the column (the full text is its semantic label).
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body(13, color: fg, weight: 500, height: 1),
+                ),
+              ),
             ],
           ),
         ),

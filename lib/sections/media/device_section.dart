@@ -1,12 +1,15 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter/widgets.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_motion.dart';
 import '../../theme/app_text.dart';
+import '../../widgets/asset_picture.dart';
 import '../../widgets/entrance.dart';
 import '../media_placeholder.dart';
 import '../project_section.dart';
@@ -17,24 +20,66 @@ enum DeviceKind { phone, browser }
 /// One phone screen: a screenshot ([asset]) or, until it exists, a white
 /// placeholder showing [label].
 class DeviceScreen {
-  const DeviceScreen({required this.label, this.asset});
+  const DeviceScreen({required this.label, this.asset, this.caption});
 
+  /// What the screen shows, for screen readers (and the placeholder text
+  /// while there is no [asset]). Not drawn under the phone, see [caption].
   final String label;
+
+  /// Flutter asset path of the screenshot (PNG, JPEG or SVG), or null for a
+  /// placeholder.
   final String? asset;
+
+  /// A caption written under the phone ("Student entry", "Old", "New") in
+  /// quiet DM Mono, as wide as the phone and wrapping on narrow columns.
+  /// Without one nothing is drawn, unless [DeviceSection.showLabels] is on.
+  final String? caption;
 }
 
 /// Screenshots in device frames (boards 18 and 19).
 ///
-/// [DeviceSection.phone] fans up to five screens in phone frames, for the
-/// Flutter apps. [DeviceSection.browser] puts one tall screenshot in a browser
-/// window and scrolls it on hover, for the web projects.
+/// [DeviceSection.phone] fans one to five or more screens in phone frames, for
+/// the Flutter apps. One phone stands alone in the middle, an odd number has
+/// the middle phone drawn larger, an even number fans out evenly. The phones
+/// grow with the column (up to 1.6 times their drawn size) and wrap to a
+/// second row instead of shrinking below 0.8 times, so four phones sit in one
+/// row from about 500px up and in two rows of two on a 320px phone.
+/// Screenshots are decoded before the phones rise, so they never appear empty.
+/// Use portrait phone screenshots of about 9:19.5 to 9:20; others are cropped
+/// to fill the screen, aligned to the top.
+///
+/// [DeviceSection.browser] puts one tall screenshot in a browser window and
+/// scrolls it on hover, for the web projects.
+///
+/// ```dart
+/// DeviceSection.phone(
+///   screens: [
+///     DeviceScreen(
+///       label: 'Student entry form',
+///       caption: 'Student Entry',
+///       asset: 'lib/assets/images/project_images/foss_overflow/student_entry.png',
+///     ),
+///     DeviceScreen(
+///       label: 'Student list',
+///       caption: 'View Students',
+///       asset: 'lib/assets/images/project_images/foss_overflow/view_students.png',
+///     ),
+///   ],
+/// )
+/// DeviceSection.browser(
+///   url: 'trance.example.com',
+///   screenshot: 'lib/assets/images/project_images/trance/admin_page.png',
+///   screenshotCaption: 'The admin page',
+/// )
+/// ```
 class DeviceSection extends ProjectSection {
-  const DeviceSection.phone({super.title, required this.screens})
+  const DeviceSection.phone({super.title, required this.screens, this.showLabels = false})
     : device = DeviceKind.phone,
       url = '',
       screenshot = null,
       screenshotAspect = _defaultAspect,
-      screenshotLabel = 'full-page screenshot';
+      screenshotLabel = 'full-page screenshot',
+      screenshotCaption = null;
 
   const DeviceSection.browser({
     super.title,
@@ -42,15 +87,22 @@ class DeviceSection extends ProjectSection {
     this.screenshot,
     this.screenshotAspect = _defaultAspect,
     this.screenshotLabel = 'full-page screenshot',
+    this.screenshotCaption,
   }) : device = DeviceKind.browser,
-       screens = const [];
+       screens = const [],
+       showLabels = false;
 
   static const double _defaultAspect = .42;
 
   final DeviceKind device;
 
-  /// The phone screens, left to right. The middle one is drawn larger.
+  /// The phone screens, left to right (wrapping into rows on narrow columns).
+  /// With an odd number the middle one is drawn larger.
   final List<DeviceScreen> screens;
+
+  /// Writes the label of every screen without a [DeviceScreen.caption] under
+  /// its phone. Off by default, as on the board.
+  final bool showLabels;
 
   /// Address shown in the browser bar.
   final String url;
@@ -64,6 +116,9 @@ class DeviceSection extends ProjectSection {
   /// Placeholder text and accessible description of the screenshot.
   final String screenshotLabel;
 
+  /// Quiet caption under the browser window, centred; none when null.
+  final String? screenshotCaption;
+
   @override
   String get kind => device == DeviceKind.phone ? 'phones' : 'browser';
 
@@ -71,8 +126,14 @@ class DeviceSection extends ProjectSection {
   List<SectionBlock> blocks(BuildContext context) => [
     SectionBlock(
       device == DeviceKind.phone
-          ? _PhoneStage(screens: screens)
-          : _BrowserStage(url: url, screenshot: screenshot, aspect: screenshotAspect, label: screenshotLabel),
+          ? _PhoneStage(screens: screens, showLabels: showLabels)
+          : _BrowserStage(
+              url: url,
+              screenshot: screenshot,
+              aspect: screenshotAspect,
+              label: screenshotLabel,
+              caption: screenshotCaption,
+            ),
       media: true,
     ),
   ];
@@ -103,36 +164,264 @@ class _Stage extends StatelessWidget {
 
 // -- Phones ----------------------------------------------------------------
 
-class _PhoneStage extends StatelessWidget {
-  const _PhoneStage({required this.screens});
+/// The picture drawn in a phone: decoded at most this wide (a hero phone at
+/// 1.6 times is 230 logical pixels, 690 on a 3x screen), not at the 900 to
+/// 1100 pixels of a full screenshot.
+const int _screenDecodeWidth = 720;
+
+ImageProvider _screenImage(String asset) => ResizeImage.resizeIfNeeded(_screenDecodeWidth, null, AssetImage(asset));
+
+/// The caption written under [screen]: its own, else its label when [showLabels].
+String? _captionOf(DeviceScreen screen, {required bool showLabels}) {
+  final text = screen.caption ?? (showLabels ? screen.label : null);
+  return text == null || text.isEmpty ? null : text;
+}
+
+/// How the phones are laid out in a column [available] pixels wide: the number
+/// of phones in each row, and the one scale every row is drawn at.
+class _PhonePlan {
+  const _PhonePlan(this.rows, this.scale);
+
+  /// Drawn size is at most this many times the natural size...
+  static const double maxScale = 1.6;
+
+  /// ...and a row wraps rather than shrink below this many times it.
+  static const double minScale = .8;
+
+  static const double gap = 16;
+
+  final List<int> rows;
+  final double scale;
+
+  /// Size of a phone, and the radius of its frame.
+  static ({double width, double height, double radius}) sizeOf({required bool hero}) =>
+      hero ? (width: 144.0, height: 296.0, radius: 28.0) : (width: 130.0, height: 268.0, radius: 26.0);
+
+  /// Whether phone [i] of a row of [n] is the larger middle one: an odd row of
+  /// three or more, or a single phone that is the only one in the section.
+  static bool isHero(int i, int n, {required bool single}) => n.isOdd && i == n ~/ 2 && (n > 1 || single);
+
+  static double rowWidth(int n, {required bool single}) {
+    var width = gap * (n - 1);
+    for (var i = 0; i < n; i++) {
+      width += sizeOf(hero: isHero(i, n, single: single)).width;
+    }
+    return width;
+  }
+
+  factory _PhonePlan.fit({required int count, required double available}) {
+    var perRow = 1;
+    for (var n = count; n > 1; n--) {
+      if (rowWidth(n, single: n == count) * minScale <= available) {
+        perRow = n;
+        break;
+      }
+    }
+    // Rows of nearly equal length: 4 phones in rows of 3 become 2 + 2.
+    final base = (count / (count / perRow).ceil()).ceil();
+    final rows = <int>[];
+    for (var left = count; left > 0; left -= base) {
+      rows.add(math.min(base, left));
+    }
+    var widest = 0.0;
+    for (final n in rows) {
+      widest = math.max(widest, rowWidth(n, single: rows.length == 1));
+    }
+    return _PhonePlan(rows, math.min(maxScale, math.max(available, 0) / widest));
+  }
+}
+
+class _PhoneStage extends StatefulWidget {
+  const _PhoneStage({required this.screens, required this.showLabels});
 
   final List<DeviceScreen> screens;
+  final bool showLabels;
+
+  @override
+  State<_PhoneStage> createState() => _PhoneStageState();
+}
+
+class _PhoneStageState extends State<_PhoneStage> {
+  /// How long the phones wait for their screenshots before rising anyway.
+  static const Duration _patience = Duration(seconds: 2);
+
+  Timer? _giveUp;
+  bool _started = false;
+  late bool _ready = _rasters.isEmpty;
+
+  List<String> get _rasters => [
+    for (final screen in widget.screens)
+      if (screen.asset != null && !AssetPicture.isSvg(screen.asset!)) screen.asset!,
+  ];
+
+  @override
+  void didUpdateWidget(_PhoneStage old) {
+    super.didUpdateWidget(old);
+    List<String> rastersOf(_PhoneStage stage) => [
+      for (final screen in stage.screens)
+        if (screen.asset != null && !AssetPicture.isSvg(screen.asset!)) screen.asset!,
+    ];
+    if (!listEquals(rastersOf(old), rastersOf(widget))) {
+      _giveUp?.cancel();
+      _started = false;
+      _ready = _rasters.isEmpty;
+    }
+  }
+
+  @override
+  void dispose() {
+    _giveUp?.cancel();
+    super.dispose();
+  }
+
+  /// Decodes every screenshot, then lets the phones rise with their screens
+  /// already in them (nothing is loaded before the section is on screen).
+  void _preload() {
+    if (!mounted) return;
+    final assets = _rasters;
+    void finish() {
+      _giveUp?.cancel();
+      if (mounted && !_ready && listEquals(assets, _rasters)) setState(() => _ready = true);
+    }
+
+    _giveUp = Timer(_patience, finish);
+    Future.wait([
+      for (final asset in assets) precacheImage(_screenImage(asset), context, onError: (_, _) {}),
+    ]).whenComplete(finish);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final hero = screens.length ~/ 2;
+    final screens = widget.screens;
+    if (screens.isEmpty) return const SizedBox.shrink();
     return VisibleOnce(
-      builder: (context, visible) => _Stage(
-        padding: const EdgeInsets.fromLTRB(22, 30, 22, 22),
-        child: SizedBox(
-          width: double.infinity,
-          // The row has a fixed natural size; on narrow screens it scales down
-          // instead of overflowing.
+      builder: (context, visible) {
+        if (visible && !_ready && !_started) {
+          _started = true;
+          WidgetsBinding.instance.addPostFrameCallback((_) => _preload());
+        }
+        return _Stage(
+          padding: const EdgeInsets.fromLTRB(22, 30, 22, 22),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final plan = _PhonePlan.fit(count: screens.length, available: constraints.maxWidth);
+              final rows = <Widget>[];
+              var start = 0;
+              for (final (r, n) in plan.rows.indexed) {
+                rows.add(
+                  _PhoneRow(
+                    screens: screens.sublist(start, start + n),
+                    firstIndex: start,
+                    single: plan.rows.length == 1,
+                    scale: plan.scale,
+                    last: r == plan.rows.length - 1,
+                    showLabels: widget.showLabels,
+                    play: visible && _ready,
+                    showPictures: _ready,
+                  ),
+                );
+                start += n;
+              }
+              return SizedBox(
+                width: double.infinity,
+                child: Column(mainAxisSize: MainAxisSize.min, children: rows),
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// One row of phones with their captions, drawn at [scale] times natural size.
+/// The phones are scaled as pictures; the captions keep their type size and only
+/// take the phones' widths, so they stay readable and wrap.
+class _PhoneRow extends StatelessWidget {
+  const _PhoneRow({
+    required this.screens,
+    required this.firstIndex,
+    required this.single,
+    required this.scale,
+    required this.last,
+    required this.showLabels,
+    required this.play,
+    required this.showPictures,
+  });
+
+  final List<DeviceScreen> screens;
+
+  /// Position of the first phone among all the section's phones (the rise is staggered by it).
+  final int firstIndex;
+  final bool single;
+  final double scale;
+  final bool last;
+  final bool showLabels;
+  final bool play;
+  final bool showPictures;
+
+  @override
+  Widget build(BuildContext context) {
+    final n = screens.length;
+    final heroes = [for (var i = 0; i < n; i++) _PhonePlan.isHero(i, n, single: single)];
+    final widths = [for (final hero in heroes) _PhonePlan.sizeOf(hero: hero).width];
+    final naturalWidth = widths.fold(0.0, (sum, w) => sum + w) + _PhonePlan.gap * (n - 1);
+    final naturalHeight = _PhonePlan.sizeOf(hero: heroes.contains(true)).height;
+    final captions = [for (final screen in screens) _captionOf(screen, showLabels: showLabels)];
+    final hasCaptions = captions.any((c) => c != null);
+    // Phones other than the middle one sit lower and tilt, so they hang below the row by a few pixels.
+    final hang = 14 * scale;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          width: naturalWidth * scale,
+          height: naturalHeight * scale,
           child: FittedBox(
-            fit: BoxFit.scaleDown,
+            fit: BoxFit.contain,
             alignment: Alignment.bottomCenter,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.end,
-              spacing: 16,
+              spacing: _PhonePlan.gap,
               children: [
-                for (var i = 0; i < screens.length; i++)
-                  _Phone(screen: screens[i], hero: i == hero, offset: i - hero, index: i, visible: visible),
+                for (var i = 0; i < n; i++)
+                  _Phone(
+                    screen: screens[i],
+                    hero: heroes[i],
+                    offset: i - (n - 1) / 2,
+                    index: firstIndex + i,
+                    play: play,
+                    showPicture: showPictures,
+                  ),
               ],
             ),
           ),
         ),
-      ),
+        if (hasCaptions) ...[
+          SizedBox(height: hang + 10),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: _PhonePlan.gap * scale,
+            children: [
+              for (var i = 0; i < n; i++)
+                SizedBox(
+                  width: widths[i] * scale,
+                  child: captions[i] == null
+                      ? null
+                      : Text(
+                          captions[i]!,
+                          textAlign: TextAlign.center,
+                          style: AppText.mono(12, color: AppColors.ink2, height: 1.35),
+                        ),
+                ),
+            ],
+          ),
+        ] else if (!last)
+          SizedBox(height: hang),
+        if (!last) const SizedBox(height: 16),
+      ],
     );
   }
 }
@@ -143,31 +432,59 @@ class _Phone extends StatelessWidget {
     required this.hero,
     required this.offset,
     required this.index,
-    required this.visible,
+    required this.play,
+    required this.showPicture,
   });
 
   final DeviceScreen screen;
   final bool hero;
 
-  /// Steps from the middle phone: -1 is one to its left.
-  final int offset;
+  /// Steps from the middle of the row: -1 is one to the left of the middle
+  /// phone, -0.5 the left one of a pair.
+  final double offset;
   final int index;
-  final bool visible;
+  final bool play;
+
+  /// Draw the screenshot (false until it is decoded; the screen is white until then).
+  final bool showPicture;
+
+  Widget _screen() {
+    final asset = screen.asset;
+    final placeholder = MediaPlaceholder(label: screen.label, color: AppColors.white);
+    if (asset == null) return placeholder;
+    if (!showPicture) return const ColoredBox(color: AppColors.white);
+    if (AssetPicture.isSvg(asset)) {
+      return AssetPicture(asset, fit: BoxFit.cover, alignment: Alignment.topCenter);
+    }
+    return Image(
+      image: _screenImage(asset),
+      width: double.infinity,
+      height: double.infinity,
+      fit: BoxFit.cover,
+      alignment: Alignment.topCenter,
+      excludeFromSemantics: true,
+      errorBuilder: (_, _, _) => placeholder,
+      // A picture that arrives late (slow network, after the patience ran out) fades in instead of popping.
+      frameBuilder: (context, child, frame, wasSynchronouslyLoaded) => AnimatedOpacity(
+        opacity: frame == null && !wasSynchronouslyLoaded ? 0 : 1,
+        duration: AppMotion.reduced(context) ? Duration.zero : const Duration(milliseconds: 300),
+        child: child,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final width = hero ? 144.0 : 130.0;
-    final height = hero ? 296.0 : 268.0;
-    final radius = hero ? 28.0 : 26.0;
+    final (:width, :height, :radius) = _PhonePlan.sizeOf(hero: hero);
     final restAngle = offset * 4 * math.pi / 180;
     final startAngle = offset * 6 * math.pi / 180;
-    final restY = hero ? 0.0 : 10.0;
+    final restY = hero ? 0.0 : math.min(10.0, offset.abs() * 10);
     return Semantics(
       image: true,
       label: 'Phone screen: ${screen.label}',
       excludeSemantics: true,
       child: Entrance(
-        play: visible,
+        play: play,
         delay: Duration(milliseconds: 120 * index),
         duration: AppMotion.hero,
         curve: AppMotion.spring,
@@ -185,9 +502,7 @@ class _Phone extends StatelessWidget {
           decoration: BoxDecoration(color: AppColors.ink, borderRadius: BorderRadius.circular(radius)),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(radius - 6),
-            child: SizedBox.expand(
-              child: SectionImage(asset: screen.asset, label: screen.label, placeholderColor: AppColors.white),
-            ),
+            child: SizedBox.expand(child: _screen()),
           ),
         ),
       ),
@@ -198,12 +513,19 @@ class _Phone extends StatelessWidget {
 // -- Browser ---------------------------------------------------------------
 
 class _BrowserStage extends StatelessWidget {
-  const _BrowserStage({required this.url, required this.screenshot, required this.aspect, required this.label});
+  const _BrowserStage({
+    required this.url,
+    required this.screenshot,
+    required this.aspect,
+    required this.label,
+    required this.caption,
+  });
 
   final String url;
   final String? screenshot;
   final double aspect;
   final String label;
+  final String? caption;
 
   @override
   Widget build(BuildContext context) {
@@ -214,7 +536,21 @@ class _BrowserStage extends StatelessWidget {
         child: Entrance.rise(
           play: visible,
           distance: 16,
-          child: BrowserFrame(url: url, screenshot: visible ? screenshot : null, aspect: aspect, label: label),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              BrowserFrame(url: url, screenshot: visible ? screenshot : null, aspect: aspect, label: label),
+              if (caption != null && caption!.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                Text(
+                  caption!,
+                  textAlign: TextAlign.center,
+                  style: AppText.mono(12, color: AppColors.ink2, height: 1.35),
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );
@@ -377,6 +713,15 @@ class _BrowserFrameState extends State<BrowserFrame> with SingleTickerProviderSt
                                       : Image(
                                           image: _provider(asset),
                                           fit: BoxFit.fill,
+                                          // Fades in when it finishes decoding instead of popping onto a white page.
+                                          frameBuilder: (context, child, frame, wasSynchronouslyLoaded) =>
+                                              AnimatedOpacity(
+                                                opacity: frame == null && !wasSynchronouslyLoaded ? 0 : 1,
+                                                duration: AppMotion.reduced(context)
+                                                    ? Duration.zero
+                                                    : const Duration(milliseconds: 300),
+                                                child: child,
+                                              ),
                                           errorBuilder: (_, _, _) =>
                                               MediaPlaceholder(label: widget.label, alignment: Alignment.topCenter),
                                         ),

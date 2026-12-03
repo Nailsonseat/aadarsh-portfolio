@@ -224,7 +224,7 @@ class _FilmstripState extends State<_Filmstrip> {
       label: 'Go to slide ${i + 1}',
       selected: on,
       onTap: () => widget.onPick(i),
-      child: slide.build(cacheWidth: 240, alignment: Alignment.center),
+      child: slide.buildThumb(),
     );
   }
 

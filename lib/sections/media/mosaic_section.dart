@@ -13,8 +13,12 @@ enum MosaicShape {
   /// Rounded corners (18px radius).
   tile,
 
-  /// A circle, or a pill when the cell is wider than tall.
+  /// A circle: the picture is cut to the biggest circle that fits the tile's
+  /// cell and centred in it, however wide or tall the cell is.
   circle,
+
+  /// Fully rounded ends: a circle in a square cell, a pill in a wide one.
+  pill,
 }
 
 /// One picture of a [MosaicSection].
@@ -49,6 +53,16 @@ class MosaicTile {
 ///
 /// The grid follows the board's `2fr 1fr 1fr` columns. Tiles are placed in
 /// reading order, each in the first free spot, like CSS `grid-auto-flow: row`.
+///
+/// ```dart
+/// MosaicSection(
+///   tiles: [
+///     MosaicTile(label: 'The team on stage', asset: 'lib/assets/images/project_images/smart_india_hackathon_2023/team.jpg', rows: 2),
+///     MosaicTile(label: 'Badge', shape: MosaicShape.circle),
+///     MosaicTile(label: 'Results board', columns: 2),
+///   ],
+/// )
+/// ```
 class MosaicSection extends ProjectSection {
   const MosaicSection({super.title, required this.tiles, this.columnWeights = const [2, 1, 1], this.rowHeight});
 
@@ -189,9 +203,8 @@ class _PoppingTile extends StatelessWidget {
         opacity: t.clamp(0.0, 1.0),
         child: Transform.scale(scale: .6 + .4 * t, child: child),
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(tile.shape == MosaicShape.circle ? 999 : 18),
-        child: SizedBox.expand(
+      child: _shape(
+        SizedBox.expand(
           child: SectionImage(
             asset: tile.asset,
             label: tile.label,
@@ -201,5 +214,22 @@ class _PoppingTile extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Widget _shape(Widget picture) {
+    switch (tile.shape) {
+      case MosaicShape.tile:
+        return ClipRRect(borderRadius: BorderRadius.circular(18), child: picture);
+      case MosaicShape.pill:
+        return ClipRRect(borderRadius: BorderRadius.circular(999), child: picture);
+      case MosaicShape.circle:
+        // The biggest square in the cell, centred, so the circle is round.
+        return Center(
+          child: AspectRatio(
+            aspectRatio: 1,
+            child: ClipRRect(borderRadius: BorderRadius.circular(999), child: picture),
+          ),
+        );
+    }
   }
 }
