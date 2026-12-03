@@ -7,7 +7,16 @@ import '../../widgets/entrance.dart';
 import '../project_section.dart';
 
 /// Pull quote (board 02): one sentence worth remembering, on a soft card with
-/// a strong circle in the corner. Use it once per page at most.
+/// a strong circle in the corner. Use it once per page at most, for a line that
+/// sums up what the project taught you or something a mentor said. One block of
+/// reading width: the card rises in and the circle pops with a spring.
+///
+/// ```dart
+/// QuoteSection(
+///   quote: 'Ship the boring version first.',
+///   attribution: 'my notes',
+/// )
+/// ```
 ///
 /// This is the reference for how a section is written: plain data here, the
 /// widget below, entrances played when the block first scrolls into view.

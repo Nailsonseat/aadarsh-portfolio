@@ -12,7 +12,8 @@ import 'story_motion.dart';
 class TimelineItem {
   const TimelineItem({required this.when, required this.what});
 
-  /// A date or period ("Aug 2023", "[Date]").
+  /// A date or period ("Aug 2023", "[Date]"). Can be left empty when only the
+  /// order matters.
   final String when;
 
   final String what;
@@ -20,7 +21,18 @@ class TimelineItem {
 
 /// Project timeline (board 09): dates and milestones on a dashed rail, such as
 /// the rounds of a hackathon. The first dot is soft, the last is ink (the
-/// outcome) and the ones between are strong.
+/// outcome) and the ones between are strong. The rail draws down and each
+/// milestone rises as it is reached. One block of reading width.
+///
+/// ```dart
+/// TimelineSection(
+///   items: [
+///     TimelineItem(when: 'Aug 2023', what: 'Problem statement released'),
+///     TimelineItem(when: 'Sep 2023', what: 'Internal round: 1st, 78.33 points'),
+///     TimelineItem(when: 'Dec 2023', what: 'Grand finale'),
+///   ],
+/// )
+/// ```
 class TimelineSection extends ProjectSection {
   const TimelineSection({super.title, required this.items});
 
@@ -83,8 +95,10 @@ class _Timeline extends StatelessWidget {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(items[i].when, style: AppText.mono(12)),
-                              const SizedBox(height: 2),
+                              if (items[i].when.isNotEmpty) ...[
+                                Text(items[i].when, style: AppText.mono(12)),
+                                const SizedBox(height: 2),
+                              ],
                               Text(
                                 items[i].what,
                                 style: AppText.body(16, color: AppColors.ink, weight: 600, height: 1.4),

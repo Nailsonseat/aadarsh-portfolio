@@ -8,7 +8,17 @@ import '../project_section.dart';
 import 'story_motion.dart';
 
 /// Feedback quote (board 07): what a judge, mentor, client or user said, on a
-/// white card with an avatar. Real words only.
+/// white card with an avatar. Real words only: use the exact words, not a
+/// paraphrase. One block of reading width; the card rises and the avatar pops.
+///
+/// ```dart
+/// TestimonialSection(
+///   name: 'Jane Doe',
+///   role: 'Mentor, Example Labs',
+///   quote: 'The cleanest demo of the day.',
+///   photo: 'lib/assets/images/project_images/example/jane.jpg', // optional
+/// )
+/// ```
 class TestimonialSection extends ProjectSection {
   const TestimonialSection({
     super.title,

@@ -5,6 +5,7 @@ import '../../theme/app_text.dart';
 import '../../widgets/entrance.dart';
 import '../../widgets/shapes.dart';
 import '../project_section.dart';
+import '../text_markup.dart';
 import 'story_motion.dart';
 
 /// The three kinds of side note, each with its own wash and shape.
@@ -27,7 +28,16 @@ enum CalloutKind {
 }
 
 /// Callouts (board 03): a side note that does not break the flow. One section
-/// per callout; [callout] picks the colour and the shape.
+/// per callout; [callout] picks the colour and the shape. Use it for context
+/// the reader can skip, a lesson learned or a known limit, not for the main
+/// story. It is one block of reading width, rising in as it comes into view.
+///
+/// ```dart
+/// CalloutSection(
+///   callout: CalloutKind.caveat,
+///   text: 'The scraper breaks whenever the shop changes its markup.',
+/// )
+/// ```
 ///
 /// The board writes this as `CalloutSection(kind)`, but [ProjectSection.kind]
 /// is the table of contents label, so the field is called [callout].
@@ -35,10 +45,13 @@ class CalloutSection extends ProjectSection {
   const CalloutSection({super.title, required this.callout, required this.text, this.heading});
 
   final CalloutKind callout;
+
+  /// The note. Can carry inline markup: `**bold**`, `*italic*`, `` `code` ``
+  /// and `[label](url)`, see [parseInline].
   final String text;
 
   /// Replaces the callout's default heading ("Note", "Lesson learned",
-  /// "Caveat").
+  /// "Caveat"). An empty string leaves the heading out.
   final String? heading;
 
   @override
@@ -80,8 +93,9 @@ class _Callout extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(heading, style: AppText.body(15, color: AppColors.ink, weight: 700, height: 1.5)),
-                        Text(text, style: AppText.body(15, height: 1.55)),
+                        if (heading.isNotEmpty)
+                          Text(heading, style: AppText.body(15, color: AppColors.ink, weight: 700, height: 1.27)),
+                        RichProse(text, style: AppText.body(15, height: 1.55)),
                       ],
                     ),
                   ),

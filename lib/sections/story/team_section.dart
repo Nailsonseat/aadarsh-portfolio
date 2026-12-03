@@ -27,11 +27,12 @@ class TeamMember {
   final bool isYou;
 
   /// Defaults to a circle for [isYou] and otherwise cycles through tile,
-  /// quarter and circle by position.
+  /// quarter and circle, starting with the first member who is not [isYou].
   final AvatarShape? shape;
 
   /// Defaults to amber for [isYou] and otherwise cycles through the soft
-  /// washes of the colour kit by position.
+  /// washes of the colour kit (sky, blush, aqua, butter, lilac), starting with
+  /// the first member who is not [isYou].
   final Color? color;
 
   /// Flutter asset path of a portrait, shown instead of the plain shape.
@@ -40,6 +41,18 @@ class TeamMember {
 
 /// Team (board 10): who built it with you, as a row of cards. Your own card is
 /// outlined so roles are clear. Hovering a card morphs the avatar's shape.
+/// Avatars without a [TeamMember.photo] are plain shapes; the cards pop in 80ms
+/// apart. One block of reading width, wrapping onto more rows when it is tight.
+///
+/// ```dart
+/// TeamSection(
+///   members: [
+///     TeamMember(name: 'Aadarsh', role: 'presenter', isYou: true),
+///     TeamMember(name: 'Asha', role: 'design'),
+///     TeamMember(name: 'Ravi', role: 'backend', photo: 'lib/assets/images/example/ravi.jpg'),
+///   ],
+/// )
+/// ```
 class TeamSection extends ProjectSection {
   const TeamSection({super.title, required this.members});
 
@@ -66,8 +79,20 @@ class _Team extends StatelessWidget {
   ];
   static const List<AvatarShape> _shapes = [AvatarShape.tile, AvatarShape.quarter, AvatarShape.circle];
 
+  /// For each member, how many members before it are not [TeamMember.isYou]:
+  /// the position in the colour and shape cycle, which the board starts at the
+  /// first member who is not the owner.
+  List<int> get _othersBefore {
+    var count = 0;
+    return [
+      for (final member in members)
+        if (member.isYou) count else count++,
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
+    final others = _othersBefore;
     return VisibleOnce(
       builder: (context, visible) => AutoFitGrid(
         minCellWidth: 120,
@@ -78,8 +103,9 @@ class _Team extends StatelessWidget {
               visible,
               _MemberCard(
                 member: members[i],
-                color: members[i].color ?? (members[i].isYou ? AppColors.amber : _colors[i % _colors.length]),
-                shape: members[i].shape ?? (members[i].isYou ? AvatarShape.circle : _shapes[i % _shapes.length]),
+                color: members[i].color ?? (members[i].isYou ? AppColors.amber : _colors[others[i] % _colors.length]),
+                shape:
+                    members[i].shape ?? (members[i].isYou ? AvatarShape.circle : _shapes[others[i] % _shapes.length]),
               ),
               delay: stagger(i, 80),
             ),

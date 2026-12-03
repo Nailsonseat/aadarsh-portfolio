@@ -5,19 +5,35 @@ import '../../theme/app_motion.dart';
 import '../../theme/app_text.dart';
 import '../../widgets/entrance.dart';
 import '../project_section.dart';
+import '../text_markup.dart';
 import 'story_motion.dart';
 
 /// One step of the process.
 class StepItem {
-  const StepItem({required this.title, required this.detail});
+  const StepItem({required this.title, this.detail = ''});
 
   final String title;
+
+  /// A line about the step; can be left out. Can carry inline markup, see
+  /// [parseInline].
   final String detail;
 }
 
 /// Process steps (board 08): how you went from idea to result in three to five
 /// steps, numbered badges on a connector line. On a narrow column the steps
-/// stack and the line runs down the left.
+/// stack and the line runs down the left. The line draws first, then each step
+/// rises 120ms apart. The badges cycle through four shapes and colours. One
+/// block of reading width.
+///
+/// ```dart
+/// StepsSection(
+///   steps: [
+///     StepItem(title: 'Research', detail: 'Talked to six teachers.'),
+///     StepItem(title: 'Prototype', detail: 'A clickable first version.'),
+///     StepItem(title: 'Ship', detail: 'Two schools used it for a term.'),
+///   ],
+/// )
+/// ```
 class StepsSection extends ProjectSection {
   const StepsSection({super.title, required this.steps});
 
@@ -87,9 +103,11 @@ class _Steps extends StatelessWidget {
                     children: [
                       _badge(i),
                       const SizedBox(height: 10),
-                      Text(steps[i].title, style: AppText.body(15, color: AppColors.ink, weight: 600, height: 1.4)),
-                      const SizedBox(height: 10),
-                      Text(steps[i].detail, style: AppText.body(13, height: 1.45)),
+                      Text(steps[i].title, style: AppText.body(15, color: AppColors.ink, weight: 600, height: 1.25)),
+                      if (steps[i].detail.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        RichProse(steps[i].detail, style: AppText.body(13, height: 1.45)),
+                      ],
                     ],
                   ),
                   delay: Duration(milliseconds: 300 + i * 120),
@@ -128,8 +146,10 @@ class _Steps extends StatelessWidget {
                               steps[i].title,
                               style: AppText.body(15, color: AppColors.ink, weight: 600, height: 1.4),
                             ),
-                            const SizedBox(height: 4),
-                            Text(steps[i].detail, style: AppText.body(13, height: 1.45)),
+                            if (steps[i].detail.isNotEmpty) ...[
+                              const SizedBox(height: 4),
+                              RichProse(steps[i].detail, style: AppText.body(13, height: 1.45)),
+                            ],
                           ],
                         ),
                       ),

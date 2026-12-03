@@ -4,11 +4,22 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_text.dart';
 import '../../widgets/entrance.dart';
 import '../project_section.dart';
+import '../text_markup.dart';
 import 'story_motion.dart';
 
 /// Problem and solution (board 05): two cards joined by an arrow. They sit
 /// side by side when there is room and stack, with the arrow pointing down,
-/// on a phone.
+/// on a phone. The problem rises, the arrow pops, the solution follows 450ms
+/// later. One block of reading width.
+///
+/// ```dart
+/// SplitSection(
+///   problem: 'Teachers spend only 19% of their time teaching',
+///   problemDetail: 'The rest goes to forms, attendance and reports.',
+///   solution: 'One app that takes the admin work off them',
+///   solutionDetail: 'Attendance and reports are generated from one tap.',
+/// )
+/// ```
 class SplitSection extends ProjectSection {
   const SplitSection({
     super.title,
@@ -20,10 +31,15 @@ class SplitSection extends ProjectSection {
 
   /// One line naming the problem.
   final String problem;
+
+  /// A line of detail under the problem. Can carry inline markup, see
+  /// [parseInline].
   final String? problemDetail;
 
   /// One line naming the solution.
   final String solution;
+
+  /// A line of detail under the solution. Can carry inline markup.
   final String? solutionDetail;
 
   @override
@@ -126,7 +142,10 @@ class _Card extends StatelessWidget {
               Text(label, style: AppText.mono(12, color: AppColors.ink)),
               const SizedBox(height: 8),
               Text(headline, style: AppText.display(20, height: 1.2)),
-              if (detail != null) ...[const SizedBox(height: 8), Text(detail, style: AppText.body(14, height: 1.5))],
+              if (detail != null) ...[
+                const SizedBox(height: 8),
+                RichProse(detail, style: AppText.body(14, height: 1.5)),
+              ],
             ],
           ),
         ),

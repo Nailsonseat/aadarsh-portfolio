@@ -5,18 +5,37 @@ import '../../theme/app_motion.dart';
 import '../../theme/app_text.dart';
 import '../../widgets/pressable.dart';
 import '../project_section.dart';
+import '../text_markup.dart';
 
 /// One question and its answer.
 class FaqItem {
   const FaqItem({required this.question, required this.answer});
 
   final String question;
+
+  /// The answer. Can carry inline markup: `**bold**`, `*italic*`, `` `code` ``
+  /// and `[label](url)`, see [parseInline].
   final String answer;
 }
 
 /// FAQ (board 06): questions people actually ask about the project. One answer
 /// is open at a time; tapping the open one closes it. The first is open to
-/// start with, so the section never looks empty.
+/// start with, so the section never looks empty. Each question is a button
+/// that works with the keyboard (Tab, then Enter or Space) and tells screen
+/// readers whether it is expanded; the answer eases open and the plus turns
+/// into an x. One block of reading width.
+///
+/// ```dart
+/// FaqSection(
+///   items: [
+///     FaqItem(
+///       question: 'Why Flutter and not React Native?',
+///       answer: 'One codebase for the app and the website, and I already knew Dart.',
+///     ),
+///     FaqItem(question: 'Is it still running?', answer: 'Yes, [live here](https://example.com).'),
+///   ],
+/// )
+/// ```
 class FaqSection extends ProjectSection {
   const FaqSection({super.title, required this.items, this.initiallyOpen = 0});
 
@@ -134,7 +153,7 @@ class _FaqTile extends StatelessWidget {
                   heightFactor: t,
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(18, 0, 18, 16),
-                    child: Text(item.answer, style: AppText.body(15, height: 1.6)),
+                    child: RichProse(item.answer, style: AppText.body(15, height: 1.6)),
                   ),
                 ),
               );

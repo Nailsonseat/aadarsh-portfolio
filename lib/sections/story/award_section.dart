@@ -7,15 +7,27 @@ import '../../theme/app_motion.dart';
 import '../../theme/app_text.dart';
 import '../../widgets/entrance.dart';
 import '../project_section.dart';
+import '../text_markup.dart';
 import 'story_motion.dart';
 
 /// Award (board 11): a result worth celebrating, shown once near the top or in
 /// the results. A medal swings in, a shine sweeps across it twice, then the
-/// words rise.
+/// words rise. The card is a light tint of the project's soft colour and the
+/// medal is its strong colour. One block of reading width.
+///
+/// ```dart
+/// AwardSection(
+///   rank: '1st',
+///   event: 'Smart India Hackathon 2023 | internal round',
+///   headline: 'First place, 78.33 points',
+///   detail: 'Team 404 Founders | I gave the presentation',
+/// )
+/// ```
 class AwardSection extends ProjectSection {
   const AwardSection({super.title, required this.rank, required this.headline, this.event, this.detail});
 
-  /// What is printed on the medal: "1st", "Top 10", "Winner".
+  /// What is printed on the medal: "1st", "Top 10", "Winner". A long one
+  /// shrinks to fit.
   final String rank;
 
   /// The result in a line ("First place, 78.33 points").
@@ -24,7 +36,8 @@ class AwardSection extends ProjectSection {
   /// Small line above the headline: the event and round.
   final String? event;
 
-  /// Line below the headline: the team and your part.
+  /// Line below the headline: the team and your part. Can carry inline
+  /// markup, see [parseInline].
   final String? detail;
 
   @override
@@ -85,7 +98,7 @@ class _Award extends StatelessWidget {
                             Text(section.headline, style: AppText.display(40)),
                             if (detail != null) ...[
                               const SizedBox(height: 6),
-                              Text(detail, style: AppText.body(15, height: 1.5)),
+                              RichProse(detail, style: AppText.body(15, height: 1.5)),
                             ],
                           ],
                         ),
@@ -196,7 +209,14 @@ class _MedalState extends State<_Medal> with SingleTickerProviderStateMixin {
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
-                        Text(widget.rank, style: AppText.display(40, color: palette.onStrong, height: 1)),
+                        // A long rank ("Top 10", "Finalist") shrinks to fit the medal.
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 22),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(widget.rank, style: AppText.display(40, color: palette.onStrong, height: 1)),
+                          ),
+                        ),
                         if (shineActive)
                           Positioned(
                             left: -50 + 200 * shineT,
