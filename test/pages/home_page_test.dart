@@ -41,7 +41,7 @@ void main() {
           ),
         ),
         GoRoute(path: '/work', builder: (_, _) => const Text('work page')),
-        GoRoute(path: '/home/:project', builder: (_, state) => Text('project ${state.pathParameters['project']}')),
+        GoRoute(path: '/work/:project', builder: (_, state) => Text('project ${state.pathParameters['project']}')),
       ],
       initialLocation: '/home',
     );

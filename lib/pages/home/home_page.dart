@@ -19,7 +19,11 @@ import 'package:portfolio_website/utils/open_url.dart';
 /// Home (design/02-pages/Home): nav, hero, numbers, tech strip, selected work,
 /// journey, about, contact and footer in one scrolling page.
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({super.key, this.initialSection});
+
+  /// Section to scroll to when the page opens: `journey`, `about` or
+  /// `contact` (the other pages link to them as `/home?section=about`).
+  final String? initialSection;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -30,6 +34,23 @@ class _HomePageState extends State<HomePage> {
   final GlobalKey _journeyKey = GlobalKey();
   final GlobalKey _aboutKey = GlobalKey();
   final GlobalKey _contactKey = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    final key = switch (widget.initialSection) {
+      'journey' => _journeyKey,
+      'about' => _aboutKey,
+      'contact' => _contactKey,
+      _ => null,
+    };
+    if (key != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final target = key.currentContext;
+        if (mounted && target != null) Scrollable.ensureVisible(target);
+      });
+    }
+  }
 
   @override
   void dispose() {

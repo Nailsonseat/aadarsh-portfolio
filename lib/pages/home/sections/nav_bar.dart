@@ -19,6 +19,7 @@ class NavBar extends StatelessWidget {
     required this.onAbout,
     required this.onContact,
     required this.onResume,
+    this.workCurrent = false,
   });
 
   final VoidCallback onHome;
@@ -27,6 +28,9 @@ class NavBar extends StatelessWidget {
   final VoidCallback onAbout;
   final VoidCallback onContact;
   final VoidCallback onResume;
+
+  /// The Work page is showing: its link keeps its underline.
+  final bool workCurrent;
 
   /// Below this width the links no longer fit; the phone menu is a later
   /// design, so only the logo and the resume button stay.
@@ -47,7 +51,7 @@ class NavBar extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (showLinks) ...[
-                    NavTextLink(label: 'Work', onTap: onWork),
+                    NavTextLink(label: 'Work', onTap: onWork, current: workCurrent),
                     const SizedBox(width: 30),
                     NavTextLink(label: 'Journey', onTap: onJourney),
                     const SizedBox(width: 30),

@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/widgets.dart';
 import 'package:portfolio_website/all_projects.dart';
 import 'package:portfolio_website/pages/home/home_content.dart';
@@ -10,10 +8,10 @@ import 'package:portfolio_website/widgets/auto_fit_grid.dart';
 import 'package:portfolio_website/widgets/buttons.dart';
 import 'package:portfolio_website/widgets/entrance.dart';
 import 'package:portfolio_website/widgets/hover_morph.dart';
-import 'package:portfolio_website/widgets/lazy_asset_image.dart';
 import 'package:portfolio_website/widgets/nudge.dart';
 import 'package:portfolio_website/widgets/page_wrap.dart';
 import 'package:portfolio_website/widgets/pressable.dart';
+import 'package:portfolio_website/widgets/project_shot.dart';
 import 'package:portfolio_website/widgets/shapes.dart';
 import 'package:portfolio_website/widgets/tag_note.dart';
 
@@ -82,58 +80,6 @@ class WorkSection extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// A frame cut off at the bottom edge of its parent with the project banner
-/// in it: the "screenshot" peeking out of a card. Tilts up on hover.
-class _Shot extends StatelessWidget {
-  const _Shot({required this.hovered, required this.project, required this.radius, this.fit = BoxFit.cover});
-
-  final bool hovered;
-  final Project project;
-  final double radius;
-  final BoxFit fit;
-
-  @override
-  Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween<double>(end: hovered ? 1 : 0),
-      duration: AppMotion.reduced(context) ? Duration.zero : AppMotion.reveal,
-      curve: AppMotion.expo,
-      builder: (context, t, child) => Transform.translate(
-        offset: Offset(0, -8 * t),
-        child: Transform.rotate(angle: -1.5 * math.pi / 180 * t, child: child),
-      ),
-      child: DecoratedBox(
-        decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(radius)),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(radius),
-          child: ExcludeSemantics(child: LazyAssetImage(project.image, fit: fit, cacheWidth: 1100)),
-        ),
-      ),
-    );
-  }
-}
-
-class _Category extends StatelessWidget {
-  const _Category({required this.glyph, required this.label});
-
-  final ShapeKind glyph;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        CategoryGlyph(kind: glyph, color: AppColors.ink),
-        const SizedBox(width: 8),
-        Flexible(
-          child: Text(label, style: AppText.mono(13, color: AppColors.ink2)),
-        ),
-      ],
     );
   }
 }
@@ -232,7 +178,7 @@ class _FeaturedArt extends StatelessWidget {
               bottom: -24,
               child: FractionallySizedBox(
                 widthFactor: .76,
-                child: _Shot(hovered: hovered, project: project, radius: 18),
+                child: ProjectShot(hovered: hovered, project: project, radius: 18),
               ),
             ),
           ],
@@ -264,7 +210,7 @@ class _FeaturedDetails extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _Category(glyph: featured.glyph, label: featured.category),
+            CategoryLabel(glyph: featured.glyph, label: featured.category),
             const SizedBox(height: 14),
             Text(featured.title, style: AppText.display(titleSize)),
             const SizedBox(height: 14),
@@ -352,7 +298,7 @@ class _GridCard extends StatelessWidget {
                             right: 24,
                             top: 48,
                             bottom: -16,
-                            child: _Shot(hovered: hovered, project: project, radius: 14, fit: entry.bannerFit),
+                            child: ProjectShot(hovered: hovered, project: project, radius: 14, fit: entry.bannerFit),
                           ),
                         ],
                       ),
@@ -365,7 +311,7 @@ class _GridCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _Category(glyph: entry.glyph, label: entry.category),
+                        CategoryLabel(glyph: entry.glyph, label: entry.category),
                         const SizedBox(height: 10),
                         Text(entry.title, style: AppText.display(28, height: 1.1)),
                         const SizedBox(height: 10),

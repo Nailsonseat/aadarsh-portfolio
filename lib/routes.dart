@@ -1,16 +1,35 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart' show MaterialPage;
 import 'package:portfolio_website/all_projects.dart';
-import 'package:portfolio_website/constants/project_constants.dart';
-import 'package:portfolio_website/pages/home/home_page.dart';
-import 'package:portfolio_website/pages/work/work_page.dart';
-import 'package:portfolio_website/pages/intro/intro_page.dart';
 import 'package:portfolio_website/blocs/home/visitor_count_cubit.dart';
 import 'package:portfolio_website/data/visitor_repository.dart';
+import 'package:portfolio_website/pages/home/home_page.dart';
+import 'package:portfolio_website/pages/intro/intro_page.dart';
+import 'package:portfolio_website/pages/project/project_page.dart';
+import 'package:portfolio_website/pages/sections/section_gallery_page.dart';
+import 'package:portfolio_website/pages/work/work_page.dart';
+
+/// A page that fades in over [milliseconds] instead of sliding.
+CustomTransitionPage<void> _fadePage(GoRouterState state, Widget child, {int milliseconds = 400}) =>
+    CustomTransitionPage<void>(
+      key: state.pageKey,
+      child: child,
+      transitionDuration: Duration(milliseconds: milliseconds),
+      transitionsBuilder: (_, animation, _, child) => FadeTransition(
+        opacity: CurveTween(curve: Curves.easeInOut).animate(animation),
+        child: child,
+      ),
+    );
 
 final GoRouter routes = GoRouter(
   initialLocation: '/',
+  // Project pages used to live under /home/<name>; keep old links working.
+  redirect: (context, state) {
+    final old = RegExp(r'^/home/(.+)$').firstMatch(state.uri.path);
+    return old == null ? null : '/work/${old.group(1)}';
+  },
   routes: [
     GoRoute(
       path: '/',
@@ -18,116 +37,28 @@ final GoRouter routes = GoRouter(
     ),
     GoRoute(
       path: '/home',
-      pageBuilder: (context, state) => CustomTransitionPage(
-        child: BlocProvider(
+      pageBuilder: (context, state) => _fadePage(
+        state,
+        BlocProvider(
           create: (context) => VisitorCountCubit(visitorRepository: context.read<VisitorRepository>())..load(),
-          child: const HomePage(),
+          child: HomePage(initialSection: state.uri.queryParameters['section']),
         ),
-        key: state.pageKey,
-        transitionDuration: const Duration(milliseconds: 600),
-        transitionsBuilder: (_, animation, _, child) {
-          return FadeTransition(
-            opacity: CurveTween(curve: Curves.easeInOut).animate(animation),
-            child: child,
-          );
-        },
+        milliseconds: 600,
       ),
-      routes: [
-        GoRoute(
-          path: 'Gen_AI_Exchange',
-          pageBuilder: (context, state) =>
-              MaterialPage(child: getProjectPageTemplate(ProjectNames.googleGenAiExchange)),
-        ),
-        GoRoute(
-          path: 'Acharya_Setu',
-          pageBuilder: (context, state) => MaterialPage(child: getProjectPageTemplate(ProjectNames.acharyaSetu)),
-        ),
-        GoRoute(
-          path: 'Hospital_Management_Utility',
-          pageBuilder: (context, state) =>
-              MaterialPage(child: getProjectPageTemplate(ProjectNames.hospitalManagementUtility)),
-        ),
-        GoRoute(
-          path: 'Ecommerce_Shoppers_Behaviour_and_Understanding',
-          pageBuilder: (context, state) =>
-              MaterialPage(child: getProjectPageTemplate(ProjectNames.ecommerceShoppersBehaviourAndUnderstanding)),
-        ),
-        GoRoute(
-          path: 'Data_Into_IPL',
-          pageBuilder: (context, state) => MaterialPage(child: getProjectPageTemplate(ProjectNames.dataIntoIPL)),
-        ),
-        GoRoute(
-          path: 'Portfolio_Website',
-          pageBuilder: (context, state) => MaterialPage(child: getProjectPageTemplate(ProjectNames.portfolioWebsite)),
-        ),
-        GoRoute(
-          path: 'Kastor',
-          pageBuilder: (context, state) => MaterialPage(child: getProjectPageTemplate(ProjectNames.kastor)),
-        ),
-        GoRoute(
-          path: 'LetsTalkk',
-          pageBuilder: (context, state) => MaterialPage(child: getProjectPageTemplate(ProjectNames.letsTalkk)),
-        ),
-        GoRoute(
-          path: 'Yoshop_Web_Scraper',
-          pageBuilder: (context, state) => MaterialPage(child: getProjectPageTemplate(ProjectNames.yoshopWebScraper)),
-        ),
-        GoRoute(
-          path: 'Hola_Bot',
-          pageBuilder: (context, state) => MaterialPage(child: getProjectPageTemplate(ProjectNames.holomorphicBot)),
-        ),
-        GoRoute(
-          path: 'Machine_Learning',
-          pageBuilder: (context, state) => MaterialPage(child: getProjectPageTemplate(ProjectNames.machineLearning)),
-        ),
-        GoRoute(
-          path: 'Classic_Snake_FFPS',
-          pageBuilder: (context, state) => MaterialPage(child: getProjectPageTemplate(ProjectNames.classicSnake)),
-        ),
-        GoRoute(
-          path: 'Foss_Overflow',
-          pageBuilder: (context, state) => MaterialPage(child: getProjectPageTemplate(ProjectNames.fossOverflow)),
-        ),
-        GoRoute(
-          path: 'ONDC_Build_For_Bharat',
-          pageBuilder: (context, state) => MaterialPage(child: getProjectPageTemplate(ProjectNames.ondcBuildForBharat)),
-        ),
-        GoRoute(
-          path: 'Vaulto',
-          pageBuilder: (context, state) => MaterialPage(child: getProjectPageTemplate(ProjectNames.vaulto)),
-        ),
-        GoRoute(
-          path: 'Trance',
-          pageBuilder: (context, state) => MaterialPage(child: getProjectPageTemplate(ProjectNames.trance)),
-        ),
-        GoRoute(
-          path: 'Smart_India_Hackathon_2023',
-          pageBuilder: (context, state) =>
-              MaterialPage(child: getProjectPageTemplate(ProjectNames.smartIndiaHackathon2023)),
-        ),
-        GoRoute(
-          path: 'Samsung_Solve_For_Tomorrow',
-          pageBuilder: (context, state) =>
-              MaterialPage(child: getProjectPageTemplate(ProjectNames.samsungSolveForTomorrow)),
-        ),
-        GoRoute(
-          path: 'Grocery_Mandi',
-          pageBuilder: (context, state) => MaterialPage(child: getProjectPageTemplate(ProjectNames.groceryMandi)),
-        ),
-        GoRoute(
-          path: 'Shell_AI_Hackathon',
-          pageBuilder: (context, state) => MaterialPage(child: getProjectPageTemplate(ProjectNames.shellAIHackathon)),
-        ),
-        GoRoute(
-          path: 'Business_Data_Management',
-          pageBuilder: (context, state) =>
-              MaterialPage(child: getProjectPageTemplate(ProjectNames.businessDataManagement)),
-        ),
-      ],
     ),
     GoRoute(
       path: '/work',
-      pageBuilder: (context, state) => const MaterialPage(child: WorkPage()),
+      pageBuilder: (context, state) => _fadePage(state, const WorkPage()),
+      routes: [
+        for (final project in projects)
+          GoRoute(
+            path: project.slug,
+            pageBuilder: (context, state) =>
+                _fadePage(state, ProjectPage(key: ValueKey(project.slug), project: project)),
+          ),
+      ],
     ),
+    if (SectionGalleryPage.enabled)
+      GoRoute(path: '/sections', pageBuilder: (context, state) => _fadePage(state, const SectionGalleryPage())),
   ],
 );
