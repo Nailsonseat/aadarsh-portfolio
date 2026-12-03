@@ -6,11 +6,21 @@ import 'package:flutter/widgets.dart';
 /// Columns that would stay empty collapse, so a short last page of items still
 /// fills the row when there are fewer items than columns.
 class AutoFitGrid extends StatelessWidget {
-  const AutoFitGrid({super.key, required this.minCellWidth, required this.gap, required this.children});
+  const AutoFitGrid({
+    super.key,
+    required this.minCellWidth,
+    required this.gap,
+    required this.children,
+    this.fill = false,
+  });
 
   final double minCellWidth;
   final double gap;
   final List<Widget> children;
+
+  /// Keep the empty columns, so a single item is one column wide instead of
+  /// stretching over the row (CSS `auto-fill`).
+  final bool fill;
 
   /// Number of columns for a container [width] wide.
   static int columnsFor({
@@ -18,8 +28,10 @@ class AutoFitGrid extends StatelessWidget {
     required double minCellWidth,
     required double gap,
     required int count,
+    bool fill = false,
   }) {
     final fit = ((width + gap) / (minCellWidth + gap)).floor();
+    if (fill) return fit < 1 ? 1 : fit;
     return fit.clamp(1, count < 1 ? 1 : count);
   }
 
@@ -33,6 +45,7 @@ class AutoFitGrid extends StatelessWidget {
           minCellWidth: minCellWidth,
           gap: gap,
           count: children.length,
+          fill: fill,
         );
         final rows = <Widget>[];
         for (var start = 0; start < children.length; start += columns) {

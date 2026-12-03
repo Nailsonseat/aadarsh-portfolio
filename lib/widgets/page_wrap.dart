@@ -24,9 +24,14 @@ class PageWrap extends StatelessWidget {
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: maxWidth),
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: gutter).add(padding),
-          child: child,
+        // Fill the column like a block element would; without this a child
+        // that shrink-wraps ends up centred instead of at the left edge.
+        child: SizedBox(
+          width: double.infinity,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: gutter).add(padding),
+            child: child,
+          ),
         ),
       ),
     );

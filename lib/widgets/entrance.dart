@@ -168,11 +168,14 @@ class _EntranceState extends State<Entrance> with SingleTickerProviderStateMixin
 }
 
 /// Tells its [builder] whether the area has been at least 15% inside the
-/// viewport yet. Once true it stays true.
+/// viewport yet, or at least [minVisibleHeight] pixels of it, so that a block
+/// several screens tall still reveals. Once true it stays true.
 class VisibleOnce extends StatefulWidget {
   const VisibleOnce({super.key, required this.builder});
 
   final Widget Function(BuildContext context, bool visible) builder;
+
+  static const double minVisibleHeight = 240;
 
   @override
   State<VisibleOnce> createState() => _VisibleOnceState();
@@ -187,7 +190,8 @@ class _VisibleOnceState extends State<VisibleOnce> {
     return VisibilityDetector(
       key: _detectorKey,
       onVisibilityChanged: (info) {
-        if (!_visible && info.visibleFraction >= .15 && mounted) setState(() => _visible = true);
+        final enough = info.visibleFraction >= .15 || info.visibleBounds.height >= VisibleOnce.minVisibleHeight;
+        if (!_visible && enough && mounted) setState(() => _visible = true);
       },
       child: widget.builder(context, _visible),
     );

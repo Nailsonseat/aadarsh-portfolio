@@ -22,6 +22,14 @@ void main() {
     test('is one column when even a single cell does not fit', () {
       expect(columns(100), 1);
     });
+
+    test('keeps empty columns when it fills, like CSS auto-fill', () {
+      int filled(double width, {int count = 1}) =>
+          AutoFitGrid.columnsFor(width: width, minCellWidth: 220, gap: 16, count: count, fill: true);
+      expect(filled(1072), 4);
+      expect(filled(1072, count: 2), 4);
+      expect(filled(100), 1);
+    });
   });
 
   testWidgets('cells share the width and the height of the tallest', (tester) async {

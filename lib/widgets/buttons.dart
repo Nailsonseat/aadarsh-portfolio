@@ -204,16 +204,19 @@ class ArrowLink extends StatelessWidget {
 
 /// Navigation text link: a cobalt underline grows in from the left on hover.
 class NavTextLink extends StatelessWidget {
-  const NavTextLink({super.key, required this.label, required this.onTap});
+  const NavTextLink({super.key, required this.label, required this.onTap, this.current = false});
 
   final String label;
   final VoidCallback onTap;
+
+  /// The page the visitor is on: the underline stays drawn.
+  final bool current;
 
   @override
   Widget build(BuildContext context) => Pressable(
     onTap: onTap,
     isLink: true,
-    semanticLabel: label,
+    semanticLabel: current ? '$label, current page' : label,
     focusRadius: BorderRadius.circular(6),
     builder: (context, hovered) => Padding(
       padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 12),
@@ -232,7 +235,7 @@ class NavTextLink extends StatelessWidget {
               duration: AppMotion.reduced(context) ? Duration.zero : AppMotion.hover,
               curve: AppMotion.expo,
               alignment: Alignment.centerLeft,
-              widthFactor: hovered ? 1 : 0,
+              widthFactor: hovered || current ? 1 : 0,
               child: const ColoredBox(color: AppColors.cobalt),
             ),
           ),
