@@ -85,7 +85,7 @@ a{color:#16161D}a:hover{color:#3D5AFE}
           <span style="display:block;overflow:hidden;padding-bottom:6px"><span class="hl" style="animation-delay:240ms">Aadarsh.</span></span>
         </span>
         <span class="in" style="animation-delay:420ms;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:'Instrument Sans',sans-serif;font-size:clamp(24px,2.6vw,36px);font-weight:600;letter-spacing:-0.01em;line-height:1.2">I build
-          <span class="disp" style="display:inline-block;font-size:.92em;height:1.4em;overflow:hidden;border-radius:12px;vertical-align:middle;letter-spacing:-0.03em"><span style="display:flex;flex-direction:column;transform:{{rotY}};transition:{{rotT}}"><sc-for list="{{words}}" as="w" hint-placeholder-count="5"><span style="display:block;height:1.4em;line-height:1.4em;padding:0 14px;white-space:nowrap;background:{{w.bg}}">{{w.t}}</span></sc-for></span></span>
+          <span class="disp" style="display:inline-block;font-size:.92em;height:1.4em;width:{{slotW}};transition:{{slotT}};overflow:hidden;border-radius:12px;vertical-align:middle;letter-spacing:-0.03em"><span style="display:flex;flex-direction:column;width:max-content;min-width:100%;transform:{{rotY}};transition:{{rotT}}"><sc-for list="{{words}}" as="w" hint-placeholder-count="5"><span style="display:block;height:1.4em;line-height:1.4em;padding:0 14px;white-space:nowrap;background:{{w.bg}}"><span class="rw">{{w.t}}</span></span></sc-for></span></span>
           that ship.</span>
       </h1>
       <p class="in" style="animation-delay:520ms;margin:0;max-width:560px;font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:#4A4A55">Co-founder and lead engineer at Edventures, where I own the backend, databases and AI architecture. Before that: 21 projects, from a C++ hospital system to national hackathons.</p>
@@ -269,6 +269,15 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     var self = this;
+
+    // Slot width follows the current word: measure each word once fonts load.
+    this.measureWords = function () {
+      var ws = Array.prototype.map.call(document.querySelectorAll('.rw'), function (e) { return Math.ceil(e.getBoundingClientRect().width) + 28; });
+      if (ws.length && ws.join() !== (self.state.ws || []).join()) self.setState({ ws: ws });
+    };
+    this.measureWords();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(this.measureWords);
+    window.addEventListener('resize', this.measureWords);
     this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!this.reduce) {
       this.rot = setInterval(function () {
@@ -295,7 +304,7 @@ class Component extends DCLogic {
     });
     this.io = io;
   }
-  componentWillUnmount() {
+  componentWillUnmount() { window.removeEventListener('resize', this.measureWords);
     clearInterval(this.rot); clearTimeout(this.snap); clearTimeout(this.cp);
     if (this.raf) cancelAnimationFrame(this.raf);
     if (this.io) this.io.disconnect();
@@ -315,6 +324,8 @@ class Component extends DCLogic {
       words: this.words.concat([this.words[0]]),
       rotY: 'translateY(' + (-1.4 * s.i) + 'em)',
       rotT: s.anim ? 'transform 520ms cubic-bezier(.16,1,.3,1)' : 'none',
+      slotW: s.ws ? s.ws[s.i] + 'px' : 'auto',
+      slotT: s.anim ? 'width 520ms cubic-bezier(.16,1,.3,1)' : 'none',
       p0: par(4), p1: par(14), p2: par(22), p3: par(10),
       onMove: function (e) {
         if (self.reduce) return;
