@@ -113,12 +113,17 @@ Future<void> renderSectionPng(
     ),
   );
   await tester.pump(const Duration(milliseconds: 50));
+  // Pictures load once they are visible, decode on a real thread and fade in:
+  // give them a few real-time rounds, each followed by frames.
   if (loadImages) {
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+    for (var round = 0; round < 6; round++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 250)));
+      await tester.pump(const Duration(milliseconds: 150));
+    }
   }
   await tester.pump(settle);
   if (loadImages) {
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
     await tester.pump(const Duration(milliseconds: 400));
   }
   await tester.runAsync(() async {

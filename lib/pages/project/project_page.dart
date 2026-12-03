@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' show Scaffold;
@@ -27,7 +26,6 @@ class _ProjectPageState extends State<ProjectPage> {
   final ScrollController _scroll = ScrollController();
   final ValueNotifier<double> _progress = ValueNotifier<double>(0);
   late final List<ProjectSection> _sections = _sectionsFor(widget.project);
-  late final Future<void> _loaded = Future.wait([for (final s in _sections) s.load(rootBundle)]);
 
   /// Projects whose write-up is not in sections yet show their description.
   static List<ProjectSection> _sectionsFor(Project project) => project.sections.isNotEmpty
@@ -77,19 +75,13 @@ class _ProjectPageState extends State<ProjectPage> {
                     ProjectHero(project: project, onBack: () => context.go('/work')),
                     PageWrap(
                       padding: const EdgeInsets.symmetric(vertical: 64),
-                      child: FutureBuilder<void>(
-                        future: _loaded,
-                        builder: (context, snapshot) {
-                          if (snapshot.connectionState != ConnectionState.done) return const SizedBox(height: 600);
-                          return ProjectFlow(
-                            sections: _sections,
-                            palette: project.palette,
-                            scroll: _scroll,
-                            progress: _progress,
-                            next: next,
-                            onOpenNext: () => context.go(next.pagePath),
-                          );
-                        },
+                      child: ProjectFlow(
+                        sections: _sections,
+                        palette: project.palette,
+                        scroll: _scroll,
+                        progress: _progress,
+                        next: next,
+                        onOpenNext: () => context.go(next.pagePath),
                       ),
                     ),
                   ],

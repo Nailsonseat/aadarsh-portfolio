@@ -45,12 +45,6 @@ abstract class ProjectSection {
   /// "slides", "pdf").
   String get kind;
 
-  /// Loads whatever the section needs before it can lay out its blocks (an
-  /// HTML file, say). The project page awaits this for every section before
-  /// it shows them, so [blocks] itself stays synchronous. Most sections have
-  /// nothing to load.
-  Future<void> load(AssetBundle bundle) async {}
-
   /// The blocks of this section, in reading order. Called with a context under
   /// the project page, so [ProjectColors.of] gives the project's colours.
   List<SectionBlock> blocks(BuildContext context);

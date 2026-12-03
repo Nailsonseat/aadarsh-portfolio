@@ -67,7 +67,7 @@ void main() {
       expect(find.text('On this page | 1/4'), findsOneWidget);
     });
 
-    testWidgets('a project written in HTML shows its sections once, with their heading', (tester) async {
+    testWidgets('a project with several sections shows each title once as a heading, next to its table of contents row', (tester) async {
       final project = bySlug('Foss_Overflow');
       await pumpProject(tester, project);
 

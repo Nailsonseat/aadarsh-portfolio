@@ -43,11 +43,7 @@ dependencies:
   url_launcher: ^6.1.14
   logger: ^2.0.2
   hexcolor: ^3.0.1
-  flutter_html: ^3.0.0-beta.2
-  flutter_html_svg: ^3.0.0-beta.2
-  flutter_html_table: ^3.0.0-beta.2
   responsive_framework: ^1.4.0
-  universal_html: ^2.2.4
   flutter_gemini: ^3.0.0
   youtube_player_iframe: ^6.0.3
   flutter_bloc: ^9.1.1
@@ -55,10 +51,6 @@ dependencies:
   material_ui: ^1.11.1
 
   bloc_concurrency: ^0.3.0
-  # flutter_html 3.0.0 calls a top-level `matches()` from html's src/ that
-  # html 0.15.7 removed, which breaks web compilation. Lift once flutter_html
-  # releases a fix.
-  html: ">=0.15.4 <0.15.7"
   http: ^1.6.0
   shared_preferences: ^2.5.6
   visibility_detector: ^0.4.0+2
@@ -143,27 +135,8 @@ flutter:
     - lib/assets/text/about_me/
     - lib/assets/images/profile_pic/
     - lib/assets/images/miscellaneous/
-    - lib/pages/projects/acharya_setu/
-    - lib/pages/projects/classic_snake_ffps/
-    - lib/pages/projects/data_into_ipl/
-    - lib/pages/projects/ecommerce_shoppers_behaviour_and_understanding/
-    - lib/pages/projects/holomorphic_bot/
-    - lib/pages/projects/hospital_management_utility/
-    - lib/pages/projects/kastor/
-    - lib/pages/projects/letstalkk/
-    - lib/pages/projects/machine_learning/
-    - lib/pages/projects/portfolio_website/
-    - lib/pages/projects/yoshop_web_scraper/
-    - lib/pages/projects/foss_overflow/
-    - lib/pages/projects/ondc_build_for_bharat/
-    - lib/pages/projects/vaulto/
-    - lib/pages/projects/trance/
     - lib/pages/projects/smart_india_hackathon_2023/
-    - lib/pages/projects/samsung_solve_for_tomorrow/
-    - lib/pages/projects/grocery_mandi/
-    - lib/pages/projects/shell_ai_hackathon/
     - lib/pages/projects/business_data_management/
-    - lib/pages/projects/data_into_ipl/
     - lib/assets/icons/tech_stack/
     - lib/assets/images/project_banners/
     - lib/assets/images/project_images/acharya_setu/
