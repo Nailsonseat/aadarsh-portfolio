@@ -86,6 +86,7 @@ class _HomePageState extends State<HomePage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               NavBar(
+                homeCurrent: true,
                 onHome: _scrollToTop,
                 onWork: _openWork,
                 onJourney: () => _scrollTo(_journeyKey),

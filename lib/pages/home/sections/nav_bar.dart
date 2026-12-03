@@ -8,7 +8,7 @@ import 'package:portfolio_website/widgets/page_wrap.dart';
 import 'package:portfolio_website/widgets/pressable.dart';
 import 'package:portfolio_website/widgets/shapes.dart';
 
-/// Top bar: the three-shape logo with the name, four links and the resume
+/// Top bar: the three-shape logo with the name, five links and the resume
 /// button. It scrolls with the page.
 class NavBar extends StatelessWidget {
   const NavBar({
@@ -20,6 +20,7 @@ class NavBar extends StatelessWidget {
     required this.onContact,
     required this.onResume,
     this.workCurrent = false,
+    this.homeCurrent = false,
   });
 
   final VoidCallback onHome;
@@ -31,6 +32,9 @@ class NavBar extends StatelessWidget {
 
   /// The Work page is showing: its link keeps its underline.
   final bool workCurrent;
+
+  /// The home page is showing: the Home link keeps its underline.
+  final bool homeCurrent;
 
   /// Below this width the links no longer fit; the phone menu is a later
   /// design, so only the logo and the resume button stay.
@@ -51,6 +55,8 @@ class NavBar extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (showLinks) ...[
+                    NavTextLink(label: 'Home', onTap: onHome, current: homeCurrent),
+                    const SizedBox(width: 30),
                     NavTextLink(label: 'Work', onTap: onWork, current: workCurrent),
                     const SizedBox(width: 30),
                     NavTextLink(label: 'Journey', onTap: onJourney),
