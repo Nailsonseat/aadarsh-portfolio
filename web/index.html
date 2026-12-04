@@ -37,6 +37,10 @@
     <style>body { background: #FAF9F6; margin: 0; }</style>
 </head>
 <body>
+<script>
+  // The site used hash URLs (/#/work/Tarklo) until December 2026; keep those links working.
+  if (location.hash.startsWith('#/')) history.replaceState(null, '', location.hash.slice(1));
+</script>
 <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

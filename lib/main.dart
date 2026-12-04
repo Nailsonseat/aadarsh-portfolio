@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gemini/flutter_gemini.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:portfolio_website/blocs/chat/chat_bloc.dart';
 import 'package:portfolio_website/data/chat_repository.dart';
@@ -11,6 +12,10 @@ import 'package:responsive_framework/responsive_framework.dart';
 const String appTitle = "Aadarsh's Portfolio";
 
 Future<void> main() async {
+  // Clean URLs (/work/Tarklo) instead of /#/work/Tarklo. The hash is kept as
+  // part of the route so /work/Tarklo#tech-stack opens at that section; old
+  // /#/ links are rewritten in web/index.html before the app starts.
+  setUrlStrategy(PathUrlStrategy(BrowserPlatformLocation(), true));
   WidgetsFlutterBinding.ensureInitialized();
   Gemini.init(apiKey: const String.fromEnvironment('GEMINI_API_KEY'));
   runApp(const MyApp());

@@ -62,7 +62,7 @@ copy of the other Story sections.
 
 ## Seeing and testing them
 
-- **Gallery.** `/#/sections` shows every section with sample data in the
+- **Gallery.** `/sections` shows every section with sample data in the
   colours of the project each board borrows. It is on in debug builds and in
   release builds made with `--dart-define=SECTION_GALLERY=true`.
 - **Reuse tests.** `test/sections/{story,media,data,eng}_reuse_test.dart` put
