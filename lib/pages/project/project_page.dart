@@ -1,4 +1,4 @@
-import 'package:flutter/services.dart' show ApplicationSwitcherDescription, SystemChrome;
+import 'package:flutter/services.dart' show ApplicationSwitcherDescription, SystemChrome, SystemNavigator;
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart' show Scaffold;
@@ -16,9 +16,13 @@ import 'project_hero.dart';
 /// A project's page (design/02-pages/ProjectDetail): the colour hero, then
 /// the sections beside a pinned table of contents, then the next project.
 class ProjectPage extends StatefulWidget {
-  const ProjectPage({super.key, required this.project});
+  const ProjectPage({super.key, required this.project, this.section});
 
   final Project project;
+
+  /// Anchor of the section to open at (the URL's `#tech-stack`), or null for
+  /// the top. See [sectionAnchor].
+  final String? section;
 
   @override
   State<ProjectPage> createState() => _ProjectPageState();
@@ -52,6 +56,16 @@ class _ProjectPageState extends State<ProjectPage> {
     _scroll.dispose();
     _progress.dispose();
     super.dispose();
+  }
+
+  /// Keeps the address bar on the section being read, so it can be shared,
+  /// without adding a history entry per section.
+  void _showSection(String? anchor) {
+    if (!mounted || ModalRoute.of(context)?.isCurrent == false) return;
+    SystemNavigator.routeInformationUpdated(
+      uri: Uri(path: widget.project.pagePath, fragment: anchor),
+      replace: true,
+    );
   }
 
   void _updateProgress() {
@@ -88,6 +102,8 @@ class _ProjectPageState extends State<ProjectPage> {
                         progress: _progress,
                         next: next,
                         onOpenNext: () => context.go(next.pagePath),
+                        section: widget.section,
+                        onSectionChanged: _showSection,
                       ),
                     ),
                   ],

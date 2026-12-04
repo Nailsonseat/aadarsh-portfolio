@@ -41,6 +41,8 @@ class ProjectFlow extends StatefulWidget {
     required this.progress,
     required this.next,
     required this.onOpenNext,
+    this.section,
+    this.onSectionChanged,
   });
 
   final List<ProjectSection> sections;
@@ -51,6 +53,14 @@ class ProjectFlow extends StatefulWidget {
   final ValueListenable<double> progress;
   final Project next;
   final VoidCallback onOpenNext;
+
+  /// Anchor of the section to scroll to when the page opens (and whenever it
+  /// changes), or null for the top.
+  final String? section;
+
+  /// Called with the anchor of the section being read, or null while the top
+  /// of the page (above the first heading) is showing.
+  final ValueChanged<String?>? onSectionChanged;
 
   @override
   State<ProjectFlow> createState() => _ProjectFlowState();
@@ -81,7 +91,31 @@ class _ProjectFlowState extends State<ProjectFlow> with SingleTickerProviderStat
   void initState() {
     super.initState();
     widget.scroll.addListener(_measure);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _measure();
+      _openSection(widget.section);
+    });
+  }
+
+  /// Anchors of the table of contents entries, made unique with -2, -3.
+  List<String> _anchors = const [];
+  String? _reported;
+
+  void _openSection(String? anchor) {
+    if (anchor == null || !mounted) return;
+    final heading = _anchors.indexOf(anchor);
+    if (heading >= 0) _goTo(heading);
+  }
+
+  /// Tells [ProjectFlow.onSectionChanged] about the section being read: none
+  /// while the first heading is still in the lower half of the window.
+  void _report(int active, double? firstHeading, double windowHeight) {
+    final callback = widget.onSectionChanged;
+    if (callback == null || active >= _anchors.length) return;
+    final anchor = firstHeading != null && firstHeading > windowHeight / 2 && _jump == null ? null : _anchors[active];
+    if (anchor == _reported) return;
+    _reported = anchor;
+    callback(anchor);
   }
 
   @override
@@ -90,6 +124,9 @@ class _ProjectFlowState extends State<ProjectFlow> with SingleTickerProviderStat
     if (oldWidget.scroll != widget.scroll) {
       oldWidget.scroll.removeListener(_measure);
       widget.scroll.addListener(_measure);
+    }
+    if (oldWidget.section != widget.section && widget.section != _reported) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openSection(widget.section));
     }
   }
 
@@ -176,6 +213,7 @@ class _ProjectFlowState extends State<ProjectFlow> with SingleTickerProviderStat
           atBottom: position != null && position.maxScrollExtent > 0 && position.pixels >= position.maxScrollExtent - 2,
         );
     if (active != _active.value) _active.value = active;
+    if (position != null) _report(active, headings.isEmpty ? null : headings.first, windowHeight);
   }
 
   List<TocEntry> _tocEntries = const [];
@@ -235,6 +273,14 @@ class _ProjectFlowState extends State<ProjectFlow> with SingleTickerProviderStat
       ),
     );
     _tocEntries = entries;
+    final seen = <String, int>{};
+    _anchors = [
+      for (final entry in entries)
+        switch (seen.update(sectionAnchor(entry.title), (n) => n + 1, ifAbsent: () => 1)) {
+          1 => sectionAnchor(entry.title),
+          final n => '${sectionAnchor(entry.title)}-$n',
+        },
+    ];
     _headingBlock = [for (final b in blocks) b.heading];
     _ensureBlocks(blocks.length);
     return blocks;

@@ -31,6 +31,11 @@ class SectionBlock {
 /// A section is plain data. The page asks it for its blocks, so a project's
 /// section list can be built once at start up without creating any widget
 /// state, players or controllers until the section is on screen.
+/// The URL fragment of a section titled [title]: "Tech stack" is
+/// `tech-stack`, so `/work/Tarklo#tech-stack` opens the page there.
+String sectionAnchor(String title) =>
+    title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '');
+
 abstract class ProjectSection {
   const ProjectSection({this.title = ''});
 

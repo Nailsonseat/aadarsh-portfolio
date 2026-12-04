@@ -35,7 +35,9 @@ final GoRouter routes = GoRouter(
     final name = old?.group(1);
     if (name == null) return null;
     final slug = _renamed[name] ?? name;
-    return state.uri.path == '/work/$slug' ? null : '/work/$slug';
+    if (state.uri.path == '/work/$slug') return null;
+    // Keep the section (#tech-stack) and any query on the way.
+    return state.uri.replace(path: '/work/$slug').toString();
   },
   routes: [
     GoRoute(
@@ -60,8 +62,14 @@ final GoRouter routes = GoRouter(
         for (final project in projects)
           GoRoute(
             path: project.slug,
-            pageBuilder: (context, state) =>
-                _fadePage(state, ProjectPage(key: ValueKey(project.slug), project: project)),
+            pageBuilder: (context, state) => _fadePage(
+              state,
+              ProjectPage(
+                key: ValueKey(project.slug),
+                project: project,
+                section: state.uri.fragment.isEmpty ? null : state.uri.fragment,
+              ),
+            ),
           ),
       ],
     ),

@@ -1,15 +1,22 @@
+import 'package:flutter/services.dart' show MethodCall, SystemChannels;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:portfolio_website/all_projects.dart';
 import 'package:portfolio_website/pages/project/project_page.dart';
 import 'package:portfolio_website/pages/project/toc_panel.dart';
+import 'package:portfolio_website/sections/project_section.dart' show sectionAnchor;
 import 'package:visibility_detector/visibility_detector.dart';
 
 void main() {
   setUp(() => VisibilityDetectorController.instance.updateInterval = Duration.zero);
 
-  Future<GoRouter> pumpProject(WidgetTester tester, Project project, {Size size = const Size(1440, 900)}) async {
+  Future<GoRouter> pumpProject(
+    WidgetTester tester,
+    Project project, {
+    Size size = const Size(1440, 900),
+    String? section,
+  }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -20,8 +27,9 @@ void main() {
         for (final p in projects)
           GoRoute(
             path: p.pagePath,
-            builder: (_, _) =>
-                p == project ? ProjectPage(key: ValueKey(p.slug), project: p) : Text('project ${p.slug}'),
+            builder: (_, _) => p == project
+                ? ProjectPage(key: ValueKey(p.slug), project: p, section: section)
+                : Text('project ${p.slug}'),
           ),
       ],
     );
@@ -67,14 +75,17 @@ void main() {
       expect(find.text('On this page | 1/4'), findsOneWidget);
     });
 
-    testWidgets('a project with several sections shows each title once as a heading, next to its table of contents row', (tester) async {
-      final project = bySlug('Foss_Overflow');
-      await pumpProject(tester, project);
+    testWidgets(
+      'a project with several sections shows each title once as a heading, next to its table of contents row',
+      (tester) async {
+        final project = bySlug('Foss_Overflow');
+        await pumpProject(tester, project);
 
-      // The section title is the heading; the HTML's own heading of the same name is dropped.
-      expect(find.text('Mentors'), findsNWidgets(2)); // table of contents row + heading
-      expect(find.text('Tech Stack'), findsNWidgets(2));
-    });
+        // The section title is the heading; the HTML's own heading of the same name is dropped.
+        expect(find.text('Mentors'), findsNWidgets(2)); // table of contents row + heading
+        expect(find.text('Tech Stack'), findsNWidgets(2));
+      },
+    );
 
     testWidgets('a project without sections shows its description', (tester) async {
       final project = projects.firstWhere((p) => p.sections.isEmpty);
@@ -133,6 +144,51 @@ void main() {
       expect(scrollable.position.pixels, greaterThan(1500));
     });
 
+    testWidgets('opening the page with a section anchor scrolls to that section', (tester) async {
+      await pumpProject(tester, bySlug('Smart_India_Hackathon_2023'), section: 'hackathon-results');
+      final scrollable = tester.state<ScrollableState>(find.byType(Scrollable).first);
+      expect(scrollable.position.pixels, greaterThan(1500));
+      final heading = find
+          .text('Hackathon Results')
+          .evaluate()
+          .where((e) => e.findAncestorWidgetOfExactType<TocPanel>() == null);
+      expect(tester.getTopLeft(find.byElementPredicate((e) => e == heading.single)).dy, closeTo(110, 40));
+    });
+
+    testWidgets('an unknown section anchor leaves the page at the top', (tester) async {
+      await pumpProject(tester, bySlug('Smart_India_Hackathon_2023'), section: 'no-such-section');
+      expect(tester.state<ScrollableState>(find.byType(Scrollable).first).position.pixels, 0);
+    });
+
+    testWidgets('the address bar follows the section being read, and clears at the top', (tester) async {
+      final reported = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.navigation, (
+        MethodCall call,
+      ) async {
+        if (call.method == 'routeInformationUpdated') {
+          reported.add((call.arguments as Map)['uri'] as String);
+        }
+        return null;
+      });
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.navigation, null),
+      );
+
+      final project = bySlug('Smart_India_Hackathon_2023');
+      await pumpProject(tester, project);
+      final scrollable = tester.state<ScrollableState>(find.byType(Scrollable).first);
+      scrollable.position.jumpTo(700);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.descendant(of: find.byType(TocPanel), matching: find.text('Hackathon Results')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
+      expect(reported.last, '${project.pagePath}#hackathon-results');
+
+      scrollable.position.jumpTo(0);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(reported.last, project.pagePath);
+    });
+
     testWidgets('the progress bar follows the scroll', (tester) async {
       await pumpProject(tester, bySlug('Foss_Overflow'));
       final scrollable = tester.state<ScrollableState>(find.byType(Scrollable).first);
@@ -150,5 +206,11 @@ void main() {
       expect(find.text('Smart India'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+  });
+
+  test('section anchors are lower case words joined by dashes', () {
+    expect(sectionAnchor('Tech stack'), 'tech-stack');
+    expect(sectionAnchor('Three names, one idea'), 'three-names-one-idea');
+    expect(sectionAnchor('  From Acharya Setu to Tarklo!  '), 'from-acharya-setu-to-tarklo');
   });
 }
