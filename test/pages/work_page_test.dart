@@ -23,7 +23,7 @@ void main() {
     });
 
     test('searches the title, the stack and the blurb, ignoring case', () {
-      expect(filterProjects(projects, query: 'FLUTTER').map((p) => p.chipTitle), contains('Acharya Setu'));
+      expect(filterProjects(projects, query: 'FLUTTER').map((p) => p.chipTitle), contains('Tarklo'));
       expect(filterProjects(projects, query: 'powerplay').single.chipTitle, 'Data Into IPL');
       expect(filterProjects(projects, query: '  zzzz-nothing  '), isEmpty);
     });

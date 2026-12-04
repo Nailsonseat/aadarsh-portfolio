@@ -23,12 +23,19 @@ CustomTransitionPage<void> _fadePage(GoRouterState state, Widget child, {int mil
       ),
     );
 
+/// Project pages that moved to a new name.
+const Map<String, String> _renamed = {'Acharya_Setu': 'Tarklo'};
+
 final GoRouter routes = GoRouter(
   initialLocation: '/',
-  // Project pages used to live under /home/<name>; keep old links working.
+  // Project pages used to live under /home/<name>, and Tarklo used to be
+  // Acharya Setu; keep old links working.
   redirect: (context, state) {
-    final old = RegExp(r'^/home/(.+)$').firstMatch(state.uri.path);
-    return old == null ? null : '/work/${old.group(1)}';
+    final old = RegExp(r'^/(?:home|work)/(.+)$').firstMatch(state.uri.path);
+    final name = old?.group(1);
+    if (name == null) return null;
+    final slug = _renamed[name] ?? name;
+    return state.uri.path == '/work/$slug' ? null : '/work/$slug';
   },
   routes: [
     GoRoute(

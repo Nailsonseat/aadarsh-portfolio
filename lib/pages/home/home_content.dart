@@ -65,13 +65,15 @@ abstract final class HomeContent {
 
   // Selected work. Colours, images and page paths come from all_projects.dart.
   static final FeaturedProject featured = FeaturedProject(
-    projectTitle: ProjectNames.acharyaSetu,
-    title: 'Acharya Setu',
+    projectTitle: ProjectNames.tarklo,
+    title: 'Tarklo',
     category: 'Development | featured',
     glyph: ShapeKind.tile,
-    blurb: "Only 19% of a teacher's time goes to teaching. This app takes the admin work off their plate.",
+    blurb:
+        'One classroom for teachers and students. Zuro takes the paperwork off teachers; Pilo helps students '
+        'reason it out.',
     note: 'My most ambitious build',
-    stack: const ['Flutter', 'Firebase', 'Firestore'],
+    stack: const ['Flutter', 'Go', 'Python', 'Gemini'],
   );
 
   static final List<GridProject> work = [

@@ -1,10 +1,8 @@
-
-
-class ProjectNames{
+class ProjectNames {
   static String googleGenAiExchange = "Google - Gen AI Exchange";
   static String ondcBuildForBharat = "Google - ONDC Build for Bharat";
   static String fossOverflow = "FOSS Overflow";
-  static String acharyaSetu = "Acharya Setu";
+  static String tarklo = "Tarklo";
   static String portfolioWebsite = "Portfolio Website";
   static String hospitalManagementUtility = "Hospital Management Utility";
   static String ecommerceShoppersBehaviourAndUnderstanding = "E-commerce Shopper's Behaviour Understanding";

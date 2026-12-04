@@ -2,7 +2,6 @@ import 'package:flutter/painting.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:portfolio_website/constants/project_constants.dart';
 import 'package:portfolio_website/constants/project_kind.dart';
-import 'package:portfolio_website/content/acharya_setu.dart';
 import 'package:portfolio_website/content/business_data_management.dart';
 import 'package:portfolio_website/content/classic_snake_ffps.dart';
 import 'package:portfolio_website/content/data_into_ipl.dart';
@@ -19,6 +18,7 @@ import 'package:portfolio_website/content/portfolio_website.dart';
 import 'package:portfolio_website/content/samsung_solve_for_tomorrow.dart';
 import 'package:portfolio_website/content/shell_ai_hackathon.dart';
 import 'package:portfolio_website/content/smart_india_hackathon_2023.dart';
+import 'package:portfolio_website/content/tarklo.dart';
 import 'package:portfolio_website/content/trance.dart';
 import 'package:portfolio_website/content/vaulto.dart';
 import 'package:portfolio_website/content/yoshop_web_scraper.dart';
@@ -306,18 +306,24 @@ List<Project> projects = [
     sections: businessDataManagementSections(),
   ),
   Project(
-    title: ProjectNames.acharyaSetu,
+    title: ProjectNames.tarklo,
     kinds: [ProjectKind.development],
-    blurb: 'Takes admin work off teachers, who spend only 19% of their time teaching.',
-    stack: 'Flutter | Firebase',
-    image: 'lib/assets/images/project_banners/acharya_setu.jpg',
-    source: "https://github.com/Nailsonseat/Acharya_Setu",
-    pagePath: '/work/Acharya_Setu',
+    blurb: 'One classroom for teachers and students, with an AI for each. Formerly Acharya Setu and Lumenslate.',
+    tagline:
+        'Teaching is more than paperwork. Zuro takes the papers, marking and reports off the teacher; Pilo helps '
+        'students reason it out, one hint at a time.',
+    stack: 'Flutter | Go | Python | Gemini',
+    year: '2022 to 2026',
+    image: 'lib/assets/images/project_banners/tarklo.jpg',
+    source: 'https://github.com/Tarklo/tarklo-app',
+    pagePath: '/work/Tarklo',
     briefDescription:
-        "My most ambitious project ever, This app aims to reduce a teacher's time in non teaching activities, since only 19% of a teachers time is actually sent on teaching. The app provides a huge set of features to manipulate and create questions at the click of a button.",
-    sections: acharyaSetuSections(),
-    foregroundShapeColor: HexColor('#b388ff'),
-    backgroundShapeColor: HexColor('#ebddff'),
+        'Tarklo is one classroom for teachers and students. It makes the papers, drafts the marking and writes the '
+        'reports, so teachers get their evenings back, and gives students a patient tutor. It began in 2022 as '
+        'Acharya Setu and was rebuilt as Lumenslate before becoming Tarklo.',
+    sections: tarkloSections(),
+    foregroundShapeColor: HexColor('#2459E8'),
+    backgroundShapeColor: HexColor('#E5EDFF'),
   ),
   Project(
     title: ProjectNames.portfolioWebsite,
